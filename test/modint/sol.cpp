@@ -11,8 +11,8 @@ const int mod = 998244353;  // template/t.cpp と同じグローバル変数 (�
 const int inf = (1<<30);
 const ll INF = (1ull<<62);
 
-#include "../../modint.hpp"
-#include "../../lazy-segtree.cpp"
+#include "../../Math/modint.hpp"
+#include "../../DataStructure/lazy-segment-tree.hpp"
 
 // constexpr で使えること
 static_assert(mint::get_mod() == 998244353);

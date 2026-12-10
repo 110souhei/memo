@@ -1,6 +1,6 @@
 # ModInt (法をコンパイル時に決める modint)
 
-コード: [`modint.hpp`](../modint.hpp)
+コード: [`Math/modint.hpp`](../../Math/modint.hpp)
 
 ## 要確認: 解ける問題 (人がチェックする)
 
@@ -41,7 +41,7 @@
 - `cin >> x`: 整数を 1 つ (long long の範囲、負でもよい) 読んで mod を取る。
 - `cout << x`: `val()` を出力する。
 
-遅延セグ木での使い方の例 (区間アフィン変換・区間和): 要素は `pair<mint, mint>` (和, 長さ)、作用素は `pair<mint, mint>` (x → bx + c)、単位元はそれぞれ `{0, 0}` と `{1, 0}`。実際のコードは [`test/modint/sol.cpp`](../test/modint/sol.cpp) にある。
+遅延セグ木での使い方の例 (区間アフィン変換・区間和): 要素は `pair<mint, mint>` (和, 長さ)、作用素は `pair<mint, mint>` (x → bx + c)、単位元はそれぞれ `{0, 0}` と `{1, 0}`。実際のコードは [`test/modint/sol.cpp`](../../test/modint/sol.cpp) にある。
 
 ## 注意
 
@@ -53,4 +53,4 @@
 
 ## テスト
 
-[`test/modint/`](../test/modint/) にジェネレータ・解答・愚直解がある。`lazy-segtree.cpp` に乗せたときの確認も含む。
+[`test/modint/`](../../test/modint/) にジェネレータ・解答・愚直解がある。`lazy-segtree.cpp` に乗せたときの確認も含む。
