@@ -3,6 +3,7 @@
 ## 構成
 - 競技プログラミング用の C++ ライブラリ・スニペット置き場。ビルドシステムはない。
 - `test/<ライブラリ名>/` にライブラリごとのテスト (ジェネレータ `gen.cpp`、`sol.cpp`、愚直解 `naive.cpp`) を置く。
+- ライブラリの説明・使い方・解ける問題のタスク一覧は `docs/<ライブラリのパス>.md` に書き、ライブラリのファイルにはコードだけを置く (例: `Graph/scc.hpp` の説明は `docs/Graph/scc.md`)。古いライブラリにはファイル内に説明コメントが残っている。
 - ライブラリは `#include` を持たず、`template/t.cpp` (`bits/stdc++.h`, `using namespace std`, `ll`, `P`, `rep`, `mod`, `inf`) に貼り付けて使う前提。`INF` は `cpp.json` の `main` スニペットにある。
 - 拡張子なしのファイル (`segmenttree`, `union-find` など) も C++。例外は `vimrc`。
 - `Graph/*.hpp` は `Graph/graph-template.hpp` の `Graph<T>` / `Edge<T>` に依存する。
@@ -16,4 +17,4 @@
 
 ## 書き方
 - 既存ファイルのスタイル (インデント、命名) に合わせる。
-- 説明コメントは日本語でよい。
+- 説明 (docs) やコメントは日本語でよい。

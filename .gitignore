@@ -1,2 +1,4 @@
 # Claude Code の個人設定 (コミットしない)
 .claude/settings.local.json
+# 並行作業用の git worktree の置き場所
+.claude/worktrees/
