@@ -1,6 +1,6 @@
 # 偏角ソート (Argument Sort)
 
-コード: [`argument-sort.hpp`](../argument-sort.hpp)
+コード: [`Geometry/argument-sort.hpp`](../../Geometry/argument-sort.hpp)
 
 ## 要確認: 解ける問題 (人がチェックする)
 
@@ -48,4 +48,4 @@
 
 ## テスト
 
-[`test/argument-sort/`](../test/argument-sort/) にジェネレータ・解答・愚直解がある。
+[`test/argument-sort/`](../../test/argument-sort/) にジェネレータ・解答・愚直解がある。
