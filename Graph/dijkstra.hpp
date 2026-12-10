@@ -1,6 +1,5 @@
 template <typename T>
-
-vector<T> dijkstra(Graph<T>& g,int n,int s,T ie = numeric_limits<T>::min(), T max_cost = numeric_limits<T>::max()){
+vector<T> dijkstra(const Graph<T>& g, int n, int s, T ie = T(0), T max_cost = numeric_limits<T>::max()){
     priority_queue<pair<T,int>,vector<pair<T,int>>,greater<pair<T,int>>> q;
     vector<T> dist;
     dist.assign(n,max_cost);
@@ -19,4 +18,9 @@ vector<T> dijkstra(Graph<T>& g,int n,int s,T ie = numeric_limits<T>::min(), T ma
         }
     }
     return dist;
+}
+
+template <typename T>
+vector<T> dijkstra(const Graph<T>& g, int s){
+    return dijkstra(g, g.size(), s);
 }

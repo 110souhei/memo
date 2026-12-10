@@ -1,5 +1,5 @@
 template<typename T>
-vector<T> bellman_ford(Graph<T>& edges, int n,int s, T MAX_T = numeric_limits<T>::max(), T MIN_T = numeric_limits<T>::min()){
+vector<T> bellman_ford(const Graph<T>& edges, int n,int s, T MAX_T = numeric_limits<T>::max(), T MIN_T = numeric_limits<T>::lowest()){
     vector<T> dist(n,MAX_T);
     dist[s] = 0;
     for(int i = 0; i<n-1; i++){
@@ -29,4 +29,9 @@ vector<T> bellman_ford(Graph<T>& edges, int n,int s, T MAX_T = numeric_limits<T>
         if(negative[i]) dist[i] = MIN_T;
     }
     return dist;
+}
+
+template<typename T>
+vector<T> bellman_ford(const Graph<T>& g, int s){
+    return bellman_ford(g, g.size(), s);
 }
