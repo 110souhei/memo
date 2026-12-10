@@ -1,7 +1,8 @@
 # memo: 競プロ用 C++ ライブラリ
 
 ## 構成
-- 競技プログラミング用の C++ ライブラリ・スニペット置き場。ビルドシステムやテストはない。
+- 競技プログラミング用の C++ ライブラリ・スニペット置き場。ビルドシステムはない。
+- `test/<ライブラリ名>/` にライブラリごとのテスト (ジェネレータ `gen.cpp`、`sol.cpp`、愚直解 `naive.cpp`) を置く。
 - ライブラリは `#include` を持たず、`template/t.cpp` (`bits/stdc++.h`, `using namespace std`, `ll`, `P`, `rep`, `mod`, `inf`) に貼り付けて使う前提。`INF` は `cpp.json` の `main` スニペットにある。
 - 拡張子なしのファイル (`segmenttree`, `union-find` など) も C++。例外は `vimrc`。
 - `Graph/*.hpp` は `Graph/graph-template.hpp` の `Graph<T>` / `Edge<T>` に依存する。
@@ -10,7 +11,7 @@
 ## 確認方法
 - C++ ファイルを Write / Edit すると、PostToolUse フック (`.claude/hooks/check-cpp.ps1`) が `g++ -fsyntax-only` を走らせる。失敗するとエラーが返ってくるので直す。
 - 手動で確認するとき: `g++ -std=gnu++20 -fsyntax-only -x c++ -include .claude/hooks/prelude.hpp <file>`
-- `-fsyntax-only` ではテンプレートが実体化されない。ロジックを変えたら、小さい main を scratch に書いてビルド・実行する (リポジトリには置かない)。
+- `-fsyntax-only` ではテンプレートが実体化されない。ロジックを変えたら `test/<ライブラリ名>/` のテストを回す。テストケースはトークン節約のため手で書かず、ジェネレータで作って保存する (手順は add-library スキル)。
 - ローカルの g++ は MSYS2 の GCC 16。`bits/stdc++.h` が `<cassert>` を含まないので、手元で単体ビルドするときは `#include <cassert>` が要る。
 
 ## 書き方
