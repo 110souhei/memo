@@ -1,30 +1,3 @@
-/**
- * 【要確認】このライブラリで解けるか確かめて [x] を付ける (問題の選定は Claude の推測)
- * [ ] G - SCC: https://atcoder.jp/contests/practice2/tasks/practice2_g
- * [ ] H - Two SAT: https://atcoder.jp/contests/practice2/tasks/practice2_h
- * [ ] GRL_3_C Strongly Connected Components: https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_3_C
- * [ ] ABC245 F - Endless Walk: https://atcoder.jp/contests/abc245/tasks/abc245_f
- * [ ] ABC478 E - lt and le: https://atcoder.jp/contests/abc478/tasks/abc478_e
- *
- * @brief 強連結成分分解 (SCC)
- * 説明: 有向グラフ Graph<T> を強連結成分 (互いに行き来できる頂点の極大集合) に分解する。
- *   成分番号は成分のトポロジカル順に 0, 1, ..., size()-1 と振る。
- *   つまり辺 u -> v があれば comp[u] <= comp[v] (等号は u, v が同じ成分のとき)。
- *   自己ループ・多重辺があってもよい。add_edge (無向) で張った辺は両向きの有向辺として扱う。
- *   非再帰の Tarjan 法なので、N = 5*10^5 程度の深いグラフでもスタックで落ちない。
- *   使いどころ: 縮約して DAG にする (DP、到達可能性)、閉路の検出、2-SAT
- *     (x と ¬x が同じ成分なら充足不能、そうでなければ comp[x] > comp[¬x] のとき x を真にする)。
- *   縮約 DAG は comp と元の辺から作る: 辺 u -> v で comp[u] != comp[v] なら comp[u] -> comp[v]。
- * メンバ:
- *   comp[v]: 頂点 v (0-indexed) が属する成分の番号
- *   groups[k]: 成分 k に属する頂点の一覧 (昇順)
- * メソッド:
- *   StronglyConnectedComponents(g): g の頂点数 n = g.g.size() で分解する  O(N + M)
- *     (C++17 以降は StronglyConnectedComponents scc(g); で T を推論できる)
- *   size(): 成分の個数  O(1)
- *   operator[](v): comp[v]  O(1)
- *   same(u, v): u と v が同じ成分か  O(1)
- */
 template <typename T = int>
 struct StronglyConnectedComponents {
     vector<int> comp;
