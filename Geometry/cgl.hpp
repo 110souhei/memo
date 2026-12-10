@@ -17,7 +17,7 @@ struct Point{
     Point operator+(Point p) {return Point(x+p.x,y+p.y);}
     Point operator-(Point p) {return Point(x-p.x,y-p.y);}
     Point operator*(double p) {return Point(x*p,y*p);}
-    Point operator+(double p) {return Point(x/p,y/p);}
+    Point operator/(double p) {return Point(x/p,y/p);}
     double norm(){return x*x+y*y;}
     double abs(){return sqrt(norm());}
 

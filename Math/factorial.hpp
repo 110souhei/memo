@@ -1,7 +1,6 @@
 
 
 ll pows(ll x, ll y){
-	cout<<"pow"<<endl;
 	ll c = 1;
 	for(ll i = 0 ; i <62; i++){
 		if( y &(1ull<<i) ) {
@@ -24,7 +23,6 @@ void init(ll t){
 
 	ll x = pows(c,mod-2);
 
-	cout<<x<<endl;
 	f_i[t] = x;
 	for(int i= t; i>0; i--){
 		f_i[i-1] = (f_i[i]*i)%mod;
