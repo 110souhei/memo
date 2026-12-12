@@ -8,6 +8,10 @@
 - `Graph/*.hpp` は `Graph/graph-template.hpp` の `Graph<T>` / `Edge<T>` に依存する。
 - `cpp.json` は VS Code のユーザースニペット (JSONC)。
 
+## コード生成はローカル LLM に任せる
+- コードを書く作業 (ライブラリ一式・テスト・docs の新規作成、10 行を超える書き換え、cpp.json へのスニペット登録) は、Claude が直接書かずに local-codegen スキル (`.claude/localgen/localgen.py`、ローカルの gpt-oss-20b) で生成する。Claude は短い仕様を書き、レポートを読み、ライブラリ本体だけをレビューする。
+- Claude が直接書くのは、数行の修正、localgen が 2 回失敗したもの、ハーネス自体 (`.claude/` の中) だけ。
+
 ## 確認方法
 - C++ ファイルを Write / Edit すると、PostToolUse フック (`.claude/hooks/check-cpp.ps1`) が `g++ -fsyntax-only` を走らせる。失敗するとエラーが返ってくるので直す。
 - 手動で確認するとき: `g++ -std=gnu++20 -fsyntax-only -x c++ -include .claude/hooks/prelude.hpp <file>`

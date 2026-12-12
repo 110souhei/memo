@@ -5,6 +5,8 @@ description: 競プロ用ライブラリ (データ構造・アルゴリズム) 
 
 # ライブラリ追加の手順
 
+コード・テスト・説明は Claude が直接書かず、local-codegen スキルの `localgen.py lib` でローカル生成する (下の手順はその規約)。手順 5 のスニペット登録は `localgen.py snippet` で行う。
+
 1. 置き場所を決める
    - グラフ系: `Graph/<name>.hpp` (`graph-template.hpp` の `Graph<T>` を使う)
    - それ以外: ルート直下。新規は `.hpp` にする (既存の拡張子なしファイルはそのまま)
