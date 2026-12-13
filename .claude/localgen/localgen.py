@@ -4,6 +4,7 @@
 Claude は短い仕様を書いて渡し、最後の短いレポートだけを読む。ローカル LLM がコードを書き、
 g++ の構文チェックとストレステスト (gen / sol / naive) で確かめ、失敗したらエラーを渡して直させる。
 プロンプト・思考・出力・失敗した入力は work_dir/runs/<日時>-<種類>-<名前>/ に残る。
+ライブラリのパスが .py なら Python のモジュールとして扱い (Qiskit など)、テストも gen.py / sol.py / naive.py にする。
 
   python .claude/localgen/localgen.py lib <spec.md>              ライブラリ・テスト・docs を一式作る
   python .claude/localgen/localgen.py file <path> --task "..."   1 ファイルを新規作成・書き換え
@@ -42,6 +43,8 @@ EXIT_NAMES = {3221225477: 'access violation', 3221225725: 'stack overflow', 3221
               3221226505: 'abort / buffer overrun', 3: 'abort (assert failed?)'}
 LOWER = {'high': 'medium', 'medium': 'low', 'low': 'low'}
 ROOT = os.getcwd()   # エラー表示でパスを短くするため
+CODE_LANG = 'cpp'    # 'python' なら Python のライブラリ。lib_context / test_context が決める
+PY = [sys.executable, '-X', 'utf8']
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -94,11 +97,11 @@ def clip(text, max_lines=60, max_chars=5000):
     return out
 
 
-def fence(code, lang='cpp'):
-    return f'```{lang}\n{code.rstrip()}\n```'
+def fence(code, lang=None):
+    return f'```{CODE_LANG if lang is None else lang}\n{code.rstrip()}\n```'
 
 
-def section(title, code, max_lines=80, lang='cpp'):
+def section(title, code, max_lines=80, lang=None):
     if not code:
         return ''
     return f'\n# {title}\n{fence(clip(code, max_lines, 9000), lang)}\n'
@@ -107,7 +110,7 @@ def section(title, code, max_lines=80, lang='cpp'):
 def head_comments(code):
     out = []
     for line in code.splitlines():
-        if line.strip().startswith('//'):
+        if line.strip().startswith('#' if CODE_LANG == 'python' else '//'):
             out.append(line)
         elif line.strip():
             break
@@ -135,8 +138,13 @@ def is_cpp(path):
 
 
 def prompt(name, **kw):
-    text = read(os.path.join(HERE, 'prompts', name + '.md'))
-    return re.sub(r'\{\{(\w+)\}\}', lambda m: str(kw.get(m.group(1), '')), text)
+    """Python のライブラリでは <name>_py.md があればそれを使い、共通のプロンプトの C++ の名前を読み替える。"""
+    py = os.path.join(HERE, 'prompts', name + '_py.md')
+    path = py if CODE_LANG == 'python' and os.path.exists(py) else os.path.join(HERE, 'prompts', name + '.md')
+    text = re.sub(r'\{\{(\w+)\}\}', lambda m: str(kw.get(m.group(1), '')), read(path))
+    if CODE_LANG == 'python':
+        text = re.sub(r'\b(gen|sol|naive)\.cpp\b', r'\1.py', text).replace('```cpp', '```python')
+    return text
 
 
 def think(step):
@@ -253,7 +261,7 @@ def extract_code(text):
     if m and m.group(1).strip():
         return m.group(1).strip('\n') + '\n'
     t = text.strip()
-    return t + '\n' if t and ('{' in t or '#include' in t) else None
+    return t + '\n' if t and ('{' in t or '#include' in t or re.search(r'^(def|import|from) ', t, re.M)) else None
 
 
 # ---------------------------------------------------------------- コードの後始末
@@ -283,7 +291,9 @@ def strip_main(code):
 
 
 def sanitize_library(code):
-    """prelude と重なる行・#include・main を消す (ライブラリは t.cpp に貼る前提)。"""
+    """prelude と重なる行・#include・main を消す (ライブラリは t.cpp に貼る前提)。Python はそのまま。"""
+    if CODE_LANG == 'python':
+        return code.strip('\n') + '\n'
     code = '\n'.join(line for line in code.splitlines() if not PRELUDE_DUP.match(line))
     return re.sub(r'\n{3,}', '\n\n', strip_main(code)).strip('\n') + '\n'
 
@@ -295,6 +305,13 @@ def prelude_lines():
 
 def sol_head(ctx):
     up = posixpath.relpath('.', ctx['tdir_rel'])
+    if CODE_LANG == 'python':   # ライブラリを相対パスで読み込み、lib.<名前> で使う
+        return ('import importlib.util, os, sys\n'
+                f"LIB = '{up}/{ctx['lib_rel']}'\n"
+                "_spec = importlib.util.spec_from_file_location('lib', os.path.join(os.path.dirname("
+                "os.path.abspath(__file__)), *LIB.split('/')))\n"
+                'lib = importlib.util.module_from_spec(_spec)\n'
+                '_spec.loader.exec_module(lib)')
     lines = prelude_lines() + ['']
     if ctx['graph'] and ctx['lib_rel'] != 'Graph/graph-template.hpp':
         lines.append(f'#include "{up}/Graph/graph-template.hpp"')
@@ -305,6 +322,10 @@ def sol_head(ctx):
 def fix_sol_includes(code, ctx):
     """sol.cpp がライブラリを正しい相対パスで読み込むようにする。"""
     head = sol_head(ctx)
+    if CODE_LANG == 'python':
+        if 'spec_from_file_location' in code and f"/{ctx['lib_rel']}'" in code:
+            return code
+        return head + '\n\n' + re.sub(r'^LIB\s*=.*\n', '', code, flags=re.M)
     inc = head.splitlines()[-1]
     if inc in code:
         return code
@@ -356,7 +377,26 @@ def gxx(args, timeout=300):
     return r.returncode == 0, compact_errors(r.stderr + r.stdout)
 
 
+def py_check(path, load=False):
+    """Python: 構文を確かめる。load なら import して、先頭のコード (import 文など) も実行する。"""
+    if load:
+        args = PY + ['-c', 'import importlib.util, sys; s = importlib.util.spec_from_file_location("m", sys.argv[1]); '
+                           's.loader.exec_module(importlib.util.module_from_spec(s))', path]
+    else:
+        args = PY + ['-m', 'py_compile', path]
+    try:
+        r = subprocess.run(args, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180)
+    except subprocess.TimeoutExpired:
+        return False, 'importing the module did not finish within 180 s (module-level code must only define things)'
+    err = r.stderr.strip()
+    for prefix in (ROOT + os.sep, ROOT.replace('\\', '/') + '/'):
+        err = err.replace(prefix, '')
+    return r.returncode == 0, '\n'.join(err.splitlines()[-30:])
+
+
 def syntax_check(path):
+    if path.endswith('.py'):
+        return py_check(path, load=True)
     args = ['-std=' + CFG['std'], '-fsyntax-only', '-x', 'c++']
     if not re.search(r'#\s*include', read(path)):
         args += ['-include', PRELUDE]
@@ -368,6 +408,8 @@ def syntax_check(path):
 
 def build(src, exe, big_stack, checks=False):
     """checks: vector などの添字の範囲チェック (ストレステスト用。範囲外の入力やアクセスをその場で落とす)。"""
+    if src.endswith('.py'):   # Python は構文だけ確かめて、そのまま実行する
+        return py_check(src)
     os.makedirs(os.path.dirname(exe), exist_ok=True)
     args = (['-std=' + CFG['std'], '-O2', '-static'] + (['-Wl,--stack,268435456'] if big_stack else [])
             + (['-D_GLIBCXX_ASSERTIONS'] if checks else []))
@@ -413,7 +455,8 @@ def exit_name(rc):
 def run_exe(exe, args=(), inp=b'', timeout=10.0):
     t = now()
     try:
-        r = subprocess.run([exe, *map(str, args)], input=inp, capture_output=True, timeout=timeout)
+        cmd = list(exe) if isinstance(exe, list) else [exe]
+        r = subprocess.run([*cmd, *map(str, args)], input=inp, capture_output=True, timeout=timeout)
         return r.returncode, r.stdout, r.stderr, now() - t
     except subprocess.TimeoutExpired:
         return 'timeout', b'', b'', timeout
@@ -447,8 +490,12 @@ def stress(run, ctx):
         ok, err = futs[f].result()
         if not ok:
             return {'ok': False, 'kind': 'build', 'file': f, 'detail': err}
-    exe = {f: os.path.join(bdir, f + '.exe') for f in ('gen', 'sol', 'naive')}
-    limit = CFG['run_timeout_sec']
+    if CODE_LANG == 'python':   # 起動のたびに qiskit などを import するので長めに待つ
+        exe = {f: PY + [P[f]] for f in ('gen', 'sol', 'naive')}
+        limit = max(CFG['run_timeout_sec'], CFG.get('py_run_timeout_sec', 60))
+    else:
+        exe = {f: os.path.join(bdir, f + '.exe') for f in ('gen', 'sol', 'naive')}
+        limit = CFG['run_timeout_sec']
 
     def check(inp, seed):
         """1 つの入力で sol と naive を比べる。"""
@@ -519,7 +566,7 @@ def stress(run, ctx):
     stats['ok'] = True
     if ctx.get('perf'):   # 速さは範囲チェックなしで測る
         fast = os.path.join(bdir, 'sol-fast.exe')
-        ok, _ = build(P['sol'], fast, False)
+        ok, _ = build(P['sol'], fast, False) if CODE_LANG == 'cpp' else (False, '')
         p = perf_check({'gen': exe['gen'], 'sol': fast if ok else exe['sol']})
         if p.get('fail'):
             p.update(ok=False, kind='perf', stats=stats)
@@ -556,12 +603,15 @@ def describe_failure(f, labels):
         what = (f"did not finish within {CFG['run_timeout_sec']} s" if k.endswith('timeout')
                 else f"crashed: {exit_name(f.get('rc'))}")
         other = 'sol.cpp' if f['file'] == 'naive' else 'naive.cpp'
-        parts.append(f"`{labels[f['file']]}` {what} (seed {f['seed']}), but {other} did not. All programs are built "
-                     'with -D_GLIBCXX_ASSERTIONS, so an out-of-range index into a vector or string aborts. First check '
+        checks = ('All programs are built with -D_GLIBCXX_ASSERTIONS, so an out-of-range index into a vector or '
+                  'string aborts. ' if CODE_LANG == 'cpp' else '')
+        parts.append(f"`{labels[f['file']]}` {what} (seed {f['seed']}), but {other} did not. {checks}First check "
                      'that the input follows the format and constraints in the gen.cpp header (only indices, versions '
                      f'and sizes that exist); if it does not, fix gen.cpp: {other} may just have tolerated the bad input.')
         err = (f.get('stderr') or b'').decode('utf-8', 'replace').strip()
         if err:
+            if CODE_LANG == 'python':   # traceback は最後の方に原因がある
+                err = '\n'.join(err.splitlines()[-15:])
             parts.append('stderr:\n```\n' + clip(err, 15, 1500) + '\n```')
     elif k == 'bad':
         bad = [line.strip() for line in f['got'].splitlines() if line.strip().startswith('BAD')]
@@ -584,7 +634,8 @@ def describe_failure(f, labels):
         what = (f"only test case {f['case']} of {f['cases']} fails; this input contains just that case (T = 1)"
                 if f.get('case') else 'stdin of sol.cpp and naive.cpp')
         parts.append(f'Input ({what}):\n```\n{clip(inp, 60, 3000)}\n```')
-    return '\n\n'.join(parts)
+    text = '\n\n'.join(parts)
+    return text if CODE_LANG == 'cpp' else re.sub(r'\b(gen|sol|naive)\.cpp\b', r'\1.py', text)
 
 
 def choices_for(f):
@@ -607,7 +658,10 @@ def resolve_target(name, ctx, choices, code):
     for k in choices:
         if base.lower().startswith(k):
             return k
-    if not re.search(r'\bmain\s*\(', code):
+    if CODE_LANG == 'python':
+        guess = ('sol' if 'spec_from_file_location' in code else 'gen' if 'sys.argv' in code
+                 else 'naive' if re.search(r'\bprint\s*\(', code) else 'lib')
+    elif not re.search(r'\bmain\s*\(', code):
         guess = 'lib'
     elif '#include "' in code:
         guess = 'sol'
@@ -621,7 +675,7 @@ def resolve_target(name, ctx, choices, code):
 def merge_partial(run, system, name, old, partial):
     """直した部分だけを返してきたとき、元のファイルに組み込ませる (もう考える必要はないので low)。"""
     user = (f'Below are the current `{name}` and a corrected fragment of it. Merge the fragment into the file: replace '
-            'the parts it rewrites and keep everything else unchanged. Output the COMPLETE file in one ```cpp block.\n\n'
+            f'the parts it rewrites and keep everything else unchanged. Output the COMPLETE file in one ```{CODE_LANG} block.\n\n'
             f'# Current `{name}`\n{fence(old)}\n\n# Corrected fragment\n{fence(partial)}\n')
     return extract_code(chat(run, 'merge', system, user, 'low'))
 
@@ -629,6 +683,8 @@ def merge_partial(run, system, name, old, partial):
 def looks_complete(old, new, key):
     """修正の答えがファイル全体か (直したメソッドだけを返すことがある)。"""
     if key in ('gen', 'sol', 'naive'):
+        if CODE_LANG == 'python':
+            return bool(re.search(r'\bprint\s*\(|stdout', new))
         return bool(re.search(r'\bmain\s*\(', new))
     for name in set(re.findall(r'^\s*(?:template\s*<[^\n]*>\s*)?(?:struct|class)\s+(\w+)', old, re.M)):
         if not re.search(r'\b(?:struct|class)\s+' + name + r'\b', new):
@@ -637,12 +693,14 @@ def looks_complete(old, new, key):
 
 
 def strip_comments(code):
+    if CODE_LANG == 'python':
+        return re.sub(r'#[^\n]*', '', code)
     return re.sub(r'//[^\n]*|/\*.*?\*/', '', code, flags=re.S)
 
 
 LINT = {   # テストの決まり違反: (見つける関数, モデルに伝える文)
-    'gen': (lambda c: not (re.search(r'^\s*//\s*出力\s*[:：]', c[:3000], re.M)
-                           and re.search(r'^\s*//\s*答え\s*[:：]', c[:3000], re.M)),
+    'gen': (lambda c: not (re.search(r'^\s*(?://|#)\s*出力\s*[:：]', c[:3000], re.M)
+                           and re.search(r'^\s*(?://|#)\s*答え\s*[:：]', c[:3000], re.M)),
             'gen.cpp must begin with the header comment from the requirements: `// 使い方:`, `// 出力:` (the input '
             'it prints) and `// 答え:` (what sol.cpp and naive.cpp print). They are written from that header alone.'),
     'sol': (lambda c: re.search(r'\bbig\b', strip_comments(c), re.I) is not None,
@@ -652,9 +710,17 @@ LINT = {   # テストの決まり違反: (見つける関数, モデルに伝�
 
 def lint_test(key, code, old=None):
     """テストの決まり違反を返す (なければ '')。old を渡すと、新しく持ち込んだ違反だけを見る。"""
+    if CODE_LANG == 'python' and key in ('gen', 'naive'):   # ライブラリや qiskit を使わせない
+        def uses(c):
+            return bool(re.search(r'spec_from_file_location|exec\s*\(\s*open|^\s*(?:from|import)\s+qiskit',
+                                  strip_comments(c), re.M))
+        if uses(code) and (old is None or not uses(old)):
+            return f'{key}.py must be standalone: it must not load the library under test or import qiskit'
     if key not in LINT:
         return ''
     bad, msg = LINT[key]
+    if CODE_LANG == 'python':
+        msg = msg.replace('`// ', '`# ').replace('.cpp', '.py')
     return msg if bad(code) and (old is None or not bad(old)) else ''
 
 
@@ -685,7 +751,7 @@ def apply_fix(run, ctx, target, code):
         code = sanitize_library(code)
     elif target == 'sol':
         code = fix_sol_includes(code, ctx)
-    elif target in ('naive', 'gen') and re.search(r'#\s*include\s+"', code):
+    elif target in ('naive', 'gen') and CODE_LANG == 'cpp' and re.search(r'#\s*include\s+"', code):
         run.log(f'rejected a {target}.cpp fix that includes a library file', show=False)
         return
     write(path, code)
@@ -739,7 +805,7 @@ def stress_loop(run, ctx, allowed=None):
                 history.append(f"{res['kind']} -> your answer for {name} was incomplete and was discarded")
                 continue
         problem = lint_test(target, code, old)
-        if target in ('naive', 'gen') and re.search(r'#\s*include\s+"', code):
+        if target in ('naive', 'gen') and CODE_LANG == 'cpp' and re.search(r'#\s*include\s+"', code):
             problem = f'{name} must be standalone: it must not include the library or any other local file'
         if target == 'lib' and downgraded(old, code):   # テストを通すために遅い方法へ逃げた
             problem = 'it replaced the required algorithm with a naive one'
@@ -850,7 +916,8 @@ def system_prompts(root, repo, graph):
 
 
 def make_ctx(root, repo, name, lib_rel, tdir_rel, spec, graph, seeds, eps=0.0, perf=''):
-    labels = {'lib': lib_rel, 'gen': f'{tdir_rel}/gen.cpp', 'sol': f'{tdir_rel}/sol.cpp', 'naive': f'{tdir_rel}/naive.cpp'}
+    ext = '.py' if lib_rel.endswith('.py') else '.cpp'
+    labels = {'lib': lib_rel, 'gen': f'{tdir_rel}/gen{ext}', 'sol': f'{tdir_rel}/sol{ext}', 'naive': f'{tdir_rel}/naive{ext}'}
     sys_lib, sys_test = system_prompts(root, repo, graph)
     return {'root': root, 'repo': repo, 'name': name, 'lib_rel': lib_rel, 'tdir_rel': tdir_rel, 'spec': spec,
             'graph': graph, 'seeds': seeds, 'eps': eps, 'perf': perf, 'labels': labels,
@@ -859,6 +926,7 @@ def make_ctx(root, repo, name, lib_rel, tdir_rel, spec, graph, seeds, eps=0.0, p
 
 
 def lib_context(a):
+    global CODE_LANG
     meta, body = parse_spec(a.spec)
 
     def one(k, default=''):
@@ -867,6 +935,7 @@ def lib_context(a):
     name, lib_rel = one('name'), one('path').replace('\\', '/').strip('/')
     if not name or not lib_rel:
         sys.exit('localgen: the spec header needs "name:" and "path:"')
+    CODE_LANG = 'python' if lib_rel.endswith('.py') else 'cpp'
     if not re.fullmatch(r'[A-Za-z0-9_.-]+', name):
         sys.exit('localgen: name must be ASCII letters, digits, "-", "_" or "."')
     root = os.path.abspath(a.root) if a.root else toplevel(os.getcwd())
@@ -887,7 +956,7 @@ def lib_context(a):
     # 参考コード: 仕様で指定したもの + lib/* から自動で 1 つ
     items = corpus(repo)
     exclude = [e for v in (a.exclude_ref or []) for e in v.split(',')]
-    auto = pick_refs(items, name, lib_rel, body, exclude) if not a.no_ref else []
+    auto = pick_refs(items, name, lib_rel, body, exclude) if not a.no_ref and CODE_LANG == 'cpp' else []
     refs = [(r, load_ref(repo, root, r)) for r in meta.get('ref', [])]
     for nm in auto:
         it = items[nm]
@@ -907,6 +976,8 @@ def write_test(run, ctx, key, user):
     def clean(code):
         if key == 'sol':
             return fix_sol_includes(code, ctx)
+        if CODE_LANG == 'python':
+            return code
         return re.sub(r'^[ \t]*#\s*include\s+"[^"]*"[ \t]*\n', '', code, flags=re.M)   # gen / naive はライブラリを読まない
 
     code = None
@@ -915,7 +986,7 @@ def write_test(run, ctx, key, user):
         if code:
             break
     if not code:
-        code = '// (the model returned no code)\nint main() {}\n'
+        code = '# (the model returned no code)\n' if CODE_LANG == 'python' else '// (the model returned no code)\nint main() {}\n'
     code = clean(code)
     for _ in range(2):   # 決まり違反 (gen の先頭コメントがない、sol が big を特別扱いする) を直させる
         msg = lint_test(key, code)
@@ -924,7 +995,7 @@ def write_test(run, ctx, key, user):
         run.log(f'  {key}.cpp breaks a rule; asking for a fix', show=False)
         fixed = extract_code(chat(run, key + '-rule', ctx['sys_test'],
                                   f'{user}\n\n# Your answer\n{fence(code)}\n\nProblem: {msg}\n'
-                                  'Output the complete corrected file in one ```cpp block.', 'low'))
+                                  f'Output the complete corrected file in one ```{CODE_LANG} block.', 'low'))
         if fixed:
             code = clean(fixed)
     if key == 'naive':   # 愚直解がライブラリと同じアルゴリズムなら、1 回だけ書き直させる
@@ -934,7 +1005,7 @@ def write_test(run, ctx, key, user):
             fixed = extract_code(chat(run, 'naive-redo', ctx['sys_test'],
                                       f'{user}\n\n# Your answer\n{fence(code)}\n\nProblem: this is not an independent '
                                       f'brute force: {why}\nRewrite it as a direct brute force. Output the complete '
-                                      'file in one ```cpp block.', think('naive')))
+                                      f'file in one ```{CODE_LANG} block.', think('naive')))
             if fixed:
                 code = clean(fixed)
     write(ctx['paths'][key], code)
@@ -1062,6 +1133,10 @@ def make_docs(run, ctx, res, problems=True):
     md = re.sub(r'^\s*```(?:markdown|md)?\s*\n|\n```\s*$', '', md.strip())
     m = re.match(r'#\s+(.+)\n', md)
     title, body = (m.group(1).strip(), md[m.end():]) if m else (ctx['name'], md)
+    if CODE_LANG == 'python':   # Library Checker の問題は探さない
+        write(P['docs'], '\n'.join([f'# {title}', '', f"コード: [`{L['lib']}`]({rel(P['lib'], ddir)})", '',
+                                    body.strip(), '']))
+        return [], []
     found, rejected = find_problems(run, ctx, lib) if problems else ([], [])
     out = [f'# {title}', '', f"コード: [`{L['lib']}`]({rel(P['lib'], ddir)})", '',
            '## 要確認: 解ける問題 (人がチェックする)', '',
@@ -1077,7 +1152,7 @@ def finish(run, ok, lines, fail=None):
     out = [f"[localgen] {run.kind} {run.name}: {'OK' if ok else 'FAIL'}"] + ['  ' + line for line in lines]
     if run.repairs:
         out.append('  repairs: ' + ', '.join(f'{k} x{v}' for k, v in sorted(run.repairs.items())))
-        bent = sorted({k.split(':')[0] for k in run.repairs} & {'naive.cpp', 'gen.cpp'})
+        bent = sorted({k.split(':')[0] for k in run.repairs} & {'naive.cpp', 'gen.cpp', 'naive.py', 'gen.py'})
         if bent:
             out.append(f"  note: repairs changed {', '.join(bent)}; check that the brute force was not bent "
                        'to match the library (naive.cpp changes passed the local brute-force check)')
@@ -1127,7 +1202,7 @@ def cmd_lib(a):
         for attempt in range(3):   # アルゴリズムがわからず、コードなしで断ることがある。出し直させる
             nudge = '' if attempt == 0 else (
                 '\n\nYour previous attempt ended without code. Write your best implementation of the specified '
-                'algorithm now, in one ```cpp block; the harness tests it and reports failures back to you.')
+                f'algorithm now, in one ```{CODE_LANG} block; the harness tests it and reports failures back to you.')
             code = extract_code(chat(run, 'library', ctx['sys_lib'], user + nudge, think('library')))
             if code:
                 break
@@ -1172,10 +1247,16 @@ def cmd_lib(a):
 # ---------------------------------------------------------------- test: ストレステストだけ
 
 def test_context(root, tdir, spec=''):
+    global CODE_LANG
+    if not os.path.isabs(tdir) and not os.path.isdir(tdir):   # test/<name> は --root から見たパスとして読む
+        tdir = os.path.join(root, tdir)
     tdir = os.path.abspath(tdir)
     tdir_rel = rel(tdir, root)
     sol = os.path.join(tdir, 'sol.cpp')
     incs = re.findall(r'^\s*#\s*include\s+"([^"]+)"', read(sol), re.M) if os.path.exists(sol) else []
+    if os.path.exists(os.path.join(tdir, 'sol.py')):   # Python のテスト: LIB = '<相対パス>' からライブラリを知る
+        CODE_LANG = 'python'
+        incs = re.findall(r"^LIB\s*=\s*'([^']+)'", read(os.path.join(tdir, 'sol.py')), re.M)
     lib = os.path.normpath(os.path.join(tdir, incs[-1])) if incs else ''
     lib_rel = rel(lib, root) if lib else f'{tdir_rel}/(library)'
     if not spec:   # 仕様の代わりに docs を渡す
