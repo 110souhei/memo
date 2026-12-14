@@ -7,7 +7,7 @@
 問題の選定は Claude の推測。このライブラリで解けることを確かめたら `[x]` にする。
 
 - [ ] [Library Checker - Aho Corasick](https://judge.yosupo.jp/problem/aho_corasick) (トライと失敗リンクそのもの)
-- [ ] [ABC362 G - Count Substring Query](https://atcoder.jp/contests/abc362/tasks/abc362_g) (`count_each`)
+- [x] [ABC362 G - Count Substring Query](https://atcoder.jp/contests/abc362/tasks/abc362_g) (`count_each`)
 - [ ] [ABC268 Ex - Taboo](https://atcoder.jp/contests/abc268/tasks/abc268_h) (`next` で進み、`cnt[v] > 0` なら貪欲に切る)
 
 ## 説明
