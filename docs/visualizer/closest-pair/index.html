@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>最近点対 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>最近点対</h1>
+    <p>平面の点の中で、いちばん近い 2 点を分割統治で見つける。境目の近くでは、少しの点だけを比べればよい。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>平面上の N 個の点から、距離がいちばん小さい 2 点の組 (最近点対) を見つける問題。全部の組を調べると O(N^2) かかる。</p>
+<p>点を x 座標の順に並べ、左右の半分に分けて、それぞれの最短距離を求める。小さい方を d とすると、あとは境目をまたぐ組だけを調べればよい。そのような組で d より近いものは、両方とも境目から d 未満のところにある。その帯の中の点を y 座標の順に見ると、y の差が d 未満の点は、1 点につき数個しかない。</p>
+    <p>計算量: O(N log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-point s-range" aria-hidden="true"></span>いま見ている区間の点</li>
+<li><span class="key k-point s-active" aria-hidden="true"></span>帯の中の点</li>
+<li><span class="key k-point s-cur" aria-hidden="true"></span>いま比べている 2 点</li>
+<li><span class="key k-point s-done" aria-hidden="true"></span>いまの最近点対</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま比べている組</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>境目の線</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>いまの最近点対</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="sort">点を x 座標の順に並べ、d ← ∞</span><span class="line" data-key="">分割(区間 [l, r)):</span><span class="line" data-key="leaf" style="--indent: 4">点が 1 個なら: 終わり</span><span class="line" data-key="split" style="--indent: 4">m ← 真ん中。左半分と右半分で、それぞれ分割(...)</span><span class="line" data-key="band" style="--indent: 4">境目の x から d 未満の点を、y 座標の順に並べる</span><span class="line" data-key="near" style="--indent: 4">帯の中の各点を、y の差が d 未満の点と比べる</span><span class="line" data-key="upd" style="--indent: 8">d より近ければ: d と最近点対を更新する</span><span class="line" data-key="end">d が最近点対の距離</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>分割統治</code></dt>
+        <dd>問題を小さく分けて解き、その答えを組み合わせて元の問題を解く方法。</dd>
+        <dt><code>帯</code></dt>
+        <dd>境目の縦線から左右に d 未満の範囲。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_5_A" target="_blank" rel="noopener">AOJ CGL_5_A - Closest Pair</a><span class="note">そのまま</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/closest_pair" target="_blank" rel="noopener">Library Checker - Closest Pair</a><span class="note">点の番号を答える</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

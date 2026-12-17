@@ -59,7 +59,7 @@
     <div class="col-side">
         <section>
             <h2>疑似コード</h2>
-            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">fail[0] ← -1, j ← -1</span><span class="line" data-key="fback">i = 0..|S|-1 の順に:</span><span class="line" data-key="fback">    j ≧ 0 かつ S[i] ≠ S[j] の間: j ← fail[j]</span><span class="line" data-key="fset">    j を 1 増やし、fail[i+1] ← j</span><span class="line" data-key=""></span><span class="line" data-key="start">j ← 0</span><span class="line" data-key="back">i = 0..|T|-1 の順に:</span><span class="line" data-key="back">    j ≧ 0 かつ T[i] ≠ S[j] の間: j ← fail[j]</span><span class="line" data-key="match">    j を 1 増やす</span><span class="line" data-key="found">    j = |S| なら: 位置 i-|S|+1 で一致。j ← fail[j]</span></pre>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">fail[0] ← -1, j ← -1</span><span class="line" data-key="fback">i = 0..|S|-1 の順に:</span><span class="line" data-key="fback" style="--indent: 4">j ≧ 0 かつ S[i] ≠ S[j] の間: j ← fail[j]</span><span class="line" data-key="fset" style="--indent: 4">j を 1 増やし、fail[i+1] ← j</span><span class="line" data-key=""></span><span class="line" data-key="start">j ← 0</span><span class="line" data-key="back">i = 0..|T|-1 の順に:</span><span class="line" data-key="back" style="--indent: 4">j ≧ 0 かつ T[i] ≠ S[j] の間: j ← fail[j]</span><span class="line" data-key="match" style="--indent: 4">j を 1 増やす</span><span class="line" data-key="found" style="--indent: 4">j = |S| なら: 位置 i-|S|+1 で一致。j ← fail[j]</span></pre>
         </section>
         <div id="side-views" class="col-side"></div>
     </div>

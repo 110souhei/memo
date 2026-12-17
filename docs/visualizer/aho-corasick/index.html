@@ -60,7 +60,7 @@
     <div class="col-side">
         <section>
             <h2>疑似コード</h2>
-            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="trie">全パターンをトライ木に入れる</span><span class="line" data-key=""></span><span class="line" data-key="bfs">根から近い順に、各頂点 v (親 p、辺の文字 c) について:</span><span class="line" data-key="fail">    q ← fail[p] から、c で進める頂点まで失敗リンクをたどる</span><span class="line" data-key="fail">    fail[v] ← q から c で進んだ頂点 (なければ根)</span><span class="line" data-key=""></span><span class="line" data-key="scan">v ← 根。T の各文字 c について:</span><span class="line" data-key="back">    v から c で進めない間: v ← fail[v]</span><span class="line" data-key="go">    v ← c で進んだ頂点 (なければ根)</span><span class="line" data-key="hit">    v と、v から失敗リンクで届く頂点のパターンが現れた</span></pre>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="trie">全パターンをトライ木に入れる</span><span class="line" data-key=""></span><span class="line" data-key="bfs">根から近い順に、各頂点 v (親 p、辺の文字 c) について:</span><span class="line" data-key="fail" style="--indent: 4">q ← fail[p] から、c で進める頂点まで失敗リンクをたどる</span><span class="line" data-key="fail" style="--indent: 4">fail[v] ← q から c で進んだ頂点 (なければ根)</span><span class="line" data-key=""></span><span class="line" data-key="scan">v ← 根。T の各文字 c について:</span><span class="line" data-key="back" style="--indent: 4">v から c で進めない間: v ← fail[v]</span><span class="line" data-key="go" style="--indent: 4">v ← c で進んだ頂点 (なければ根)</span><span class="line" data-key="hit" style="--indent: 4">v と、v から失敗リンクで届く頂点のパターンが現れた</span></pre>
         </section>
         <div id="side-views" class="col-side"></div>
     </div>

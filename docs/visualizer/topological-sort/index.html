@@ -60,7 +60,7 @@
     <div class="col-side">
         <section>
             <h2>疑似コード</h2>
-            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">deg[v] ← v に入る辺の本数</span><span class="line" data-key="init">deg[v] = 0 の頂点を全部キューに入れる</span><span class="line" data-key="pop">キューが空でない間:</span><span class="line" data-key="pop">    先頭の v を取り出し、答えの末尾に加える</span><span class="line" data-key="edge">    v から出る各辺 v → u について:</span><span class="line" data-key="edge">        deg[u] を 1 減らす</span><span class="line" data-key="push">        deg[u] = 0 になったら u をキューに入れる</span><span class="line" data-key="end">答えに全頂点があれば完成、なければ閉路がある</span></pre>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">deg[v] ← v に入る辺の本数</span><span class="line" data-key="init">deg[v] = 0 の頂点を全部キューに入れる</span><span class="line" data-key="pop">キューが空でない間:</span><span class="line" data-key="pop" style="--indent: 4">先頭の v を取り出し、答えの末尾に加える</span><span class="line" data-key="edge" style="--indent: 4">v から出る各辺 v → u について:</span><span class="line" data-key="edge" style="--indent: 8">deg[u] を 1 減らす</span><span class="line" data-key="push" style="--indent: 8">deg[u] = 0 になったら u をキューに入れる</span><span class="line" data-key="end">答えに全頂点があれば完成、なければ閉路がある</span></pre>
         </section>
         <div id="side-views" class="col-side"></div>
     </div>

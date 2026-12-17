@@ -60,7 +60,7 @@
     <div class="col-side">
         <section>
             <h2>疑似コード</h2>
-            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">S ← 空のスタック, best ← 0</span><span class="line" data-key="scan">i = 0, 1, ..., N (h[N] = 0 とみなす) の順に:</span><span class="line" data-key="pop">    S の一番上の棒 j が h[j] ≧ h[i] である間:</span><span class="line" data-key="pop">        j を取り出す</span><span class="line" data-key="left">        左端 ← (S が空なら 0、そうでなければ S の一番上 + 1)</span><span class="line" data-key="left">        best ← max(best, h[j] × (i - 左端))</span><span class="line" data-key="push">    i を S に積む</span><span class="line" data-key="end">best が答え</span></pre>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">S ← 空のスタック, best ← 0</span><span class="line" data-key="scan">i = 0, 1, ..., N (h[N] = 0 とみなす) の順に:</span><span class="line" data-key="pop" style="--indent: 4">S の一番上の棒 j が h[j] ≧ h[i] である間:</span><span class="line" data-key="pop" style="--indent: 8">j を取り出す</span><span class="line" data-key="left" style="--indent: 8">左端 ← (S が空なら 0、そうでなければ S の一番上 + 1)</span><span class="line" data-key="left" style="--indent: 8">best ← max(best, h[j] × (i - 左端))</span><span class="line" data-key="push" style="--indent: 4">i を S に積む</span><span class="line" data-key="end">best が答え</span></pre>
         </section>
         <div id="side-views" class="col-side"></div>
     </div>

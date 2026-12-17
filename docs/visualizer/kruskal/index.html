@@ -60,7 +60,7 @@
     <div class="col-side">
         <section>
             <h2>疑似コード</h2>
-            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="sort">辺をコストの小さい順に並べる</span><span class="line" data-key="init">各頂点を、1 頂点だけのグループにする</span><span class="line" data-key="look">各辺 (u, v, w) を順に見る:</span><span class="line" data-key="same">    u と v が同じグループなら: 使わない (閉路になる)</span><span class="line" data-key="merge">    違うグループなら:</span><span class="line" data-key="merge">        辺を採用し、合計に w を足す</span><span class="line" data-key="merge">        u と v のグループを 1 つにまとめる</span><span class="line" data-key="end">採用した辺が最小全域木になる</span></pre>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="sort">辺をコストの小さい順に並べる</span><span class="line" data-key="init">各頂点を、1 頂点だけのグループにする</span><span class="line" data-key="look">各辺 (u, v, w) を順に見る:</span><span class="line" data-key="same" style="--indent: 4">u と v が同じグループなら: 使わない (閉路になる)</span><span class="line" data-key="merge" style="--indent: 4">違うグループなら:</span><span class="line" data-key="merge" style="--indent: 8">辺を採用し、合計に w を足す</span><span class="line" data-key="merge" style="--indent: 8">u と v のグループを 1 つにまとめる</span><span class="line" data-key="end">採用した辺が最小全域木になる</span></pre>
         </section>
         <div id="side-views" class="col-side"></div>
     </div>

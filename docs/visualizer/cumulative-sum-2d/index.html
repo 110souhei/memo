@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2 次元累積和 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>2 次元累積和</h1>
+    <p>左上からの和を表に作っておき、どんな長方形の和も 4 つの値の足し引きだけで答える。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>数の書かれた H × W の表に対して、長方形の範囲の和を何回も聞かれる問題を解く。</p>
+<p>S[i][j] を、上から i 行・左から j 列の長方形の和とする (0 行や 0 列の和は 0)。S は左上から順に、すでに作った 3 つの値から計算できる。行 x1 以上 x2 未満・列 y1 以上 y2 未満の長方形の和は、大きい長方形から上と左のはみ出しを引き、2 回引いた左上の角を足し戻すと求まる。</p>
+    <p>計算量: 構築 O(HW), 1 回の質問 O(1)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-cur" aria-hidden="true"></span>いま計算したマス</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>足すマス</li>
+<li><span class="key k-cell s-alt" aria-hidden="true"></span>引くマス</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>聞かれている長方形</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">S[0][j] ← 0, S[i][0] ← 0</span><span class="line" data-key="build">i, j を 0 から順に:</span><span class="line" data-key="build" style="--indent: 4">S[i+1][j+1] ← S[i][j+1] + S[i+1][j] - S[i][j] + A[i][j]</span><span class="line" data-key=""></span><span class="line" data-key="">長方形の和(x1, y1, x2, y2):</span><span class="line" data-key="query" style="--indent: 4">S[x2][y2] - S[x1][y2] - S[x2][y1] + S[x1][y1] を返す</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>包除原理</code></dt>
+        <dd>重ねて数えた部分を引き、引きすぎた部分を足し戻す数え方。</dd>
+        <dt><code>半開区間</code></dt>
+        <dd>行は x1 以上 x2 未満、列は y1 以上 y2 未満。右端と下端を含まないので、足し引きに 1 のずれが出ない。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc106/tasks/abc106_d" target="_blank" rel="noopener">ABC106 D - AtCoder Express 2</a><span class="note">区間を 2 次元の点と見る</span></li>
+        <li><a href="https://atcoder.jp/contests/abc331/tasks/abc331_d" target="_blank" rel="noopener">ABC331 D - Tile Pattern</a><span class="note">くり返し模様の長方形の和</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_5_B" target="_blank" rel="noopener">AOJ DSL_5_B - The Maximum Number of Overlaps</a><span class="note">逆向きに使う (2 次元のいもす法)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>二部グラフの最大マッチング (増加路) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>二部グラフの最大マッチング (増加路)</h1>
+    <p>左と右の頂点を、重ならないようにできるだけ多く組にする。組み替えの道を探して 1 組ずつ増やす。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>頂点が左と右の 2 つに分かれ、辺が左と右の間にだけあるグラフを二部グラフという。どの 2 本も端の頂点を共有しない辺の集まりをマッチングと呼び、辺の本数が最大のものを最大マッチングという。</p>
+<p>まだ組になっていない左の頂点から出発し、「使っていない辺」と「使っている辺」を交互に通って、組になっていない右の頂点に着く道を増加路という。道の上の辺の使う・使わないを入れ替えると、組が 1 つ増える。増加路がなくなれば最大である。</p>
+    <p>計算量: O(V × E) (最短の増加路をまとめて探す Hopcroft-Karp 法なら O(E √V))</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node" aria-hidden="true"></span>組になっていない</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>組になった</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いま相手を探している頂点</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま調べている辺</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>マッチングの辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="each">左の各頂点 s について: 増加路を探す(s)</span><span class="line" data-key=""></span><span class="line" data-key="">増加路を探す(v):</span><span class="line" data-key="try" style="--indent: 4">v から出る各辺 v - u (u は右、まだ調べていない) について:</span><span class="line" data-key="free" style="--indent: 8">u が組になっていなければ: v と u を組にして成功</span><span class="line" data-key="move" style="--indent: 8">u の相手 w を、別の右の頂点へ移せるか調べる: 増加路を探す(w)</span><span class="line" data-key="swap" style="--indent: 12">成功したら: v と u を組にして成功</span><span class="line" data-key="fail" style="--indent: 4">どの辺でもだめなら: 失敗</span><span class="line" data-key="end">組の数が最大マッチングの大きさ</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>増加路</code></dt>
+        <dd>組になっていない頂点から始まり、使っていない辺と使っている辺が交互に並び、組になっていない頂点で終わる道。</dd>
+        <dt><code>最小頂点被覆</code></dt>
+        <dd>すべての辺の少なくとも片方の端を含む、最小の頂点の集まり。二部グラフでは、その大きさが最大マッチングと等しい (König の定理)。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_7_A" target="_blank" rel="noopener">AOJ GRL_7_A - Bipartite Matching</a><span class="note">そのまま</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/bipartitematching" target="_blank" rel="noopener">Library Checker - Matching on Bipartite Graph</a><span class="note">大きい入力 (Hopcroft-Karp 法がいる)</span></li>
+        <li><a href="https://atcoder.jp/contests/abc091/tasks/arc092_a" target="_blank" rel="noopener">ABC091 C - 2D Plane 2N Points</a><span class="note">組める点どうしを辺で結ぶ</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

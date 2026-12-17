@@ -30,9 +30,21 @@ One call, no DOM access, 4-space indent, short Japanese comments. Helper functio
 - '' or undefined: plain.
 For edges, lines and links: 'use' solid dark, 'alt' dashed dark, 'skip' dotted gray, 'done' colored by group, 'now' extra thick (may be combined, e.g. 'use now'), '' thin gray.
 
+## Common mistakes (avoid them)
+- Messages in a page file that contain `${...}` are JavaScript template literals: compute every `${...}` from the current values and keep all other characters exactly as they are. `[A | B]` is not used in messages; the page file says in words when a part is added.
+- Variable names left in messages: write `点 ${p} を積む`, never `点 p を積む`.
+- A value that is not known yet is null (blank cell), not 0, '-' or 'null'. Infinity is the string '∞'.
+- 'off' is only for elements that are excluded or finished, not for elements that were not looked at yet.
+- The state of a finished element or edge must still be there in all later steps: keep it in an array, do not derive it from the current step only.
+- The edges between a node and its parent in a tree view are drawn automatically. Never pass them again as `links`; mark them with `edgeState` of the child.
+- A mark that belongs to one operation or query (visited, used, range) must be cleared when the next operation starts.
+- Use only states that the page file mentions.
+- `parse` must return exactly the object that the page file describes; the tester passes it to another program.
+- views() must return the same views in every step, also in the first and the last one.
+
 ## Views (every view has `type` and a Japanese `name`)
 - { type: 'graph', name, directed, nodes: [{ label, sub, state, group }], edges: [{ u, v, label, state, group }] }
-  label defaults to the vertex number; sub is a small text of at most 6 characters inside the circle; edge label is e.g. the weight. At most 20 nodes.
+  A node may have `pos: [x, y]` (0..720, 0..440), its initial place when the preset has no pos. label defaults to the vertex number; sub is a small text of at most 6 characters inside the circle; edge label is e.g. the weight. At most 20 nodes.
 - { type: 'tree', name, nodes: [{ parent, label, sub, state, group, edgeLabel, edgeState }], links: [{ u, v, state, group }] }
   parent is a node index or -1 for a root (several roots are allowed); nodes may be added from step to step; children are drawn in index order; links are extra curved arrows (failure links etc.). At most 40 nodes.
 - { type: 'plane', name, points: [{ x, y, label, state, group }], lines: [{ from: [x, y], to: [x, y], state, group }], polygons: [{ points: [[x, y], ...], state, group }], circles: [{ x, y, r, state, group }] }
@@ -50,6 +62,7 @@ For edges, lines and links: 'use' solid dark, 'alt' dashed dark, 'skip' dotted g
 - Viz.parseGraph(text, { maxN, maxM, weighted, minW, maxW, loops }) -> { n, edges: [{ u, v, w }] }: first line "N M", then "u v" or "u v w" (0-indexed). loops (default false): allow self-loops. Defaults maxN 12, maxM 30, minW 0, maxW 99.
 - Viz.parseArray(text, { min, max, lo, hi }) -> number[]: integers separated by spaces; min..max is the allowed length (default 1..16), lo..hi the allowed value (default -99..99).
 - Viz.parsePoints(text, { min, max, lo, hi }) -> [[x, y], ...]: one "x y" per line, integers; defaults 1..30 points, -100..100.
+- Viz.parseQueries(text, { forms, array, maxQ }) -> { a, queries: [{ kind, args }] }: if `array` (the options of parseArray) is given, the first non-blank line is the array a. Every other line is a query of one of the forms, e.g. forms ['set p x', 'min l r']: `set 2 5` -> { kind: 'set', args: [2, 5] }. Arguments are integers. Default maxQ 12; at least one query is required. Check the ranges of the arguments yourself with Viz.fail.
 - Viz.parseWords(text, { min, max, maxLen }) -> string[]: one word per line (ASCII letters and digits); defaults 1..8 words, maxLen 20.
 - Viz.randomGraph({ n, m, weighted, minW, maxW, acyclic, connected, simple }) -> text in the parseGraph format, no self-loops, no duplicate edges; acyclic: every edge goes forward in a random vertex order; connected: first a random spanning tree (as an undirected graph); simple: not both u-v and v-u.
 - Viz.randomArray(length, lo, hi) -> text. Viz.randomWord(length, letters) -> string.

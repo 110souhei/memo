@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Z アルゴリズム ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Z アルゴリズム</h1>
+    <p>文字列の各位置から始まる部分が、先頭と何文字一致するかを、一致のわかった区間を使い回して線形時間で求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>長さ N の文字列 s の各位置 i について、s 自身と、s の i 文字目から後ろの部分との、最長共通接頭辞 (先頭から続けて一致する部分) の長さを z[i] とする。Z アルゴリズムは、全部の z[i] を O(N) で求める。</p>
+<p>先頭と一致することがわかっている区間のうち、右端がいちばん右のものを [l, r) とする。i がその中にあれば、s[i..r) は s[i-l..r-l) と同じ文字列なので、z[i - l] の値がそのまま使える。区間の右端を超える部分だけを実際に比べる。比べて一致するたびに r が右へ進むので、比較は全部で O(N) 回になる。</p>
+<p>文字列検索では、「探す文字列 + 区切り + 本文」の z を求め、値が探す文字列の長さになる位置を見つける。</p>
+    <p>計算量: O(N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-range" aria-hidden="true"></span>区間 [l, r)</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いま求めている位置 i</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>使い回した z[i-l] と、一致した部分</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>決まった z</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">z[0] ← N, l ← r ← 0</span><span class="line" data-key="loop">i = 1, 2, ..., N-1 の順に:</span><span class="line" data-key="reuse" style="--indent: 4">i &lt; r なら: z[i] ← min(z[i-l], r - i)</span><span class="line" data-key="none" style="--indent: 4">i ≧ r なら: z[i] ← 0</span><span class="line" data-key="extend" style="--indent: 4">s[z[i]] = s[i + z[i]] の間: z[i] ← z[i] + 1</span><span class="line" data-key="upd" style="--indent: 4">i + z[i] &gt; r なら: l ← i, r ← i + z[i]</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>接頭辞</code></dt>
+        <dd>文字列の先頭からの一部分。</dd>
+        <dt><code>[l, r)</code></dt>
+        <dd>先頭の r - l 文字と一致することがわかっている区間。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/zalgorithm" target="_blank" rel="noopener">Library Checker - Z Algorithm</a><span class="note">そのまま</span></li>
+        <li><a href="https://atcoder.jp/contests/abc141/tasks/abc141_e" target="_blank" rel="noopener">ABC141 E - Who Says a Pun?</a><span class="note">全部の開始位置で z を求める</span></li>
+        <li><a href="https://atcoder.jp/contests/abc284/tasks/abc284_f" target="_blank" rel="noopener">ABC284 F - ABCBAC</a><span class="note">2 つの文字列を区切ってつなぐ</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

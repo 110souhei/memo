@@ -62,7 +62,7 @@
     <div class="col-side">
         <section>
             <h2>疑似コード</h2>
-            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="sort">点を (x, y) の小さい順に並べる</span><span class="line" data-key="start">H ← 空のスタック</span><span class="line" data-key="add">下側: 左から右へ、各点 p について:</span><span class="line" data-key="pop">    H の末尾 2 点 a, b と p が左に曲がらない間: b を捨てる</span><span class="line" data-key="add">    p を H に積む</span><span class="line" data-key="turn">上側: 右から左へ、同じことをする (下側の点は捨てない)</span><span class="line" data-key="end">H が凸包の頂点 (反時計回り)</span></pre>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="sort">点を (x, y) の小さい順に並べる</span><span class="line" data-key="start">H ← 空のスタック</span><span class="line" data-key="add">下側: 左から右へ、各点 p について:</span><span class="line" data-key="pop" style="--indent: 4">H の末尾 2 点 a, b と p が左に曲がらない間: b を捨てる</span><span class="line" data-key="add" style="--indent: 4">p を H に積む</span><span class="line" data-key="turn">上側: 右から左へ、同じことをする (下側の点は捨てない)</span><span class="line" data-key="end">H が凸包の頂点 (反時計回り)</span></pre>
         </section>
         <div id="side-views" class="col-side"></div>
     </div>

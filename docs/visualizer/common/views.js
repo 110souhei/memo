@@ -24,7 +24,9 @@
     // 状態をクラス (s-active など) と色 (--c) にする
     function paint(e, item) {
         if (item === null || typeof item !== 'object') return e;
-        for (const w of words(item.state)) e.classList.add('s-' + w);
+        // 塗りが重なったら、濃いものを優先する (active > done > range)
+        const ws = words(item.state), top = ['active', 'done', 'range'].find(w => ws.includes(w));
+        for (const w of ws) if (w === top || !['active', 'done', 'range'].includes(w)) e.classList.add('s-' + w);
         const g = item.group || 0;
         e.style.setProperty('--c', g < 8 ? `var(--c${g})` : 'var(--c-none)');
         return e;
@@ -71,7 +73,7 @@
     function drawGraph(box, view, prev, ctx) {
         const root = svg(box, 'svg', { class: 'viz draggable', viewBox: '0 0 720 440' });
         const layer = svg(root, 'g'), n = view.nodes.length, r = n > 12 ? 21 : 28;
-        if (!ctx.pos || ctx.pos.length !== n) ctx.pos = circleLayout(n);
+        if (!ctx.pos || ctx.pos.length !== n) ctx.pos = view.nodes.every(v => v.pos) ? view.nodes.map(v => v.pos) : circleLayout(n);
         // 同じ 2 頂点を結ぶ辺は、重ならないようにずらす
         const count = {}, key = (u, v) => view.directed || u < v ? u + ',' + v : v + ',' + u;
         const edges = view.edges.map(e => {

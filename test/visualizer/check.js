@@ -8,6 +8,11 @@ const STATES = ['active', 'done', 'range', 'cur', 'off', 'use', 'alt', 'skip', '
 const TYPES = { graph: ['nodes', 'edges'], tree: ['nodes'], plane: ['points'], bars: ['values'], table: ['rows'], list: ['items'] };
 
 function load(name) {
+    // localgen がファイルに残すことのある ``` の行を取り除く
+    for (const p of [path.join(PAGES, name, 'algo.js'), path.join(__dirname, 'brute', name + '.js')]) {
+        const s = read(p), t = s.replace(/^```.*\r?\n?/gm, '');
+        if (s !== t) fs.writeFileSync(p, t);
+    }
     let algo = null;
     const ctx = vm.createContext({ console, structuredClone, __set: a => { algo = a; } });
     vm.runInContext(read(path.join(PAGES, 'common/helpers.js')) + ';Viz.define = __set;\n' + read(path.join(PAGES, name, 'algo.js')), ctx, { filename: name + '/algo.js', timeout: 5000 });
@@ -15,7 +20,13 @@ function load(name) {
     const md = read(path.join(__dirname, 'pages', name + '.md'));
     const pseudo = md.split('## 疑似コード')[1].split('\n## ')[0];
     const legend = [...((md.split('## 凡例')[1] || '').split('\n## ')[0]).matchAll(/^(node|edge|cell|bar|box|point|polygon)((?: [a-z]+)+): /gm)].map(m => m[1] + m[2]);
-    return { algo, legend, keys: new Set([...pseudo.matchAll(/^([a-z0-9]+)\|/gm)].map(m => m[1])) };
+    // 無限ループで検査が止まらないように、時間を区切って呼ぶ
+    const call = (what, f) => {
+        ctx.__f = f;
+        try { return vm.runInContext('__f()', ctx, { timeout: 5000 }); }
+        catch (e) { throw e.code === 'ERR_SCRIPT_EXECUTION_TIMEOUT' ? new Error(`${what} does not finish within 5 seconds: there is an infinite loop`) : e; }
+    };
+    return { algo, call, legend, keys: new Set([...pseudo.matchAll(/^([a-z0-9]+)\|/gm)].map(m => m[1])) };
 }
 
 function checkItem(x, where) {
@@ -71,8 +82,9 @@ function collect(views, seen) {
 }
 
 function checkNode(name, runs = 300) {
-    const seen = new Set(), { algo, keys, legend } = load(name), used = new Set(), lens = [];
+    const seen = new Set(), { algo, call, keys, legend } = load(name), used = new Set(), lens = [];
     for (const k of ['inputHelp', 'presets', 'random', 'parse', 'run']) if (!algo[k]) throw new Error(`Viz.define: ${k} is missing`);
+    for (const p of algo.presets) if (!p.text || /random|ランダム|乱数/i.test(p.name)) throw new Error(`remove the preset "${p.name}": "Random" in the page file describes the function random(), it is not a preset`);
     const brute = require(path.join(__dirname, 'brute', name + '.js'));
     const texts = algo.presets.map(p => p.text).concat(Array.from({ length: runs }, () => algo.random()));
     texts.forEach((text, t) => {
@@ -80,11 +92,14 @@ function checkNode(name, runs = 300) {
         let shape = null;
         try {
             const input = algo.parse(text), copy = structuredClone(input);
-            const result = algo.run(input, (at, msg, views) => {
+            const result = call('run()', () => algo.run(input, (at, msg, views) => {
                 const i = steps.length;
                 try {
                     for (const k of [].concat(at)) { if (!keys.has(k)) throw new Error(`unknown pseudo-code key "${k}"`); used.add(k); }
                     if (typeof msg !== 'string' || !msg || /undefined|NaN|\[object|Infinity/.test(msg)) throw new Error(`bad message: ${msg}`);
+                    const left = msg.match(/\[[a-z]( [-+] \w+)?\]|(^|[\s(、])[a-z] (→|- [a-z]\b)|→ [a-z]\b|\b(old|new)\b/);
+                    if (left && !/^[a-z]+$/i.test(text.trim())) throw new Error(`the message still has a variable name ("${left[0].trim()}") where the value must be: ${msg}`);
+                    if (!/[。」)]$/.test(msg)) throw new Error(`the message must end with 。: ${msg}`);
                     shape = checkViews(structuredClone(views), shape);
                     collect(views, seen);
                     if (t < algo.presets.length && algo.presets[t].pos && views[0].type !== 'graph') throw new Error('remove pos from the presets: it is only for a main view of type graph');
@@ -92,19 +107,22 @@ function checkNode(name, runs = 300) {
                 } catch (e) { throw new Error(`step ${i} ("${msg}"): ${e.message}`); }
                 steps.push(msg);
                 if (steps.length > 600) throw new Error('more than 600 steps');
-            });
-            const want = JSON.stringify(brute(copy)), got = JSON.stringify(result);
+            }));
+            const want = JSON.stringify(call('the brute force', () => brute(copy, structuredClone(result)))), got = JSON.stringify(result);
             if (want !== got) throw new Error(`wrong result ${got}, brute force says ${want}`);
             if (t < algo.presets.length) lens.push(steps.length);
         } catch (e) { throw new Error(`${label}\n${text}\n-> ${e.message}\n${(e.stack || '').split('\n').filter(l => l.includes('algo.js')).slice(0, 2).join('\n')}`); }
     });
     for (const bad of ['', 'x y z', '0', '-1 -1', '99 99', '3 1\n0 9 9 9']) {
-        try { const input = algo.parse(bad); algo.run(input, () => { }); } catch (e) { if (!/[぀-ヿ一-鿿]/.test(e.message)) throw new Error(`bad input ${JSON.stringify(bad)} gives a non-Japanese error: ${e.message}`); }
+        try { call('parse() or run()', () => algo.run(algo.parse(bad), () => { })); } catch (e) { if (!/[぀-ヿ一-鿿]/.test(e.message)) throw new Error(`bad input ${JSON.stringify(bad)} gives a non-Japanese error: ${e.message}`); }
     }
     const unused = [...keys].filter(k => !used.has(k)), unseen = legend.filter(l => !l.split(' ').slice(1).every(w => seen.has(l.split(' ')[0] + ' ' + w)));
     if (unused.length) throw new Error(`these pseudo-code keys are never passed in \`at\`: ${unused.join(', ')}`);
     if (unseen.length) throw new Error(`the legend explains these states, but no view ever has them: ${unseen.join(', ')}`);
-    return `${texts.length} inputs ok, preset steps ${lens.join('/')}`;
+    // 凡例にない状態は、説明文だけで意味がわかるか目で確かめる (いま見ている要素の cur, now と、答えのマスの done は除く)
+    const known = new Set(legend.flatMap(l => l.split(' ').slice(1).map(w => l.split(' ')[0] + ' ' + w)));
+    const extra = [...seen].filter(x => !known.has(x) && !/ (cur|now)$|^cell done$/.test(x));
+    return `${texts.length} inputs ok, preset steps ${lens.join('/')}${extra.length ? ' (not in the legend: ' + extra.join(', ') + ')' : ''}`;
 }
 
 async function browser(names) {

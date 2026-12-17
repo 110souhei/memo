@@ -59,7 +59,7 @@
     <div class="col-side">
         <section>
             <h2>疑似コード</h2>
-            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">L ← 空の列</span><span class="line" data-key="read">A の各要素 x を前から順に:</span><span class="line" data-key="find">    p ← L の中で x 以上の値がある最初の位置</span><span class="line" data-key="append">    p がなければ: x を L の末尾に加える</span><span class="line" data-key="replace">    あれば: L[p] ← x に置き換える</span><span class="line" data-key="prev">    x の 1 つ前の要素 ← L[p-1] だった要素</span><span class="line" data-key="end">L の長さが答え。1 つ前の要素を逆にたどると LIS が求まる</span></pre>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">L ← 空の列</span><span class="line" data-key="read">A の各要素 x を前から順に:</span><span class="line" data-key="find" style="--indent: 4">p ← L の中で x 以上の値がある最初の位置</span><span class="line" data-key="append" style="--indent: 4">p がなければ: x を L の末尾に加える</span><span class="line" data-key="replace" style="--indent: 4">あれば: L[p] ← x に置き換える</span><span class="line" data-key="prev" style="--indent: 4">x の 1 つ前の要素 ← L[p-1] だった要素</span><span class="line" data-key="end">L の長さが答え。1 つ前の要素を逆にたどると LIS が求まる</span></pre>
         </section>
         <div id="side-views" class="col-side"></div>
     </div>

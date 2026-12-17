@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>最短経路 (Bellman-Ford 法) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>最短経路 (Bellman-Ford 法)</h1>
+    <p>負のコストの辺があっても使える最短経路。全部の辺を見ることを、高々 N 回くり返す。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>辺に負のコストもあるグラフで、出発点 s から各頂点への最短距離を求める。コストの合計が負の閉路 (負閉路) に s から届くときは、何周もするといくらでも短くなるので、最短距離が決まらない。</p>
+<p>辺 u → v を見て、dist[u] + w の方が小さければ dist[v] を更新することを緩和という。全部の辺を 1 回ずつ緩和することを k 回くり返すと、辺を k 本まで使う最短経路は必ず求まっている。負閉路がなければ最短経路の辺は N - 1 本以下なので、N 回目にまだ更新があれば負閉路がある。</p>
+    <p>計算量: O(N × M)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node" aria-hidden="true"></span>まだ届いていない</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>距離がわかっている頂点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>最短距離が確定</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま見ている辺</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>最短経路の辺 (いまの時点)</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">dist[v] ← ∞, dist[s] ← 0</span><span class="line" data-key="round">1 回目から N 回目まで:</span><span class="line" data-key="edge" style="--indent: 4">全部の辺 u → v (コスト w) について:</span><span class="line" data-key="relax" style="--indent: 8">dist[u] + w &lt; dist[v] なら dist[v] ← dist[u] + w</span><span class="line" data-key="stop" style="--indent: 4">1 度も更新がなければ: dist が答え。終わる</span><span class="line" data-key="neg">N 回目にも更新があれば: 負閉路がある</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>緩和</code></dt>
+        <dd>辺を 1 本使って、距離を短くできるかを調べて更新すること。</dd>
+        <dt><code>負閉路</code></dt>
+        <dd>1 周したときのコストの合計が負になる閉路。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_1_B" target="_blank" rel="noopener">AOJ GRL_1_B - Single Source Shortest Path (Negative Edges)</a><span class="note">そのまま</span></li>
+        <li><a href="https://atcoder.jp/contests/abc061/tasks/abc061_d" target="_blank" rel="noopener">ABC061 D - Score Attack</a><span class="note">符号を反転して最長経路を求める</span></li>
+    </ul>
+    <p class="source">C++ の実装: <a href="https://github.com/110souhei/memo/blob/main/Graph/bellman_ford.hpp">Graph/bellman_ford.hpp</a></p>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 // 練習問題のリンクが開けて、題名が合うかを調べる。使い方: node links.js <名前>...
 const fs = require('fs'), path = require('path');
-const norm = s => s.normalize('NFKC').toLowerCase().replace(/&#39;|&amp;|[^a-z0-9ぁ-んァ-ヶ一-龠]/g, '');
+const norm = s => s.normalize('NFKC').toLowerCase().replace(/&#\d+;|&[a-z]+;|[^a-z0-9ぁ-んァ-ヶ一-龠]/g, '');
 (async () => {
     let bad = 0;
     for (const name of process.argv.slice(2)) {

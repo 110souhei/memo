@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Union-Find ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Union-Find</h1>
+    <p>グループを 1 つにまとめることと、同じグループかの判定を、木の根を比べるだけで高速に行う。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>N 個の要素をグループに分けて管理し、2 つのグループを 1 つにまとめる操作と、2 つの要素が同じグループかを調べる操作を行うデータ構造。素集合データ構造ともいう。</p>
+<p>グループごとに 1 本の木を作り、根をグループの代表にする。同じグループかどうかは、根が同じかで判定する。まとめるときは、片方の根をもう片方の根の子にする。</p>
+<p>木が深いと遅くなるので、2 つの工夫をする。小さい木を大きい木の下につなぐ (union by size) と、深さは log N 以下になる。根を探した道の頂点を、直接根につなぎ直す (経路圧縮) と、次からすぐに根へ着く。</p>
+    <p>計算量: 1 回あたり O(α(N)) (ならし。ほぼ定数)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-cur" aria-hidden="true"></span>いま見ている頂点</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>根を探した道</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>根 (色はグループ)</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま加えた・つなぎ直した辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">par[v] ← v, size[v] ← 1    (全員が 1 人のグループ)</span><span class="line" data-key=""></span><span class="line" data-key="">根(v):</span><span class="line" data-key="climb" style="--indent: 4">par[v] = v になるまで親へ進む</span><span class="line" data-key="comp" style="--indent: 4">通った頂点の親を、全部その根にする</span><span class="line" data-key=""></span><span class="line" data-key="">まとめる(u, v):</span><span class="line" data-key="find" style="--indent: 4">u ← 根(u), v ← 根(v)</span><span class="line" data-key="eq" style="--indent: 4">u = v なら: すでに同じグループ</span><span class="line" data-key="link" style="--indent: 4">小さい木の根の親を、大きい木の根にする</span><span class="line" data-key=""></span><span class="line" data-key="">同じか(u, v):</span><span class="line" data-key="same" style="--indent: 4">根(u) = 根(v) か</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>根</code></dt>
+        <dd>親が自分自身の頂点。グループの代表。</dd>
+        <dt><code>union by size</code></dt>
+        <dd>頂点の個数が少ない木を、多い木の下につなぐこと。</dd>
+        <dt><code>経路圧縮</code></dt>
+        <dd>根を探すときに通った頂点を、根の直接の子にすること。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/atc001/tasks/unionfind_a" target="_blank" rel="noopener">ATC001 B - Union Find</a><span class="note">そのまま</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_1_A" target="_blank" rel="noopener">AOJ DSL_1_A - Disjoint Set</a><span class="note">そのまま</span></li>
+        <li><a href="https://atcoder.jp/contests/practice2/tasks/practice2_a" target="_blank" rel="noopener">ALPC A - Disjoint Set Union</a><span class="note">そのまま</span></li>
+        <li><a href="https://atcoder.jp/contests/abc177/tasks/abc177_d" target="_blank" rel="noopener">ABC177 D - Friends</a><span class="note">いちばん大きいグループの人数</span></li>
+    </ul>
+    <p class="source">C++ の実装: <a href="https://github.com/110souhei/memo/blob/main/union-find">union-find</a></p>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>素数の列挙 (エラトステネスの篩) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>素数の列挙 (エラトステネスの篩)</h1>
+    <p>小さい素数から順に、その倍数を消していく。最後まで消えずに残った数が素数である。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>1 と自分自身でしか割り切れない 2 以上の整数を素数という。エラトステネスの篩 (ふるい) は、N 以下の素数を全部見つける方法である。</p>
+<p>2 から順に見ていき、消えていない数 p は素数なので残し、p の倍数を全部消す。p より小さい数との積 2p, 3p, ... は、もっと小さい素数の倍数としてすでに消えているので、p × p から始めればよい。p × p が N を超えたら、残っている数は全部素数である。</p>
+    <p>計算量: O(N log log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-cur" aria-hidden="true"></span>いま見ている p</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま消した数</li>
+<li><span class="key k-cell s-off" aria-hidden="true"></span>消えた数 (素数でない)</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>素数</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">2 から N までの全部の数に、素数の印をつける</span><span class="line" data-key="loop">p = 2, 3, 4, ... の順に (p × p ≦ N):</span><span class="line" data-key="skip" style="--indent: 4">p の印が消えていれば: 次の p へ</span><span class="line" data-key="mark" style="--indent: 4">p は素数。m = p×p, p×p + p, ... の印を消す</span><span class="line" data-key="end">印が残っている数が素数</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>合成数</code></dt>
+        <dd>1 より大きく、素数でない整数。必ず √N 以下の素因数を持つ。</dd>
+        <dt><code>調和級数</code></dt>
+        <dd>全部の p で N / p を足すと N log N になる。素数の p だけなら N log log N で済む。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/enumerate_primes" target="_blank" rel="noopener">Library Checker - Enumerate Primes</a><span class="note">大きい N (メモリの節約がいる)</span></li>
+        <li><a href="https://atcoder.jp/contests/abc170/tasks/abc170_d" target="_blank" rel="noopener">ABC170 D - Not Divisible</a><span class="note">倍数に印をつける考え方を使う</span></li>
+        <li><a href="https://atcoder.jp/contests/abc177/tasks/abc177_e" target="_blank" rel="noopener">ABC177 E - Coprime</a><span class="note">素因数を調べる</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_1_C" target="_blank" rel="noopener">AOJ ALDS1_1_C - Prime Numbers</a><span class="note">素数の個数</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

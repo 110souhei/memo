@@ -59,7 +59,7 @@
     <div class="col-side">
         <section>
             <h2>疑似コード</h2>
-            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">dp[0][j] ← 0, dp[i][0] ← 0</span><span class="line" data-key="same">i = 1..|S|, j = 1..|T| の順に:</span><span class="line" data-key="same">    S[i] = T[j] なら: dp[i][j] ← dp[i-1][j-1] + 1</span><span class="line" data-key="diff">    違えば: dp[i][j] ← max(dp[i-1][j], dp[i][j-1])</span><span class="line" data-key=""></span><span class="line" data-key="trace">(i, j) ← (|S|, |T|) から、i か j が 0 になるまで:</span><span class="line" data-key="take">    S[i] = T[j] なら: その文字を答えの先頭に加え、左上へ</span><span class="line" data-key="up">    dp[i-1][j] ≧ dp[i][j-1] なら: 上へ</span><span class="line" data-key="left">    そうでなければ: 左へ</span></pre>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">dp[0][j] ← 0, dp[i][0] ← 0</span><span class="line" data-key="same">i = 1..|S|, j = 1..|T| の順に:</span><span class="line" data-key="same" style="--indent: 4">S[i] = T[j] なら: dp[i][j] ← dp[i-1][j-1] + 1</span><span class="line" data-key="diff" style="--indent: 4">違えば: dp[i][j] ← max(dp[i-1][j], dp[i][j-1])</span><span class="line" data-key=""></span><span class="line" data-key="trace">(i, j) ← (|S|, |T|) から、i か j が 0 になるまで:</span><span class="line" data-key="take" style="--indent: 4">S[i] = T[j] なら: その文字を答えの先頭に加え、左上へ</span><span class="line" data-key="up" style="--indent: 4">dp[i-1][j] ≧ dp[i][j-1] なら: 上へ</span><span class="line" data-key="left" style="--indent: 4">そうでなければ: 左へ</span></pre>
         </section>
         <div id="side-views" class="col-side"></div>
     </div>

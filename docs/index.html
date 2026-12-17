@@ -17,9 +17,34 @@
     <section>
         <h2>グラフ</h2>
         <ul class="pages">
+            <li><a href="visualizer/bellman-ford/">最短経路 (Bellman-Ford 法)</a><p>負のコストの辺があっても使える最短経路。全部の辺を見ることを、高々 N 回くり返す。</p></li>
+            <li><a href="visualizer/bipartite/">二部グラフの判定</a><p>隣り合う頂点が必ず違う色になるように、2 色で塗り分けられるかを調べる。</p></li>
+            <li><a href="visualizer/bipartite-matching/">二部グラフの最大マッチング (増加路)</a><p>左と右の頂点を、重ならないようにできるだけ多く組にする。組み替えの道を探して 1 組ずつ増やす。</p></li>
+            <li><a href="visualizer/dijkstra/">最短経路 (Dijkstra 法)</a><p>辺のコストが 0 以上のグラフで、出発点から全頂点への最短距離を、近い頂点から順に確定させる。</p></li>
+            <li><a href="visualizer/eulerian-trail/">オイラー路 (Hierholzer 法)</a><p>すべての辺をちょうど 1 回ずつ通る一筆書きの道を、行き止まりから逆に並べて作る。</p></li>
             <li><a href="visualizer/kruskal/">最小全域木 (Kruskal 法)</a><p>全頂点をつなぐ辺の選び方のうち、コストの合計が最小のものを、軽い辺から順に決める。</p></li>
+            <li><a href="visualizer/lowlink/">橋と関節点 (lowlink)</a><p>取り除くとグラフが切れてしまう辺 (橋) と頂点 (関節点) を、1 回の DFS で全部見つける。</p></li>
             <li><a href="visualizer/scc/">強連結成分分解 (Tarjan 法)</a><p>有向グラフを、互いに行き来できる頂点のまとまりに分ける。1 回の DFS で済む。</p></li>
             <li><a href="visualizer/topological-sort/">トポロジカルソート</a><p>閉路のない有向グラフの頂点を、すべての辺が左から右へ向くように一列に並べる。</p></li>
+            <li><a href="visualizer/warshall-floyd/">全点対最短経路 (Warshall-Floyd 法)</a><p>すべての 2 頂点の組の最短距離を、経由してよい頂点を 1 つずつ増やしながら求める。</p></li>
+        </ul>
+    </section>
+    <section>
+        <h2>木</h2>
+        <ul class="pages">
+            <li><a href="visualizer/centroid-decomposition/">重心分解</a><p>木を真ん中 (重心) で切ることをくり返す。どの部分も半分以下になるので、深さは log N で済む。</p></li>
+            <li><a href="visualizer/rerooting/">全方位木 DP (各頂点からの距離の和)</a><p>「全部の頂点を根にしたときの木 DP の値」を、下からと上からの 2 回の計算でまとめて求める。</p></li>
+        </ul>
+    </section>
+    <section>
+        <h2>データ構造</h2>
+        <ul class="pages">
+            <li><a href="visualizer/cumulative-sum-2d/">2 次元累積和</a><p>左上からの和を表に作っておき、どんな長方形の和も 4 つの値の足し引きだけで答える。</p></li>
+            <li><a href="visualizer/fenwick-tree/">BIT (Fenwick 木)</a><p>添字の 2 進表示を使って、1 点への加算と先頭からの和を O(log N) で処理する、短くて速いデータ構造。</p></li>
+            <li><a href="visualizer/segment-tree/">セグメント木</a><p>数列を半分ずつに分けた区間の値を木で持ち、1 点の変更と区間の最小値を、どちらも O(log N) で処理する。</p></li>
+            <li><a href="visualizer/sparse-table/">Sparse Table</a><p>長さが 2 のべき乗の区間の最小値を全部作っておき、どんな区間の最小値も 2 つを見るだけで答える。</p></li>
+            <li><a href="visualizer/swag/">SWAG (キューの最小値)</a><p>2 本のスタックでキューを作り、先頭からの取り出しと末尾への追加をしながら、全体の最小値をいつでも O(1) で答える。</p></li>
+            <li><a href="visualizer/union-find/">Union-Find</a><p>グループを 1 つにまとめることと、同じグループかの判定を、木の根を比べるだけで高速に行う。</p></li>
         </ul>
     </section>
     <section>
@@ -28,17 +53,28 @@
             <li><a href="visualizer/aho-corasick/">Aho-Corasick 法</a><p>たくさんのパターンを、文章を 1 回読むだけで同時に探す。トライ木に失敗リンクを足して作る。</p></li>
             <li><a href="visualizer/kmp/">KMP 法</a><p>長い文字列の中からパターンを全部見つける。一致しなかったときに、読んだ文字を読み直さない。</p></li>
             <li><a href="visualizer/lcs/">最長共通部分列 (LCS)</a><p>2 つの文字列の両方に、順番を保って現れる文字の並びのうち、最も長いものを表で求める。</p></li>
+            <li><a href="visualizer/manacher/">最長の回文 (Manacher 法)</a><p>各位置を中心とする回文の長さを、すでに見つけた大きな回文の左右対称を使って、線形時間で全部求める。</p></li>
+            <li><a href="visualizer/suffix-array/">Suffix Array (接尾辞配列)</a><p>文字列のすべての接尾辞を辞書順に並べる。比べる長さを 1, 2, 4, ... と倍にしながら並べ替える。</p></li>
+            <li><a href="visualizer/z-algorithm/">Z アルゴリズム</a><p>文字列の各位置から始まる部分が、先頭と何文字一致するかを、一致のわかった区間を使い回して線形時間で求める。</p></li>
+        </ul>
+    </section>
+    <section>
+        <h2>数学</h2>
+        <ul class="pages">
+            <li><a href="visualizer/prime/">素数の列挙 (エラトステネスの篩)</a><p>小さい素数から順に、その倍数を消していく。最後まで消えずに残った数が素数である。</p></li>
         </ul>
     </section>
     <section>
         <h2>幾何</h2>
         <ul class="pages">
+            <li><a href="visualizer/closest-pair/">最近点対</a><p>平面の点の中で、いちばん近い 2 点を分割統治で見つける。境目の近くでは、少しの点だけを比べればよい。</p></li>
             <li><a href="visualizer/convex-hull/">凸包 (Andrew の方法)</a><p>平面上の点を全部囲む、最小の凸多角形を求める。左から右へ 2 回なぞるだけで済む。</p></li>
         </ul>
     </section>
     <section>
         <h2>その他</h2>
         <ul class="pages">
+            <li><a href="visualizer/inversion-count/">転倒数</a><p>「前にある方が大きい」組の個数を、値ごとの個数を数えながら左から順に求める。</p></li>
             <li><a href="visualizer/largest-rectangle/">ヒストグラムの最大長方形</a><p>棒グラフの中に収まる、いちばん大きな長方形の面積を、スタックで 1 回なぞるだけで求める。</p></li>
             <li><a href="visualizer/lis/">最長増加部分列 (LIS)</a><p>数列から順番を保って選んだ、増え続ける並びの最大の長さを、二分探索で求める。</p></li>
         </ul>

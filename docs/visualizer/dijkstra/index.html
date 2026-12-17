@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>最短経路 (Dijkstra 法) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>最短経路 (Dijkstra 法)</h1>
+    <p>辺のコストが 0 以上のグラフで、出発点から全頂点への最短距離を、近い頂点から順に確定させる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>辺にコストがついたグラフで、出発点 s から各頂点までの経路のうち、コストの合計が最小のものを最短経路、その合計を最短距離という。Dijkstra 法は、すべてのコストが 0 以上のときに使える。</p>
+<p>まだ確定していない頂点のうち、いまわかっている距離が最小のものは、それ以上短くならない。ほかの頂点を経由すると、必ずそれ以上の距離になるからである。そこで、距離の小さい頂点から順に確定させ、そこから出る辺で隣の距離を更新していく。</p>
+    <p>計算量: O((N + M) log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node" aria-hidden="true"></span>まだ届いていない</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>Q に入っている</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>最短距離が確定</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>最短経路の辺 (いまの時点)</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま見ている辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">dist[v] ← ∞, dist[s] ← 0, Q に (0, s) を入れる</span><span class="line" data-key="pop">Q が空でない間:</span><span class="line" data-key="pop" style="--indent: 4">Q から距離 d が最小の (d, v) を取り出す</span><span class="line" data-key="old" style="--indent: 4">d &gt; dist[v] なら: 古い情報なので捨てる</span><span class="line" data-key="edge" style="--indent: 4">v から出る各辺 v → u (コスト w) について:</span><span class="line" data-key="relax" style="--indent: 8">dist[v] + w &lt; dist[u] なら:</span><span class="line" data-key="relax" style="--indent: 12">dist[u] ← dist[v] + w, Q に (dist[u], u) を入れる</span><span class="line" data-key="end">dist が最短距離になる</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>dist[v]</code></dt>
+        <dd>いままでに見つかった、s から v への経路の最小コスト。</dd>
+        <dt><code>Q (優先度付きキュー)</code></dt>
+        <dd>いちばん小さいものをすぐに取り出せる入れ物。同じ頂点が何回も入ることがあり、古いものは取り出したときに捨てる。</dd>
+        <dt><code>負のコストがあるとき</code></dt>
+        <dd>確定した距離があとから短くなることがあるので使えない。Bellman-Ford 法を使う。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_1_A" target="_blank" rel="noopener">AOJ GRL_1_A - Single Source Shortest Path</a><span class="note">そのまま</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/shortest_path" target="_blank" rel="noopener">Library Checker - Shortest Path</a><span class="note">経路の復元まで必要</span></li>
+        <li><a href="https://atcoder.jp/contests/abc192/tasks/abc192_e" target="_blank" rel="noopener">ABC192 E - Train</a><span class="note">待ち時間のある最短経路</span></li>
+    </ul>
+    <p class="source">C++ の実装: <a href="https://github.com/110souhei/memo/blob/main/Graph/dijkstar.hpp">Graph/dijkstar.hpp</a></p>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

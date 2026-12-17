@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SWAG (キューの最小値) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>SWAG (キューの最小値)</h1>
+    <p>2 本のスタックでキューを作り、先頭からの取り出しと末尾への追加をしながら、全体の最小値をいつでも O(1) で答える。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>Sliding Window Aggregation (SWAG) は、キュー (先に入れたものが先に出る入れ物) の中身全部をまとめた値 (最小値・積・関数の合成など) を、いつでも答えられるデータ構造。逆元が要らないので、引き算で戻せない演算でも使える。</p>
+<p>キューを前側と後ろ側の 2 本のスタックで表す。前側の各要素には「その要素から前側の最後まで」の最小値をつけておき、後ろ側は全体の最小値だけを持つ。前側が空のときに取り出すなら、後ろ側の要素を全部前側へ移す。どの要素も移るのは 1 回だけなので、ならすと 1 回の操作は O(1) になる。</p>
+    <p>計算量: 1 回あたりならし O(1)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>前側の要素</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>後ろ側の要素</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いま動かした要素</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>答え</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="">追加(x):</span><span class="line" data-key="push" style="--indent: 4">後ろ側に x を積む, backMin ← min(backMin, x)</span><span class="line" data-key=""></span><span class="line" data-key="">取り出し:</span><span class="line" data-key="move" style="--indent: 4">前側が空なら: 後ろ側を上から順に前側へ移し、それまでの最小値をつける</span><span class="line" data-key="reset" style="--indent: 8">backMin ← ∞</span><span class="line" data-key="pop" style="--indent: 4">前側の上を取り除く</span><span class="line" data-key=""></span><span class="line" data-key="">最小値:</span><span class="line" data-key="min" style="--indent: 4">min(前側の上の最小値, backMin) を返す</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>ならし計算量</code></dt>
+        <dd>1 回ごとではなく、全部の操作の合計を回数で割った計算量。</dd>
+        <dt><code>しゃくとり法との関係</code></dt>
+        <dd>区間の右端を進めるのが追加、左端を進めるのが取り出しになる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/queue_operate_all_composite" target="_blank" rel="noopener">Library Checker - Queue Operate All Composite</a><span class="note">関数の合成を載せる</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_3_D" target="_blank" rel="noopener">AOJ DSL_3_D - Sliding Minimum Element</a><span class="note">長さが決まった窓の最小値</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

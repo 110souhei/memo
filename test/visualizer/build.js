@@ -28,7 +28,7 @@ function codeSpan(str) {
 }
 
 // Git でソースがあるか確認
-function sourceUrl(source, name) {
+function sourceUrl(source, name) { // name: lib/ ブランチの名前 (原稿の branch、なければページ名)
     const refs = [
         `origin/main:${source}`,
         `origin/lib/${name}:${source}`
@@ -84,8 +84,8 @@ const pages = pageFiles.map(file => {
             const bar = line.indexOf('|');
             const realKey = line.slice(0, bar).trim();
             const realTxt = line.slice(bar + 1);
-            const escaped = codeSpan(realTxt);
-            return `<span class="line" data-key="${escapeHTML(realKey)}">${escaped}</span>`;
+            const body = realTxt.trimStart(), indent = realTxt.length - body.length; // 折り返した行も字下げをそろえる
+            return `<span class="line" data-key="${escapeHTML(realKey)}"${indent ? ` style="--indent: ${indent}"` : ''}>${codeSpan(body)}</span>`;
         }).join('');
 
     // 用語
@@ -134,6 +134,8 @@ const pages = pageFiles.map(file => {
         title: meta['title'] || name,
         lead: meta['lead'] || '',
         source: meta['source'] || '',
+        branch: meta['branch'] || '',
+        category: meta['category'] || '',
         complexity: meta['complexity'] || '',
         defParagraphs,
         pseudoLines,
@@ -244,7 +246,7 @@ pages.forEach(page => {
     }
 
     // ソースリンク
-    const srcUrl = sourceUrl(page.source, page.name);
+    const srcUrl = sourceUrl(page.source, page.branch || page.name);
     if (srcUrl) {
         lines.push(`    <p class="source">C++ の実装: <a href="${srcUrl}">${escapeHTML(page.source)}</a></p>`);
     }
@@ -278,7 +280,7 @@ const categories = {
 const indexPages = {};
 pages.filter(p => p.algoExists).forEach(p => {
     const src = p.source || '';
-    const firstDir = src.split('/')[0];
+    const firstDir = p.category || src.split('/')[0];
     const cat = categories[firstDir] || categories.Misc;
     (indexPages[cat] = indexPages[cat] || []).push(p);
 });

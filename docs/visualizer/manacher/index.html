@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>最長の回文 (Manacher 法) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>最長の回文 (Manacher 法)</h1>
+    <p>各位置を中心とする回文の長さを、すでに見つけた大きな回文の左右対称を使って、線形時間で全部求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>前から読んでも後ろから読んでも同じ文字列を回文という。文字列の各位置を中心とする、いちばん長い回文の長さを求める。</p>
+<p>長さが偶数の回文は中心が文字と文字の間にあるので、すき間に # を入れた文字列 t を作り、全部を奇数の長さとして扱う。rad[i] を、t の位置 i を中心に左右へ何文字伸ばせるかとする。これは元の文字列での回文の長さに等しい。</p>
+<p>見つけた回文のうち、右端 R がいちばん右のものの中心を C とする。i が R より左にあれば、C をはさんで反対側の位置 2C - i のまわりと同じ並びなので、rad[2C - i] の値を使い回せる。R を超える部分だけを実際に比べるので、全部で O(N) になる。</p>
+    <p>計算量: O(N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-cur" aria-hidden="true"></span>いまの中心 i</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>中心 C、右端 R の回文</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>i を中心とする回文</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>最長の回文</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="make">t ← s の文字の間と両端に # を入れた文字列</span><span class="line" data-key="init">C ← 0, R ← 0</span><span class="line" data-key="loop">i = 0, 1, 2, ... の順に:</span><span class="line" data-key="mirror" style="--indent: 4">i &lt; R なら: rad[i] ← min(rad[2C - i], R - i), なければ 0</span><span class="line" data-key="extend" style="--indent: 4">左右の文字が同じ間: rad[i] ← rad[i] + 1</span><span class="line" data-key="upd" style="--indent: 4">i + rad[i] &gt; R なら: C ← i, R ← i + rad[i]</span><span class="line" data-key="end">rad が最大の i が、最長の回文の中心</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>rad[i]</code></dt>
+        <dd>t の位置 i から、左右に何文字ずつ伸ばしても回文かの最大値。</dd>
+        <dt><code>C, R</code></dt>
+        <dd>いままでに見つけた回文のうち、右端がいちばん右のものの中心と右端。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/enumerate_palindromes" target="_blank" rel="noopener">Library Checker - Enumerate Palindromes</a><span class="note">そのまま</span></li>
+        <li><a href="https://atcoder.jp/contests/abc398/tasks/abc398_f" target="_blank" rel="noopener">ABC398 F - ABCBA</a><span class="note">末尾で終わる最長の回文を求める</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

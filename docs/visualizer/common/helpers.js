@@ -121,6 +121,60 @@ const Viz = {
         return points;
     },
 
+    // 1 行目の数列と、「set p x」のような操作の列を読む
+    parseQueries(text, { forms, array = null, maxQ = 12 }) {
+        const lines = text.split('\n');
+        // 操作の名前 → 引数の個数
+        const formMap = {};
+        forms.forEach(f => {
+            const parts = f.trim().split(/\s+/);
+            const kind = parts[0];
+            const argCount = parts.length - 1;
+            formMap[kind] = argCount;
+        });
+
+        let a = null;
+        let startIdx = 0;
+        if (array) {
+            let found = false;
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                if (!line || !line.trim()) continue;
+                a = Viz.parseArray(line, array);
+                startIdx = i + 1;
+                found = true;
+                break;
+            }
+            if (!found) {
+                Viz.fail('1 行目に数列を書いてください');
+            }
+        }
+
+        const queries = [];
+        for (let i = startIdx; i < lines.length; i++) {
+            const line = lines[i];
+            if (!line || !line.trim()) continue;
+            const tokens = line.trim().split(/\s+/);
+            const kind = tokens[0];
+            if (!(kind in formMap)) {
+                Viz.fail(`${i + 1} 行目は ${forms.map(f => `「${f}」`).join('か')} の形で書いてください`);
+            }
+            const expected = formMap[kind];
+            const argsTokens = tokens.slice(1);
+            if (argsTokens.length !== expected || !argsTokens.every(t => /^-?\d+$/.test(t))) {
+                Viz.fail(`${i + 1} 行目は ${forms.map(f => `「${f}」`).join('か')} の形で書いてください`);
+            }
+            const args = argsTokens.map(Number);
+            queries.push({ kind, args });
+        }
+
+        if (queries.length < 1 || queries.length > maxQ) {
+            Viz.fail(`操作は 1〜${maxQ} 個にしてください`);
+        }
+
+        return { a, queries };
+    },
+
     parseWords(text, { min = 1, max = 8, maxLen = 20 } = {}) {
         const lines = text.split('\n');
         const words = [];

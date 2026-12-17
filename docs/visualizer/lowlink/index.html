@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>橋と関節点 (lowlink) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>橋と関節点 (lowlink)</h1>
+    <p>取り除くとグラフが切れてしまう辺 (橋) と頂点 (関節点) を、1 回の DFS で全部見つける。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>無向グラフで、取り除くと連結成分の個数が増える辺を橋、取り除くと連結成分の個数が増える頂点を関節点という。</p>
+<p>DFS で訪れた順番を ord[v] とする。low[v] は、v から DFS の木を下り、木にない辺 (後退辺) を高々 1 本使って届く頂点の ord の最小値とする。木の辺 v → u について、low[u] &gt; ord[v] なら、u より下から v 以前へ戻る道がほかにないので、この辺は橋である。</p>
+    <p>計算量: O(N + M)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node" aria-hidden="true"></span>未訪問</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>訪問済み</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>関節点</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>DFS の木の辺</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>後退辺</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>橋</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="root">各頂点 s について: s が未訪問なら DFS(s)</span><span class="line" data-key=""></span><span class="line" data-key="">DFS(v):</span><span class="line" data-key="enter" style="--indent: 4">ord[v] ← low[v] ← 訪れた順番</span><span class="line" data-key="" style="--indent: 4">v から出る各辺 v - u について (来た辺は除く):</span><span class="line" data-key="tree" style="--indent: 8">u が未訪問なら: DFS(u)</span><span class="line" data-key="back" style="--indent: 12">low[v] ← min(low[v], low[u])</span><span class="line" data-key="bridge" style="--indent: 12">low[u] &gt; ord[v] なら: 辺 v - u は橋</span><span class="line" data-key="art" style="--indent: 12">v が根でなく low[u] ≧ ord[v] なら: v は関節点</span><span class="line" data-key="low" style="--indent: 8">訪問済みなら: low[v] ← min(low[v], ord[u])</span><span class="line" data-key="rootart" style="--indent: 4">v が根で、DFS の木の子が 2 個以上なら: v は関節点</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>DFS の木</code></dt>
+        <dd>DFS で新しい頂点へ進むのに使った辺からなる木。</dd>
+        <dt><code>後退辺</code></dt>
+        <dd>DFS の木に入らなかった辺。無向グラフでは、必ず木の先祖と子孫を結ぶ。</dd>
+        <dt><code>根の扱い</code></dt>
+        <dd>根より前の頂点はないので low では判定できない。子が 2 個以上あれば、根を除くと子どうしが切れる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc075/tasks/abc075_c" target="_blank" rel="noopener">ABC075 C - Bridge</a><span class="note">橋の本数</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_3_B" target="_blank" rel="noopener">AOJ GRL_3_B - Bridges</a><span class="note">橋を全部出力する</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_3_A" target="_blank" rel="noopener">AOJ GRL_3_A - Articulation Points</a><span class="note">関節点を全部出力する</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/two_edge_connected_components" target="_blank" rel="noopener">Library Checker - Two-Edge-Connected Components</a><span class="note">橋で切った成分</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>
