@@ -1,0 +1,196 @@
+/* 視覚化ビュー用スタイル */
+
+/* SVG コンテナ */
+svg.viz {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+}
+svg.draggable { touch-action: none; }
+svg.draggable .node { cursor: grab; }
+.node { cursor: default; }
+
+/* エッジ */
+.edge.s-use .shaft      { stroke: var(--ink);      stroke-width: 3; }
+.edge.s-use .head       { fill: var(--ink); }
+.edge.s-alt .shaft      { stroke: var(--ink);      stroke-width: 3; stroke-dasharray: 7 5; }
+.edge.s-alt .head       { fill: var(--ink); }
+.edge.s-skip .shaft     { stroke-dasharray: 2 5; }
+.edge.s-done .shaft     { stroke: var(--c);       stroke-width: 4; }
+.edge.s-done .head      { fill: var(--c); }
+.edge.s-now .shaft      { stroke-width: 6; }
+.edge.s-now:not(.s-done) .shaft { stroke: var(--ink); }
+.edge.s-now:not(.s-done) .head  { fill: var(--ink); }
+.edge.link .shaft       { stroke-width: 1.75; }
+.edge.link.s-now .shaft { stroke-width: 4; }
+
+/* ノード・ポイント */
+.node.s-active circle.body,
+.point.s-active circle.body { fill: var(--stack); stroke: var(--stack); }
+.node.s-active text          { fill: var(--on-stack); }
+
+.node.s-range circle.body,
+.point.s-range circle.body  { fill: var(--mark); stroke: var(--ink-2); }
+
+.node.s-done circle.body    { stroke: var(--c);
+                              fill: color-mix(in srgb, var(--c) 24%, var(--surface)); }
+.point.s-done circle.body   { fill: var(--c); }
+
+.node.s-cur circle.ring,
+.point.s-cur circle.ring    { stroke: var(--ink); stroke-width: 3; }
+
+.s-off { opacity: .35; }
+
+.point circle.body { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; }
+.point circle.ring { fill: none; stroke: none; }
+
+/* テキスト */
+text.elabel,
+text.plabel,
+text.bvalue,
+text.blabel,
+text.boxlabel {
+    font-size: 14px;
+    fill: var(--ink);
+    text-anchor: middle;
+    user-select: none;
+}
+text.plabel { text-anchor: start; }
+text.elabel,
+text.plabel { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+text.blabel { fill: var(--ink-2); }
+
+/* 棒グラフ */
+.bar rect.body          { fill: var(--mark); stroke: var(--edge); }
+.bar.s-active rect.body { fill: var(--stack); }
+.bar.s-range rect.body  { fill: var(--edge); }
+.bar.s-done rect.body   { fill: color-mix(in srgb, var(--c) 45%, var(--surface)); stroke: var(--c); }
+.bar.s-cur rect.body    { stroke: var(--ink); stroke-width: 3; }
+.baseline               { stroke: var(--edge); stroke-width: 1.5; }
+.box rect               { fill: none; stroke: var(--ink); stroke-width: 3; }
+.box.s-done rect        { stroke: var(--c); fill: color-mix(in srgb, var(--c) 18%, transparent); }
+.box.s-alt rect         { stroke-dasharray: 7 5; }
+
+/* 多角形 */
+polygon.area { fill: color-mix(in srgb, var(--ink) 6%, transparent);
+               stroke: var(--ink); stroke-width: 2;
+               stroke-linejoin: round; }
+polygon.area.s-done { stroke: var(--c);
+                      fill: color-mix(in srgb, var(--c) 16%, transparent); }
+
+/* 円 */
+circle.disc { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+circle.disc.s-done { stroke: var(--c); }
+
+/* テーブル */
+table.grid { border-collapse: collapse;
+             font: 13px/1.4 var(--mono); }
+table.grid th,
+table.grid td { border: 1px solid var(--line); min-width: 30px;
+                height: 28px; padding: 0 6px; text-align: center;
+                vertical-align: middle; background: var(--surface); }
+table.grid th { background: var(--mark); font-weight: 600; white-space: nowrap; }
+table.grid td.s-active   { background: var(--stack); color: var(--on-stack); }
+table.grid td.s-range    { background: var(--mark); }
+table.grid td.s-done     { background: color-mix(in srgb, var(--c) 28%, var(--surface)); }
+table.grid td.s-off      { color: var(--edge); }
+table.grid td.changed    { font-weight: 700;
+                          box-shadow: inset 0 -3px 0 var(--ink); }
+table.grid td.s-cur      { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+/* チップ */
+.chips { display: flex; flex-wrap: wrap; gap: 4px; min-height: 28px;
+         align-items: center; }
+.chips.vertical { flex-direction: column; align-items: flex-start; gap: 6px; }
+.chip.s-active   { background: var(--stack); color: var(--on-stack); }
+.chip.s-range    { background: var(--mark); }
+.chip.s-done     { background: color-mix(in srgb, var(--c) 28%, var(--surface));
+                   border-color: var(--c); }
+.chip.s-off      { color: var(--edge); }
+
+/* 凡例 */
+.key.k-cell,
+.key.k-bar { border-radius: 3px; }
+.key.s-active { background: var(--stack); border-color: var(--stack); }
+.key.s-range  { background: var(--mark); border-color: var(--ink-2); }
+.key.s-done   { border-color: var(--c0); background: color-mix(in srgb, var(--c0) 24%, var(--surface)); }
+.key.k-point.s-done { background: var(--c0); }
+.key.s-cur    { outline: 2px solid var(--ink); outline-offset: 2px; margin-inline: 3px; }
+.key.k-edge {
+    width: 24px;
+    height: 0;
+    border: 0;
+    border-top: 2px solid var(--edge);
+    border-radius: 0;
+    background: none;
+}
+.key.k-edge.s-use  { border-top: 3px solid var(--ink); }
+.key.k-edge.s-alt  { border-top: 3px dashed var(--ink); }
+.key.k-edge.s-skip { border-top: 2px dotted var(--edge); }
+.key.k-edge.s-done { border-top: 4px solid var(--c0); }
+.key.k-edge.s-now  { border-top: 6px solid var(--ink); }
+
+/* 疑似コード */
+#pseudo {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 0;
+    overflow: auto;
+    max-height: 420px;
+    position: relative;
+    font: 14px/1.75 var(--mono);
+}
+#pseudo .line {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    padding: 0 12px;
+    min-height: 1.75em;
+    white-space: pre;
+}
+#pseudo .line.on {
+    background: var(--ink);
+    color: var(--surface);
+}
+
+/* 定義 */
+.definition {
+    max-width: 1240px;
+    margin: 0 auto 20px;
+    padding-inline: 20px;
+}
+.definition p {
+    max-width: 52em;
+    margin: 0 0 6px;
+}
+.problems {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+}
+.problems .note {
+    color: var(--ink-2);
+    font-size: 13px;
+    margin-left: 8px;
+}
+.back { font-size: 13px; margin: 0 0 4px; }
+
+.definition h2,
+.notes h2 { margin-top: 20px; }
+.definition h2 { margin-top: 0; }
+#main-view:has(table),
+#main-view:has(.chips) { padding: 16px; }
+.catalog { max-width: 1240px; margin-inline: auto; padding: 0 20px 48px; display: grid; gap: 24px; }
+.pages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px 24px; }
+.pages a { font-weight: 700; }
+.pages p { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+
+/* 図の場所に置く表は大きくする */
+#main-view table.grid { font-size: 16px; }
+#main-view table.grid th,
+#main-view table.grid td { min-width: 38px; height: 38px; }

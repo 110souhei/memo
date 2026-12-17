@@ -1,9 +1,9 @@
-/* 画面は白黒にし、色は成分が確定した頂点にだけ付ける */
+/* 画面は白黒にし、色は「確定したもの」にだけ付ける */
 
 :root {
     color-scheme: light dark;
 
-    /* light tokens */
+    /* 明るい画面の色 */
     --bg: #f4f5f6;
     --surface: #ffffff;
     --ink: #191919;
@@ -111,7 +111,7 @@ h2 {
 
 @media (max-width: 900px) {
     .layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -203,12 +203,6 @@ textarea {
     border: 1px solid var(--line);
     border-radius: 6px;
 }
-#graph {
-    display: block;
-    width: 100%;
-    height: auto;
-    touch-action: none;
-}
 
 /* 凡例 */
 
@@ -237,30 +231,6 @@ ul.legend li {
     border-radius: 50%;
     background: var(--surface);
     box-sizing: border-box;
-}
-.key-stack {
-    border-color: var(--stack);
-    background: var(--stack);
-}
-.key-done {
-    border-color: var(--c0);
-    background: color-mix(in srgb, var(--c0) 24%, var(--surface));
-}
-.key-tree,
-.key-low,
-.key-skip {
-    width: 24px;
-    height: 0;
-    border: 0;
-    border-top: 3px solid var(--ink);
-    border-radius: 0;
-    background: none;
-}
-.key-low {
-    border-top-style: dashed;
-}
-.key-skip {
-    border-top: 2px dotted var(--edge);
 }
 
 /* メッセージ */
@@ -315,69 +285,16 @@ ul.legend li {
     overflow-x: auto;
 }
 
-/* 状態表 */
-
-#state {
-    border-collapse: collapse;
-    width: 100%;
-    font-family: var(--mono);
-    font-size: 13px;
-}
-#state th,
-#state td {
-    border: 1px solid var(--line);
-    min-width: 30px;
-    height: 28px;
-    padding: 0 5px;
-    text-align: center;
-    background: var(--surface);
-}
-#state th {
-    font-weight: 600;
-    background: var(--mark);
-}
-#state td.changed {
-    background: var(--ink);
-    color: var(--surface);
-}
-#state .cur {
-    box-shadow: inset 0 0 0 2px var(--ink);
-}
-
 /* スタック */
 
-.stacks {
-    margin: 0;
-    display: grid;
-    gap: 6px;
-}
-.stacks > div {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-.stacks dt {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: bold;
-    width: 24px;
-}
-.stacks dd {
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    min-height: 28px;
-    align-items: center;
-}
 .chip {
-    display: inline-grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-width: 28px;
-    font-family: var(--mono);
-    font-size: 13px;
+    min-height: 28px;
+    padding: 0 7px;
+    font: 13px/1.4 var(--mono);
     border: 1px solid var(--line);
     border-radius: 4px;
     background: var(--surface);
@@ -386,59 +303,6 @@ ul.legend li {
     font-family: var(--mono);
     font-size: 13px;
     color: var(--ink-2);
-}
-
-/* 成分グループ */
-
-#groups {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 6px;
-    min-height: 28px;
-}
-#groups li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 8px;
-    align-items: center;
-    font-size: 14px;
-    line-height: 1.7;
-    border-left: 5px solid var(--c);
-    padding-left: 8px;
-}
-#groups .to {
-    color: var(--ink-2);
-    font-family: var(--mono);
-    font-size: 13px;
-}
-
-/* コード */
-
-#code {
-    margin: 0;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    max-height: 380px;
-    overflow: auto;
-    padding: 8px 0;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 1.6;
-    position: relative;
-}
-#code .line {
-    display: block;
-    width: max-content;
-    min-width: 100%;
-    padding: 0 12px;
-    white-space: pre;
-}
-#code .line.on {
-    background: var(--ink);
-    color: var(--surface);
 }
 
 /* 注釈 */
@@ -469,36 +333,9 @@ ul.legend li {
 .edge path.head {
     fill: var(--edge);
 }
-.edge.tree path.shaft {
-    stroke: var(--ink);
-    stroke-width: 3;
-}
-.edge.low path.shaft {
-    stroke: var(--ink);
-    stroke-width: 3;
-    stroke-dasharray: 7 5;
-}
-.edge.skip path.shaft {
-    stroke-dasharray: 2 5;
-}
-.edge.now path.shaft {
-    stroke: var(--ink);
-    stroke-width: 5;
-}
-.edge.tree path.head,
-.edge.low path.head,
-.edge.now path.head {
-    fill: var(--ink);
-}
 
 /* 頂点 */
 
-.node {
-    cursor: grab;
-}
-.node:active {
-    cursor: grabbing;
-}
 .node circle.body {
     fill: var(--surface);
     stroke: var(--edge);
@@ -509,9 +346,6 @@ ul.legend li {
     fill: none;
     stroke: none;
     stroke-width: 3;
-}
-.node.cur circle.ring {
-    stroke: var(--ink);
 }
 .node text {
     text-anchor: middle;
@@ -531,17 +365,6 @@ ul.legend li {
 }
 .node.small text.sub {
     font-size: 10px;
-}
-.node.stack circle.body {
-    fill: var(--stack);
-    stroke: var(--stack);
-}
-.node.stack text {
-    fill: var(--on-stack);
-}
-.node.done circle.body {
-    stroke: var(--c);
-    fill: color-mix(in srgb, var(--c) 24%, var(--surface));
 }
 
 /* 動きを減らす設定のとき */

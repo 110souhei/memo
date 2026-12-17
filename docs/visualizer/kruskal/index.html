@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>最小全域木 (Kruskal 法) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>最小全域木 (Kruskal 法)</h1>
+    <p>全頂点をつなぐ辺の選び方のうち、コストの合計が最小のものを、軽い辺から順に決める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>連結な無向グラフの辺を N - 1 本選び、全部の頂点を閉路なしでつないだものを全域木という。辺のコストの合計が最も小さい全域木を、最小全域木 (MST) と呼ぶ。</p>
+<p>Kruskal 法は、コストの小さい辺から順に見て、両端がまだつながっていなければ採用する。つながっているかどうかは Union-Find で調べる。グラフが連結でないときは、連結成分ごとの最小全域木 (最小全域森) が求まる。</p>
+    <p>計算量: O(M log M)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-done" aria-hidden="true"></span>頂点 (色はグループ)</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま見ている辺</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>採用した辺</li>
+<li><span class="key k-edge s-skip" aria-hidden="true"></span>使わない辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="sort">辺をコストの小さい順に並べる</span><span class="line" data-key="init">各頂点を、1 頂点だけのグループにする</span><span class="line" data-key="look">各辺 (u, v, w) を順に見る:</span><span class="line" data-key="same">    u と v が同じグループなら: 使わない (閉路になる)</span><span class="line" data-key="merge">    違うグループなら:</span><span class="line" data-key="merge">        辺を採用し、合計に w を足す</span><span class="line" data-key="merge">        u と v のグループを 1 つにまとめる</span><span class="line" data-key="end">採用した辺が最小全域木になる</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>グループ</code></dt>
+        <dd>採用した辺でつながっている頂点の集まり。Union-Find の根の番号で区別する。</dd>
+        <dt><code>なぜ正しいか</code></dt>
+        <dd>グループの外へ出る辺の中でいちばん軽いものは、必ずある最小全域木に入っている。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/minimum_spanning_tree" target="_blank" rel="noopener">Library Checker - Minimum Spanning Tree</a><span class="note">そのまま</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_2_A" target="_blank" rel="noopener">AOJ GRL_2_A - Minimum Spanning Tree</a><span class="note">そのまま</span></li>
+        <li><a href="https://atcoder.jp/contests/abc218/tasks/abc218_e" target="_blank" rel="noopener">ABC218 E - Destruction</a><span class="note">残す辺を選ぶ問題に言い換える</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

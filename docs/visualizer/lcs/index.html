@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>最長共通部分列 (LCS) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>最長共通部分列 (LCS)</h1>
+    <p>2 つの文字列の両方に、順番を保って現れる文字の並びのうち、最も長いものを表で求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>文字列からいくつかの文字を (0 個でもよい) 取り除き、残りを順番を変えずに並べたものを部分列という。S と T の両方の部分列になっている文字列のうち、最も長いものを最長共通部分列 (LCS) と呼ぶ。</p>
+<p>S の先頭 i 文字と T の先頭 j 文字の LCS の長さを dp[i][j] とする。最後の文字が同じならそれを使い、違えばどちらかの最後の文字を捨てる。表を埋めたあと、右下から逆にたどると LCS そのものが求まる。</p>
+    <p>計算量: O(|S| × |T|)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-cur" aria-hidden="true"></span>いま計算しているマス</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>値のもとになるマス</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>復元で通ったマス</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">dp[0][j] ← 0, dp[i][0] ← 0</span><span class="line" data-key="same">i = 1..|S|, j = 1..|T| の順に:</span><span class="line" data-key="same">    S[i] = T[j] なら: dp[i][j] ← dp[i-1][j-1] + 1</span><span class="line" data-key="diff">    違えば: dp[i][j] ← max(dp[i-1][j], dp[i][j-1])</span><span class="line" data-key=""></span><span class="line" data-key="trace">(i, j) ← (|S|, |T|) から、i か j が 0 になるまで:</span><span class="line" data-key="take">    S[i] = T[j] なら: その文字を答えの先頭に加え、左上へ</span><span class="line" data-key="up">    dp[i-1][j] ≧ dp[i][j-1] なら: 上へ</span><span class="line" data-key="left">    そうでなければ: 左へ</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>dp[i][j]</code></dt>
+        <dd>S の先頭 i 文字と T の先頭 j 文字の LCS の長さ。</dd>
+        <dt><code>復元</code></dt>
+        <dd>dp の値がどこから来たかを逆にたどること。左上へ進んだときの文字が LCS に入る。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/dp/tasks/dp_f" target="_blank" rel="noopener">EDPC F - LCS</a><span class="note">復元まで必要</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_10_C" target="_blank" rel="noopener">AOJ ALDS1_10_C - Longest Common Subsequence</a><span class="note">長さだけ</span></li>
+        <li><a href="https://atcoder.jp/contests/abc185/tasks/abc185_e" target="_blank" rel="noopener">ABC185 E - Sequence Matching</a><span class="note">同じ形の DP (編集距離)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

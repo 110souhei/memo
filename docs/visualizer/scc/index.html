@@ -5,103 +5,92 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>強連結成分分解 (Tarjan 法) ビジュアライザ</title>
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
 </head>
 <body>
-    <header class="page-head">
-        <h1>強連結成分分解 (Tarjan 法)</h1>
-        <p>有向グラフを、互いに行き来できる頂点のまとまり (強連結成分) に分ける。1 回の DFS で済む様子を 1 ステップずつ追う。</p>
-    </header>
-    <main class="layout">
-        <div class="col-main">
-            <div class="toolbar">
-                <label for="preset">グラフ</label>
-                <select id="preset"></select>
-                <button type="button" id="btn-random">ランダム</button>
-            </div>
-            <div class="canvas">
-                <svg id="graph" viewBox="0 0 720 440" role="img" aria-label="グラフと現在の状態"></svg>
-            </div>
-            <ul class="legend">
-                <li><span class="key key-new" aria-hidden="true"></span> 未訪問</li>
-                <li><span class="key key-stack" aria-hidden="true"></span> st の中 (成分は未確定)</li>
-                <li><span class="key key-done" aria-hidden="true"></span> 成分が確定 (色は成分ごと)</li>
-                <li><span class="key key-tree" aria-hidden="true"></span> DFS で進んだ辺</li>
-                <li><span class="key key-low" aria-hidden="true"></span> low を更新しうる辺</li>
-                <li><span class="key key-skip" aria-hidden="true"></span> 無視した辺</li>
-            </ul>
-            <p id="message" class="message" aria-live="polite"></p>
-            <div class="controls">
-                <button type="button" id="btn-first">最初</button>
-                <button type="button" id="btn-prev">戻る</button>
-                <button type="button" id="btn-play" class="primary">再生</button>
-                <button type="button" id="btn-next">進む</button>
-                <button type="button" id="btn-last">最後</button>
-                <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
-                <output id="step-count"></output>
-                <label for="speed">速さ</label>
-                <select id="speed">
-                    <option value="2200">遅い</option>
-                    <option value="1200" selected>ふつう</option>
-                    <option value="500">速い</option>
-                </select>
-            </div>
-            <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。頂点はドラッグで動かせる。頂点の中の小さい数字は ord/low。</p>
-            <details class="editor">
-                <summary>グラフを入力する</summary>
-                <label for="graph-input">1 行目に「頂点数 辺数」、続けて辺「u v」を 1 行ずつ (0-indexed)</label>
-                <textarea id="graph-input" rows="9" spellcheck="false"></textarea>
-                <p id="input-error" class="error" role="alert"></p>
-                <button type="button" id="btn-apply">このグラフで始める</button>
-            </details>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>強連結成分分解 (Tarjan 法)</h1>
+    <p>有向グラフを、互いに行き来できる頂点のまとまりに分ける。1 回の DFS で済む。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>有向グラフの 2 頂点 u, v について、u から v へも v から u へも辺をたどって行けるとき、u と v は強連結であるという。この関係で頂点を分けたひとつひとつのまとまりを、強連結成分 (SCC) と呼ぶ。</p>
+<p>強連結成分を 1 頂点につぶすと、閉路のないグラフ (DAG) になる。成分の番号は、辺の向きに沿って小さい方から大きい方へ進む順 (トポロジカル順) に付ける。</p>
+    <p>計算量: O(N + M)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
         </div>
-        <div class="col-side">
-            <section>
-                <h2>配列</h2>
-                <div class="scroll">
-                    <table id="state"></table>
-                </div>
-            </section>
-            <section>
-                <h2>スタック (右が上)</h2>
-                <dl class="stacks">
-                    <div>
-                        <dt>st</dt>
-                        <dd id="st-stack"></dd>
-                    </div>
-                    <div>
-                        <dt>cs</dt>
-                        <dd id="cs-stack"></dd>
-                    </div>
-                </dl>
-            </section>
-            <section>
-                <h2>見つかった成分</h2>
-                <ol id="groups"></ol>
-            </section>
-            <section>
-                <h2>コード</h2>
-                <pre id="code" tabindex="0" aria-label="C++ のコード"></pre>
-                <p class="source"><a href="https://github.com/110souhei/memo/blob/lib/scc/Graph/scc.hpp">Graph/scc.hpp</a> の build() から抜粋</p>
-            </section>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
         </div>
-    </main>
-    <section class="notes">
-        <h2>読み方</h2>
-        <dl>
-            <dt><code>ord[v]</code></dt>
-            <dd>DFS で v を訪れた順番。</dd>
-            <dt><code>low[v]</code></dt>
-            <dd>v から DFS の木を下り、st に残っている頂点への辺を高々 1 本使って届く頂点の ord の最小値。</dd>
-            <dt><code>st</code></dt>
-            <dd>訪れたが、まだ成分が決まっていない頂点。</dd>
-            <dt><code>cs</code></dt>
-            <dd>再帰の代わりに使う、DFS の現在の経路。</dd>
-        </dl>
-        <p>low[v] = ord[v] なら、v から、st で v より下にある頂点には戻れない。このとき v と、st で v より上に積まれた頂点が、ちょうど 1 つの強連結成分になる。</p>
-    </section>
-    <script src="code.js"></script>
-    <script src="steps.js"></script>
-    <script src="app.js"></script>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node" aria-hidden="true"></span>未訪問</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>st の中 (成分は未確定)</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>成分が確定 (色は成分ごと)</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>DFS で進んだ辺</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>st の中へ向かう辺</li>
+<li><span class="key k-edge s-skip" aria-hidden="true"></span>確定済みの成分へ向かう辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="root">各頂点 s について: s が未訪問なら DFS(s)</span><span class="line" data-key=""></span><span class="line" data-key="">DFS(v):</span><span class="line" data-key="enter">    ord[v] ← low[v] ← 訪れた順番; v を st に積む</span><span class="line" data-key="">    v から出る各辺 v → u について:</span><span class="line" data-key="tree">        u が未訪問なら:</span><span class="line" data-key="tree">            DFS(u)</span><span class="line" data-key="back">            low[v] ← min(low[v], low[u])</span><span class="line" data-key="low">        そうでなく u が st にあれば:</span><span class="line" data-key="low">            low[v] ← min(low[v], ord[u])</span><span class="line" data-key="pop">    low[v] = ord[v] なら:</span><span class="line" data-key="pop">        st を v まで取り出し、1 つの成分とする</span><span class="line" data-key=""></span><span class="line" data-key="finish">成分の番号を、見つけた順の逆にする</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>ord[v]</code></dt>
+        <dd>DFS で v を訪れた順番。</dd>
+        <dt><code>low[v]</code></dt>
+        <dd>v から DFS の木を下り、st に残っている頂点への辺を高々 1 本使って届く頂点の ord の最小値。</dd>
+        <dt><code>st</code></dt>
+        <dd>訪れたが、まだ成分が決まっていない頂点のスタック。</dd>
+        <dt><code>low[v] = ord[v]</code></dt>
+        <dd>v から、st で v より下にある頂点には戻れない。このとき v と、st で v より上の頂点が、ちょうど 1 つの成分になる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/practice2/tasks/practice2_g" target="_blank" rel="noopener">ACL Practice G - SCC</a><span class="note">そのまま</span></li>
+        <li><a href="https://atcoder.jp/contests/practice2/tasks/practice2_h" target="_blank" rel="noopener">ACL Practice H - Two SAT</a><span class="note">2-SAT</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_3_C" target="_blank" rel="noopener">AOJ GRL_3_C - Strongly Connected Components</a><span class="note">同じ成分かどうかの判定</span></li>
+        <li><a href="https://atcoder.jp/contests/abc245/tasks/abc245_f" target="_blank" rel="noopener">ABC245 F - Endless Walk</a><span class="note">閉路にたどり着ける頂点</span></li>
+    </ul>
+    <p class="source">C++ の実装: <a href="https://github.com/110souhei/memo/blob/lib/scc/Graph/scc.hpp">Graph/scc.hpp</a></p>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
 </body>
 </html>

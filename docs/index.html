@@ -3,17 +3,46 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>memo: 競プロ用 C++ ライブラリ</title>
+    <title>アルゴリズムのビジュアライザ</title>
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="visualizer/scc/style.css">
+    <link rel="stylesheet" href="visualizer/common/style.css">
+    <link rel="stylesheet" href="visualizer/common/views.css">
 </head>
 <body>
-    <header class="page-head">
-        <h1>アルゴリズムのビジュアライザ</h1>
-        <p>競プロ用 C++ ライブラリ <a href="https://github.com/110souhei/memo">memo</a> のアルゴリズムを、1 ステップずつ動かして見る。</p>
-        <ul>
-            <li><a href="visualizer/scc/">強連結成分分解 (Tarjan 法)</a></li>
+<header class="page-head">
+    <h1>アルゴリズムのビジュアライザ</h1>
+    <p>競プロで使うアルゴリズムを、1 ステップずつ動かして見る。ソースは <a href="https://github.com/110souhei/memo">memo</a> にある。</p>
+</header>
+<main class="catalog">
+    <section>
+        <h2>グラフ</h2>
+        <ul class="pages">
+            <li><a href="visualizer/kruskal/">最小全域木 (Kruskal 法)</a><p>全頂点をつなぐ辺の選び方のうち、コストの合計が最小のものを、軽い辺から順に決める。</p></li>
+            <li><a href="visualizer/scc/">強連結成分分解 (Tarjan 法)</a><p>有向グラフを、互いに行き来できる頂点のまとまりに分ける。1 回の DFS で済む。</p></li>
+            <li><a href="visualizer/topological-sort/">トポロジカルソート</a><p>閉路のない有向グラフの頂点を、すべての辺が左から右へ向くように一列に並べる。</p></li>
         </ul>
-    </header>
+    </section>
+    <section>
+        <h2>文字列</h2>
+        <ul class="pages">
+            <li><a href="visualizer/aho-corasick/">Aho-Corasick 法</a><p>たくさんのパターンを、文章を 1 回読むだけで同時に探す。トライ木に失敗リンクを足して作る。</p></li>
+            <li><a href="visualizer/kmp/">KMP 法</a><p>長い文字列の中からパターンを全部見つける。一致しなかったときに、読んだ文字を読み直さない。</p></li>
+            <li><a href="visualizer/lcs/">最長共通部分列 (LCS)</a><p>2 つの文字列の両方に、順番を保って現れる文字の並びのうち、最も長いものを表で求める。</p></li>
+        </ul>
+    </section>
+    <section>
+        <h2>幾何</h2>
+        <ul class="pages">
+            <li><a href="visualizer/convex-hull/">凸包 (Andrew の方法)</a><p>平面上の点を全部囲む、最小の凸多角形を求める。左から右へ 2 回なぞるだけで済む。</p></li>
+        </ul>
+    </section>
+    <section>
+        <h2>その他</h2>
+        <ul class="pages">
+            <li><a href="visualizer/largest-rectangle/">ヒストグラムの最大長方形</a><p>棒グラフの中に収まる、いちばん大きな長方形の面積を、スタックで 1 回なぞるだけで求める。</p></li>
+            <li><a href="visualizer/lis/">最長増加部分列 (LIS)</a><p>数列から順番を保って選んだ、増え続ける並びの最大の長さを、二分探索で求める。</p></li>
+        </ul>
+    </section>
+</main>
 </body>
 </html>

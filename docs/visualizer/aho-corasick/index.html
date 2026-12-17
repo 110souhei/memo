@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aho-Corasick 法 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Aho-Corasick 法</h1>
+    <p>たくさんのパターンを、文章を 1 回読むだけで同時に探す。トライ木に失敗リンクを足して作る。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>いくつかのパターンと文字列 T が与えられたとき、T の中にどのパターンがどこで現れるかを全部求める。パターンごとに検索すると、T をパターンの個数だけ読むことになる。</p>
+<p>パターンを全部入れたトライ木を作り、各頂点 v に失敗リンク fail[v] を張る。fail[v] は「v が表す文字列の末尾の一部 (全体は除く) のうち、トライ木にある最長のもの」を指す。次の文字へ進めないときは失敗リンクをたどると、一致している部分を捨てずに続けられる。</p>
+    <p>計算量: 構築 O(パターンの長さの合計 × 文字の種類)、検索 O(|T| + 一致の数)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node" aria-hidden="true"></span>トライ木の頂点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>パターンの終わり</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いまの頂点</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>失敗リンク (根へのものは省略)</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="trie">全パターンをトライ木に入れる</span><span class="line" data-key=""></span><span class="line" data-key="bfs">根から近い順に、各頂点 v (親 p、辺の文字 c) について:</span><span class="line" data-key="fail">    q ← fail[p] から、c で進める頂点まで失敗リンクをたどる</span><span class="line" data-key="fail">    fail[v] ← q から c で進んだ頂点 (なければ根)</span><span class="line" data-key=""></span><span class="line" data-key="scan">v ← 根。T の各文字 c について:</span><span class="line" data-key="back">    v から c で進めない間: v ← fail[v]</span><span class="line" data-key="go">    v ← c で進んだ頂点 (なければ根)</span><span class="line" data-key="hit">    v と、v から失敗リンクで届く頂点のパターンが現れた</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>トライ木</code></dt>
+        <dd>共通の先頭をまとめた木。根から頂点までの文字をつなぐと、パターンの先頭部分になる。</dd>
+        <dt><code>fail[v]</code></dt>
+        <dd>v の文字列の末尾と一致する、トライ木の中で最長の (v 自身を除く) 頂点。</dd>
+        <dt><code>KMP 法との関係</code></dt>
+        <dd>パターンが 1 つだけのとき、失敗リンクは KMP 法の失敗関数と同じものになる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/aho_corasick" target="_blank" rel="noopener">Library Checker - Aho Corasick</a><span class="note">トライ木と失敗リンクを出力する</span></li>
+        <li><a href="https://atcoder.jp/contests/abc362/tasks/abc362_g" target="_blank" rel="noopener">ABC362 G - Count Substring Query</a><span class="note">パターンごとの出現回数</span></li>
+        <li><a href="https://atcoder.jp/contests/abc268/tasks/abc268_h" target="_blank" rel="noopener">ABC268 Ex - Taboo</a><span class="note">現れないように文字を変える</span></li>
+    </ul>
+    <p class="source">C++ の実装: <a href="https://github.com/110souhei/memo/blob/main/String/aho-corasick.hpp">String/aho-corasick.hpp</a></p>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>
