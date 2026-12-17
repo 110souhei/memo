@@ -1,0 +1,569 @@
+/* 画面は白黒にし、色は成分が確定した頂点にだけ付ける */
+
+:root {
+    color-scheme: light dark;
+
+    /* light tokens */
+    --bg: #f4f5f6;
+    --surface: #ffffff;
+    --ink: #191919;
+    --ink-2: #5c6066;
+    --line: #d5d8dc;
+    --mark: #e6e8eb;
+    --stack: #43484f;
+    --on-stack: #ffffff;
+    --edge: #a3a9b0;
+    --error: #b3261e;
+    --c0: #257de0;
+    --c1: #f47230;
+    --c2: #00b894;
+    --c3: #f2a600;
+    --c4: #ee7fac;
+    --c5: #008a17;
+    --c6: #6a4ce2;
+    --c7: #ec4647;
+    --c-none: var(--ink-2);
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "BIZ UDGothic", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #111214;
+        --surface: #191919;
+        --ink: #efefef;
+        --ink-2: #a2a6ac;
+        --line: #34373b;
+        --mark: #2c2f33;
+        --stack: #c4c8ce;
+        --on-stack: #191919;
+        --edge: #6d737b;
+        --error: #ff8a80;
+        --c0: #338ced;
+        --c1: #e76624;
+        --c2: #00a888;
+        --c3: #d28e05;
+        --c4: #e24d8b;
+        --c5: #0aac23;
+        --c6: #9887ef;
+        --c7: #eb6263;
+    }
+}
+
+/* 全体の基本設定 */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    font-family: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
+}
+
+/* レイアウト */
+
+.page-head,
+.layout,
+.notes {
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 20px;
+}
+
+.page-head {
+    padding-top: 24px;
+}
+
+.page-head p {
+    color: var(--ink-2);
+    margin: 4px 0 16px;
+}
+
+/* タイトル */
+
+h1 {
+    font-weight: bold;
+    font-size: 24px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+}
+
+h2 {
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0 0 6px;
+}
+
+/* メインレイアウト */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 左側メニュー */
+
+.col-side {
+    display: grid;
+    gap: 18px;
+}
+
+.col-side section {
+    min-width: 0;
+}
+
+/* ボタン・セレクト・スライダー */
+
+button,
+select {
+    font: inherit;
+    font-size: 14px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 6px;
+    cursor: pointer;
+}
+button:hover,
+select:hover {
+    background: var(--mark);
+}
+button:disabled,
+select:disabled {
+    opacity: .45;
+    cursor: default;
+}
+button.primary {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+    min-width: 72px;
+}
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+textarea {
+    font-size: 14px;
+    line-height: 1.7;
+    font-family: var(--mono);
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+/* ツールバー・コントロール */
+
+.toolbar,
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.toolbar {
+    margin-bottom: 10px;
+}
+.controls input[type="range"] {
+    flex: 1 1 160px;
+    min-width: 120px;
+    accent-color: var(--ink);
+}
+#step-count {
+    font-family: var(--mono);
+    font-size: 13px;
+    min-width: 64px;
+    text-align: right;
+}
+
+/* キャンバス */
+
+.canvas {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+#graph {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+}
+
+/* 凡例 */
+
+ul.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 13px;
+    color: var(--ink-2);
+}
+ul.legend li {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+/* キー図形 */
+
+.key {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--edge);
+    border-radius: 50%;
+    background: var(--surface);
+    box-sizing: border-box;
+}
+.key-stack {
+    border-color: var(--stack);
+    background: var(--stack);
+}
+.key-done {
+    border-color: var(--c0);
+    background: color-mix(in srgb, var(--c0) 24%, var(--surface));
+}
+.key-tree,
+.key-low,
+.key-skip {
+    width: 24px;
+    height: 0;
+    border: 0;
+    border-top: 3px solid var(--ink);
+    border-radius: 0;
+    background: none;
+}
+.key-low {
+    border-top-style: dashed;
+}
+.key-skip {
+    border-top: 2px dotted var(--edge);
+}
+
+/* メッセージ */
+
+.message {
+    min-height: 5.1em;
+    margin: 8px 0;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+/* ヒント・ソース */
+
+.hint,
+.source {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 8px 0;
+}
+
+/* エディタ */
+
+.editor {
+    margin-top: 12px;
+}
+.editor summary {
+    cursor: pointer;
+}
+.editor label {
+    display: block;
+    font-size: 13px;
+    line-height: 1.7;
+}
+.error {
+    color: var(--error);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 6px 0;
+}
+.error:empty {
+    display: none;
+}
+
+/* スクロール */
+
+.scroll {
+    overflow-x: auto;
+}
+
+/* 状態表 */
+
+#state {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--mono);
+    font-size: 13px;
+}
+#state th,
+#state td {
+    border: 1px solid var(--line);
+    min-width: 30px;
+    height: 28px;
+    padding: 0 5px;
+    text-align: center;
+    background: var(--surface);
+}
+#state th {
+    font-weight: 600;
+    background: var(--mark);
+}
+#state td.changed {
+    background: var(--ink);
+    color: var(--surface);
+}
+#state .cur {
+    box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* スタック */
+
+.stacks {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+}
+.stacks > div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.stacks dt {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: bold;
+    width: 24px;
+}
+.stacks dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-height: 28px;
+    align-items: center;
+}
+.chip {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    font-family: var(--mono);
+    font-size: 13px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+}
+.empty {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-2);
+}
+
+/* 成分グループ */
+
+#groups {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    min-height: 28px;
+}
+#groups li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    align-items: center;
+    font-size: 14px;
+    line-height: 1.7;
+    border-left: 5px solid var(--c);
+    padding-left: 8px;
+}
+#groups .to {
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+/* コード */
+
+#code {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    max-height: 380px;
+    overflow: auto;
+    padding: 8px 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    position: relative;
+}
+#code .line {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    padding: 0 12px;
+    white-space: pre;
+}
+#code .line.on {
+    background: var(--ink);
+    color: var(--surface);
+}
+
+/* 注釈 */
+
+.notes {
+    padding-block: 28px 48px;
+}
+.notes dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 16px;
+}
+.notes dl dd {
+    margin: 0;
+}
+.notes dl code {
+    font-family: var(--mono);
+    max-width: 46em;
+}
+
+/* SVG Edge */
+
+.edge path.shaft {
+    fill: none;
+    stroke: var(--edge);
+    stroke-width: 1.75;
+}
+.edge path.head {
+    fill: var(--edge);
+}
+.edge.tree path.shaft {
+    stroke: var(--ink);
+    stroke-width: 3;
+}
+.edge.low path.shaft {
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-dasharray: 7 5;
+}
+.edge.skip path.shaft {
+    stroke-dasharray: 2 5;
+}
+.edge.now path.shaft {
+    stroke: var(--ink);
+    stroke-width: 5;
+}
+.edge.tree path.head,
+.edge.low path.head,
+.edge.now path.head {
+    fill: var(--ink);
+}
+
+/* 頂点 */
+
+.node {
+    cursor: grab;
+}
+.node:active {
+    cursor: grabbing;
+}
+.node circle.body {
+    fill: var(--surface);
+    stroke: var(--edge);
+    stroke-width: 2.5;
+    transition: fill .18s, stroke .18s;
+}
+.node circle.ring {
+    fill: none;
+    stroke: none;
+    stroke-width: 3;
+}
+.node.cur circle.ring {
+    stroke: var(--ink);
+}
+.node text {
+    text-anchor: middle;
+    fill: var(--ink);
+    user-select: none;
+    pointer-events: none;
+}
+.node text.name {
+    font-size: 18px;
+    font-weight: bold;
+}
+.node text.sub {
+    font-size: 12px;
+}
+.node.small text.name {
+    font-size: 15px;
+}
+.node.small text.sub {
+    font-size: 10px;
+}
+.node.stack circle.body {
+    fill: var(--stack);
+    stroke: var(--stack);
+}
+.node.stack text {
+    fill: var(--on-stack);
+}
+.node.done circle.body {
+    stroke: var(--c);
+    fill: color-mix(in srgb, var(--c) 24%, var(--surface));
+}
+
+/* 動きを減らす設定のとき */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+/* スマホでは ord / low を表に任せ、頂点の番号を大きくする */
+@media (max-width: 600px) {
+    .node text.sub {
+        display: none;
+    }
+    .node text.name,
+    .node.small text.name {
+        font-size: 26px;
+        transform: translateY(7px);
+    }
+}
+
+a {
+    color: inherit;
+}
