@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Binary Trie (XOR の最小値) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Binary Trie (XOR の最小値)</h1>
+    <p>整数を 2 進数の上の桁から順にたどる木に入れて、「x との XOR が最小の数」を桁の数だけの手間で見つける。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>0 以上の整数の集合に対して、数の追加と削除をしながら、「x との XOR がいちばん小さくなる要素」を答えるデータ構造。</p>
+<p>整数を 2 進数で書き、いちばん上の桁から順に、0 なら左、1 なら右へ進む木を考える。1 つの整数が 1 つの葉に対応する。各頂点には、その下にある整数の個数を持たせる。</p>
+<p>XOR を小さくするには、上の桁から順に、x と同じ桁の方へ進めばよい。上の桁が 0 になる方が、下の桁がどうなっても小さいからである。同じ桁の方に 1 つも数がないときだけ、反対へ進む。このとき、XOR のその桁は 1 になる。</p>
+    <p>計算量: 1 回あたり O(桁数)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-off" aria-hidden="true"></span>下に数がない</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>下に数がある</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いまいる頂点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>見つけた数</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>通った道</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="">追加・削除(x):</span><span class="line" data-key="walk" style="--indent: 4">根から、x の桁を上から順にたどる</span><span class="line" data-key="count" style="--indent: 8">通った頂点の個数を 1 増やす (削除なら 1 減らす)</span><span class="line" data-key=""></span><span class="line" data-key="">XOR の最小値(x):</span><span class="line" data-key="good" style="--indent: 4">上の桁から順に: x と同じ桁の子に数があれば、そちらへ進む</span><span class="line" data-key="other" style="--indent: 8">なければ反対の子へ進む。答えのその桁は 1</span><span class="line" data-key="ret" style="--indent: 4">着いた葉の数 y が答え (x XOR y が最小)</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>XOR</code></dt>
+        <dd>2 進数の桁ごとに、違えば 1、同じなら 0 にする演算。</dd>
+        <dt><code>個数</code></dt>
+        <dd>削除に対応するための数。0 になった頂点は、ないものとして扱う。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/set_xor_min" target="_blank" rel="noopener">Library Checker - Set Xor-Min</a><span class="note">そのまま</span></li>
+        <li><a href="https://atcoder.jp/contests/abc308/tasks/abc308_g" target="_blank" rel="noopener">ABC308 G - Minimum Xor Pair Query</a><span class="note">集合の中の 2 つの XOR の最小値</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

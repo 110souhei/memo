@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>最大流 (増加路) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>最大流 (増加路)</h1>
+    <p>出発点から終点へ、辺の容量を超えずにどれだけ流せるかを、流す・押し戻すをくり返して求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>各辺に容量のある有向グラフで、始点 s から終点 t へ流せる量の最大値を求める。途中の頂点では、入る量と出る量が等しくなければならない。</p>
+<p>いまの流れに対して、「まだ流せる量 (容量 - 流量)」と「押し戻せる量 (流量)」を辺とみなしたグラフを残余グラフという。残余グラフに s から t への道 (増加路) があれば、その道でいちばん小さい余裕の分だけ流量を増やせる。増加路がなくなったとき、流量は最大になっている。</p>
+<p>このとき、残余グラフで s から届く頂点と届かない頂点の間の辺は、全部いっぱいまで流れている。その容量の合計は、s と t を切り離すのに必要な最小の容量 (最小カット) に等しい。</p>
+    <p>計算量: 最短の増加路を選ぶと O(V E^2)。段ごとにまとめて流す Dinic 法なら O(V^2 E)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-active" aria-hidden="true"></span>いまの増加路の頂点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>最後に s から届く頂点</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いまの増加路の辺</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>流れている辺</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>最小カットの辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">すべての辺の流量 ← 0</span><span class="line" data-key="bfs">残余グラフで、s から t への最短の道を BFS で探す</span><span class="line" data-key="push" style="--indent: 4">あれば: 道の余裕の最小値 f だけ流し、探すのに戻る</span><span class="line" data-key="none" style="--indent: 4">なければ: いまの流量が最大</span><span class="line" data-key="cut">s から届く頂点と届かない頂点の間の辺が最小カット</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>残余グラフ</code></dt>
+        <dd>いまの流れから、あとどれだけ変えられるかを表すグラフ。</dd>
+        <dt><code>逆向きに通る</code></dt>
+        <dd>すでに流した分を押し戻し、別の道へ回すこと。</dd>
+        <dt><code>最大流最小カット定理</code></dt>
+        <dd>最大流の値と、最小カットの容量は等しい。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/practice2/tasks/practice2_d" target="_blank" rel="noopener">ALPC D - Maxflow</a><span class="note">マス目を市松模様に分けて流す</span></li>
+        <li><a href="https://atcoder.jp/contests/abc010/tasks/abc010_4" target="_blank" rel="noopener">ABC010 D - 浮気予防</a><span class="note">最小カット</span></li>
+        <li><a href="https://atcoder.jp/contests/abc205/tasks/abc205_f" target="_blank" rel="noopener">ABC205 F - Grid and Tokens</a><span class="note">行と列の間に流す</span></li>
+        <li><a href="https://atcoder.jp/contests/abc239/tasks/abc239_g" target="_blank" rel="noopener">ABC239 G - Builder Takahashi</a><span class="note">頂点を切る最小カット</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

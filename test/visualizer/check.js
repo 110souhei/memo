@@ -61,10 +61,11 @@ function checkViews(views, first) {
         (v.polygons || []).forEach((x, i) => { checkItem(x, `${at} polygons[${i}]`); if (!x.points.flat().every(Number.isFinite)) throw new Error(`${at} polygons[${i}]: points must be [[x, y], ...]`); });
         (v.values || []).forEach((x, i) => { checkItem(x, `${at} values[${i}]`); if (!(x.v >= 0)) throw new Error(`${at} values[${i}].v = ${x.v}`); });
         (v.boxes || []).forEach((x, i) => { checkItem(x, `${at} boxes[${i}]`); if (!(x.from >= 0 && x.to < v.values.length && x.from <= x.to && x.height >= 0)) throw new Error(`${at} boxes[${i}]: from ${x.from}, to ${x.to}, height ${x.height}`); });
-        (v.items || []).forEach((x, i) => checkItem(x, `${at} items[${i}]`));
+        (v.items || []).forEach((x, i) => { checkItem(x, `${at} items[${i}]`); if (x && typeof x === 'object' && !('v' in x)) throw new Error(`${at} items[${i}]: an object item must have the key v (the value shown)`); });
         (v.rows || []).forEach((r, i) => {
             if (!Array.isArray(r.cells)) throw new Error(`${at} rows[${i}].cells must be an array`);
             for (let j = 0; j < r.cells.length; j++) checkItem(r.cells[j], `${at} rows[${i}].cells[${j}]`);
+            for (let j = 0; j < r.cells.length; j++) if (r.cells[j] && typeof r.cells[j] === 'object' && !('v' in r.cells[j])) throw new Error(`${at} rows[${i}].cells[${j}]: an object cell must have the key v (the value shown)`);
             if (v.head && r.cells.length !== v.head.length) throw new Error(`${at} rows[${i}] has ${r.cells.length} cells but head has ${v.head.length}`);
         });
     }
@@ -75,7 +76,7 @@ function checkViews(views, first) {
 function collect(views, seen) {
     const add = (kind, x) => { if (x && typeof x === 'object') for (const w of String(x.state || '').split(' ').filter(Boolean)) seen.add(kind + ' ' + w); };
     for (const v of views) {
-        for (const [k, list] of [['node', v.nodes], ['edge', v.edges], ['edge', v.links], ['edge', v.lines], ['bar', v.values], ['box', v.boxes], ['point', v.points], ['polygon', v.polygons], ['cell', v.items]]) for (const x of list || []) add(k, x);
+        for (const [k, list] of [['node', v.nodes], ['edge', v.edges], ['edge', v.links], ['edge', v.lines], ['edge', v.circles], ['bar', v.values], ['box', v.boxes], ['point', v.points], ['polygon', v.polygons], ['cell', v.items]]) for (const x of list || []) add(k, x);
         for (const x of v.nodes || []) add('edge', { state: x.edgeState });
         for (const r of v.rows || []) for (const x of r.cells) add('cell', x);
     }
@@ -86,7 +87,7 @@ function checkNode(name, runs = 300) {
     for (const k of ['inputHelp', 'presets', 'random', 'parse', 'run']) if (!algo[k]) throw new Error(`Viz.define: ${k} is missing`);
     for (const p of algo.presets) if (!p.text || /random|ランダム|乱数/i.test(p.name)) throw new Error(`remove the preset "${p.name}": "Random" in the page file describes the function random(), it is not a preset`);
     const brute = require(path.join(__dirname, 'brute', name + '.js'));
-    const texts = algo.presets.map(p => p.text).concat(Array.from({ length: runs }, () => algo.random()));
+    const texts = algo.presets.map(p => p.text).concat(Array.from({ length: runs }, () => call('random()', () => algo.random())));
     texts.forEach((text, t) => {
         const label = t < algo.presets.length ? `preset "${algo.presets[t].name}"` : 'random input', steps = [];
         let shape = null;
@@ -100,9 +101,12 @@ function checkNode(name, runs = 300) {
                     const left = msg.match(/\[[a-z]( [-+] \w+)?\]|(^|[\s(、])[a-z] (→|- [a-z]\b)|→ [a-z]\b|\b(old|new)\b/);
                     if (left && !/^[a-z]+$/i.test(text.trim())) throw new Error(`the message still has a variable name ("${left[0].trim()}") where the value must be: ${msg}`);
                     if (!/[。」)]$/.test(msg)) throw new Error(`the message must end with 。: ${msg}`);
+                    if (/。 /.test(msg)) throw new Error(`no space after 。 in Japanese: ${msg}`);
+                    if (/[\d\w)] ので/.test(msg)) throw new Error(`write なので after a number or a name, not ので: ${msg}`);
                     shape = checkViews(structuredClone(views), shape);
                     collect(views, seen);
                     if (t < algo.presets.length && algo.presets[t].pos && views[0].type !== 'graph') throw new Error('remove pos from the presets: it is only for a main view of type graph');
+                    if (t < algo.presets.length && algo.presets[t].pos && algo.presets[t].pos.some(([x, y]) => !(34 <= x && x <= 686 && 34 <= y && y <= 406))) throw new Error(`preset "${algo.presets[t].name}": every pos must be inside x 34..686, y 34..406 (the graph box is 720 x 440)`);
                     if (t < algo.presets.length && algo.presets[t].pos && algo.presets[t].pos.length !== views[0].nodes.length) throw new Error('pos must have one [x, y] per node');
                 } catch (e) { throw new Error(`step ${i} ("${msg}"): ${e.message}`); }
                 steps.push(msg);

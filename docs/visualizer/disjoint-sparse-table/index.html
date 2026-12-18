@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Disjoint Sparse Table ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Disjoint Sparse Table</h1>
+    <p>区切りから左右へ累積した表を段ごとに作り、和のような演算でも、区間を 2 つの値だけで答える。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>値の変わらない数列に対して、区間をまとめた値 (和・積・行列の積など) を O(1) で答えるデータ構造。Sparse Table と違い、2 つの区間が重ならないので、同じ要素を 2 回使うと困る演算でも使える。結合法則だけが成り立てばよい。</p>
+<p>段 k では、数列を長さ 2^(k+1) のブロックに分け、各ブロックの真ん中から左へ、また右へ累積した値を書いておく。質問の区間 [l, r] (両端を含む) について、l と r の 2 進表示が最初に違う桁を k とすると、段 k でちょうど l と r の間にブロックの真ん中が来る。だから、「l から真ん中まで」と「真ん中から r まで」の 2 つをまとめれば答えになる。</p>
+    <p>計算量: 構築 O(N log N), 1 回の質問 O(1)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>いま計算したマス</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>聞かれている区間</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>答えに使ったマス</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="base">段 0: T[0][i] ← A[i]</span><span class="line" data-key="build">段 k = 1, 2, ...: 長さ 2^(k+1) の各ブロックの真ん中 m について</span><span class="line" data-key="left" style="--indent: 4">i = m-1, m-2, ... : T[k][i] ← A[i] から A[m-1] までの和</span><span class="line" data-key="right" style="--indent: 4">i = m, m+1, ... : T[k][i] ← A[m] から A[i] までの和</span><span class="line" data-key=""></span><span class="line" data-key="">和(l, r):    両端を含む</span><span class="line" data-key="one" style="--indent: 4">l = r なら: A[l] を返す</span><span class="line" data-key="level" style="--indent: 4">k ← l XOR r のいちばん上の 1 の桁</span><span class="line" data-key="ans" style="--indent: 4">T[k][l] + T[k][r] を返す</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>XOR</code></dt>
+        <dd>2 進数の桁ごとに、違えば 1、同じなら 0 にする演算。いちばん上の 1 が、最初に違う桁になる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/static_range_sum" target="_blank" rel="noopener">Library Checker - Static Range Sum</a><span class="note">和の場合 (累積和でも解ける)</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/staticrmq" target="_blank" rel="noopener">Library Checker - Static RMQ</a><span class="note">最小値の場合</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

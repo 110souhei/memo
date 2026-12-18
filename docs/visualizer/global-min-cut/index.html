@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>全域最小カット (Stoer-Wagner 法) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>全域最小カット (Stoer-Wagner 法)</h1>
+    <p>グラフを 2 つに切り離すのに必要な、辺の重みの合計の最小値を、つながりの強い順に頂点を加えて求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>重みつきの無向グラフで、頂点を空でない 2 つの組に分けたとき、組の間にある辺の重みの合計をカットの重みという。すべての分け方の中での最小値が全域最小カットである。始点と終点を決めないところが、最大流で求める最小カットと違う。</p>
+<p>1 つの頂点から始めて、いまの集合といちばん強くつながっている頂点を順に加えていく。最後に加えた頂点を t、その 1 つ前を s とすると、「t だけを切り離すカット」は、s と t を分けるカットの中で最小になる。s と t を分けないカットについては、s と t を 1 つの頂点にまとめて、同じことをくり返せばよい。</p>
+    <p>計算量: O(N^3)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-active" aria-hidden="true"></span>集合 A の中</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いま加えた頂点</li>
+<li><span class="key k-node s-off" aria-hidden="true"></span>ほかの頂点にまとめられた</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>最小カットの片側</li>
+<li><span class="key k-edge s-skip" aria-hidden="true"></span>まとめた頂点の間の辺</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>最小カットの辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">答え ← ∞</span><span class="line" data-key="phase">頂点が 2 個以上ある間:</span><span class="line" data-key="start" style="--indent: 4">A ← {最初の頂点}, w[v] ← A と v の間の重み</span><span class="line" data-key="add" style="--indent: 4">w がいちばん大きい頂点を A に加え、w を更新する (全部入るまで)</span><span class="line" data-key="cut" style="--indent: 4">最後に加えた頂点 t の w がこの回のカット。答え ← min(答え, w[t])</span><span class="line" data-key="merge" style="--indent: 4">最後の 2 つ s, t を 1 つにまとめる</span><span class="line" data-key="end">答えが全域最小カット</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>w[v]</code></dt>
+        <dd>頂点 v と、いまの集合 A との間の辺の重みの合計。</dd>
+        <dt><code>まとめる</code></dt>
+        <dd>t の辺を全部 s につなぎ直す。s と t の間の辺は消える。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/global_minimum_cut_of_dynamic_star_augmented_graph" target="_blank" rel="noopener">Library Checker - Global Minimum Cut of Dynamic Star Augmented Graph</a><span class="note">発展問題</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>離散対数 (Baby-step Giant-step) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>離散対数 (Baby-step Giant-step)</h1>
+    <p>a を何乗すると b になるか (mod p) を、√p 歩の小さい歩みと √p 歩の大きい歩みで挟み撃ちにして求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>素数 p と、p で割り切れない整数 a, b に対して、a^x を p で割った余りが b になる、最小の x ≧ 0 を求める問題を離散対数問題という。順に試すと p 回近くかかる。</p>
+<p>m を √p 以上の整数とする。どんな x も x = i × m - j (1 ≦ i, 0 ≦ j &lt; m) と書けるので、a^x = b は a^(i×m) = b × a^j と同じである。そこで、右辺の値を j = 0, 1, ..., m-1 について全部表に入れておく (小さい歩み)。次に、左辺を i = 1, 2, ... と動かし、表にある値が出るのを待つ (大きい歩み)。どちらも m 回ほどで済む。</p>
+    <p>計算量: O(√p) (表の検索を O(1) とする)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-cur" aria-hidden="true"></span>いま計算した値</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>表にある値</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>一致した値</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="zero">b = 1 なら: 答えは 0</span><span class="line" data-key="baby">j = 0, 1, ..., m-1: 表に (b × a^j mod p → j) を書く (同じ値は大きい j で上書き)</span><span class="line" data-key="giant">i = 1, 2, ..., m: y ← a^(i×m) mod p</span><span class="line" data-key="hit" style="--indent: 4">y が表にあれば: 答えは i × m - j</span><span class="line" data-key="miss" style="--indent: 4">なければ: 次の i へ</span><span class="line" data-key="none">最後まで見つからなければ: 解なし</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>mod p</code></dt>
+        <dd>p で割った余り。</dd>
+        <dt><code>大きい j で上書きする理由</code></dt>
+        <dd>x = i × m - j なので、同じ i なら j が大きい方が x は小さい。</dd>
+        <dt><code>中間一致</code></dt>
+        <dd>2 つに分けて、片方を全部覚えておき、もう片方と突き合わせる考え方。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/discrete_logarithm_mod" target="_blank" rel="noopener">Library Checker - Discrete Logarithm</a><span class="note">法が素数でない場合も含む</span></li>
+        <li><a href="https://atcoder.jp/contests/abc270/tasks/abc270_g" target="_blank" rel="noopener">ABC270 G - Sequence in mod P</a><span class="note">漸化式を a^x の形に直す</span></li>
+        <li><a href="https://atcoder.jp/contests/abc222/tasks/abc222_g" target="_blank" rel="noopener">ABC222 G - 222</a><span class="note">10^x = 1 となる最小の x ≧ 1</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stern-Brocot 木 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Stern-Brocot 木</h1>
+    <p>すべての正の分数が 1 回ずつ現れる二分探索木。2 つの分数の分子どうし、分母どうしを足すと、その間の分数ができる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>2 つの分数 a/b と c/d に対して、(a + c) / (b + d) を中間の分数という。これは必ず 2 つの間に入る。0/1 と 1/0 (無限大とみなす) から始めて、となり合う分数の間に中間の分数を入れていくと、すべての正の既約分数がちょうど 1 回ずつ現れる。これを二分木の形にしたものが Stern-Brocot 木である。</p>
+<p>根は 1/1 で、左の子はより小さく、右の子はより大きい。目的の分数を探すには、二分探索木と同じように、大きければ右へ、小さければ左へ進む。途中の分数は、その大きさの分母では目的の分数にとても近いものになるので、近似にも使える。</p>
+    <p>計算量: 目的の分数まで、左右の向きが変わる回数は O(log)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-active" aria-hidden="true"></span>通った分数</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いまの分数 m</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>目的の分数</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま進んだ向き</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">lo ← 0/1, hi ← 1/0</span><span class="line" data-key="mid">くり返す: m ← (lo と hi の分子の和) / (分母の和)</span><span class="line" data-key="eq" style="--indent: 4">目的の分数 = m なら: 見つかった</span><span class="line" data-key="right" style="--indent: 4">目的の分数 &gt; m なら: lo ← m (右へ)</span><span class="line" data-key="left" style="--indent: 4">目的の分数 &lt; m なら: hi ← m (左へ)</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>既約分数</code></dt>
+        <dd>分子と分母がこれ以上約分できない分数。</dd>
+        <dt><code>連分数との関係</code></dt>
+        <dd>右へ何回、左へ何回と進む回数の列が、連分数の展開になる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/stern_brocot_tree" target="_blank" rel="noopener">Library Checker - Stern–Brocot Tree</a><span class="note">道の変換や LCA</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/rational_approximation" target="_blank" rel="noopener">Library Checker - Rational Approximation</a><span class="note">分母の大きさを限った近似</span></li>
+        <li><a href="https://atcoder.jp/contests/abc333/tasks/abc333_g" target="_blank" rel="noopener">ABC333 G - Nearest Fraction</a><span class="note">いちばん近い分数を探す</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

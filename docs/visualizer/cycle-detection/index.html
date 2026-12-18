@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>閉路の検出 (有向グラフ) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>閉路の検出 (有向グラフ)</h1>
+    <p>DFS でいま通っている道の上に戻る辺を見つけたら、そこに閉路がある。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>有向グラフで、ある頂点から辺の向きにたどって元の頂点に戻る道を閉路という。閉路が 1 つでもあるかを調べ、あれば 1 つ見つける。閉路がないことは、トポロジカル順序が作れることと同じである。</p>
+<p>DFS をして、頂点を「未訪問」「いま通っている道の上」「調べ終わり」の 3 つに分ける。道の上の頂点へ戻る辺があれば、その頂点からいまの頂点までの道と合わせて閉路になる。調べ終わった頂点へ行く辺は、そこから先に閉路がないとわかっているので、無視してよい。</p>
+    <p>計算量: O(N + M)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node" aria-hidden="true"></span>未訪問</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>道の上</li>
+<li><span class="key k-node s-off" aria-hidden="true"></span>調べ終わり</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>見つけた閉路の頂点</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>道の辺</li>
+<li><span class="key k-edge s-skip" aria-hidden="true"></span>調べ終わりの頂点へ行く辺</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>見つけた閉路の辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="each">未訪問の頂点 s ごとに: DFS(s)</span><span class="line" data-key=""></span><span class="line" data-key="">DFS(v):</span><span class="line" data-key="enter" style="--indent: 4">v を「道の上」にする</span><span class="line" data-key="edge" style="--indent: 4">v から出る各辺 v → u について:</span><span class="line" data-key="go" style="--indent: 8">u が未訪問なら: DFS(u)</span><span class="line" data-key="found" style="--indent: 8">u が道の上なら: u から v までの道と、この辺が閉路</span><span class="line" data-key="skip" style="--indent: 8">u が調べ終わりなら: 無視する</span><span class="line" data-key="leave" style="--indent: 4">v を「調べ終わり」にする</span><span class="line" data-key="end">見つからなければ: 閉路はない</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>道の上</code></dt>
+        <dd>DFS で入ったが、まだ出ていない頂点。再帰の呼び出しが残っている頂点である。</dd>
+        <dt><code>無向グラフのとき</code></dt>
+        <dd>来た辺をそのまま戻るのは閉路ではないので、辺の番号で区別する。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/cycle_detection" target="_blank" rel="noopener">Library Checker - Cycle Detection (Directed)</a><span class="note">そのまま</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/cycle_detection_undirected" target="_blank" rel="noopener">Library Checker - Cycle Detection (Undirected)</a><span class="note">無向グラフ</span></li>
+        <li><a href="https://atcoder.jp/contests/abc285/tasks/abc285_d" target="_blank" rel="noopener">ABC285 D - Change Usernames</a><span class="note">閉路があるかだけを答える</span></li>
+        <li><a href="https://atcoder.jp/contests/abc311/tasks/abc311_c" target="_blank" rel="noopener">ABC311 C - Find it!</a><span class="note">出る辺が 1 本ずつの場合</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

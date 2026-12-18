@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>線形篩 (最小の素因数) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>線形篩 (最小の素因数)</h1>
+    <p>N 以下のすべての数の「いちばん小さい素因数」を、どの合成数にもちょうど 1 回だけ書き込んで求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>2 以上 N 以下のすべての整数について、いちばん小さい素因数 lpf を求める。lpf があれば、どの数も lpf で割り続けるだけで素因数分解できる。</p>
+<p>i を小さい順に見て、lpf[i] が空なら i は素数である。次に、lpf[i] 以下の素数 p について、i × p の最小の素因数を p と書く。合成数 x は、必ず「x / lpf[x] を i、lpf[x] を p」としたときにだけ書かれる。同じマスに 2 回書くことがないので、O(N) で終わる。エラトステネスの篩では、12 を 2 と 3 の両方で消すような重複がある。</p>
+    <p>計算量: O(N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-cur" aria-hidden="true"></span>いまの i</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま書き込んだマス</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>lpf が決まった合成数</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>素数</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">lpf をすべて空, primes を空にする</span><span class="line" data-key="loop">i = 2, 3, ..., N の順に:</span><span class="line" data-key="prime" style="--indent: 4">lpf[i] が空なら: lpf[i] ← i, primes に i を加える</span><span class="line" data-key="mul" style="--indent: 4">primes の各 p について (p ≦ lpf[i] かつ i × p ≦ N):</span><span class="line" data-key="write" style="--indent: 8">lpf[i × p] ← p</span><span class="line" data-key="end">全部の lpf が決まった</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>lpf</code></dt>
+        <dd>least prime factor。その数を割り切る、いちばん小さい素数。</dd>
+        <dt><code>素因数分解</code></dt>
+        <dd>x を lpf[x] で割ることを 1 になるまでくり返すと、素因数が小さい順に出てくる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc215/tasks/abc215_d" target="_blank" rel="noopener">ABC215 D - Coprime 2</a><span class="note">全部の数を素因数分解する</span></li>
+        <li><a href="https://atcoder.jp/contests/abc177/tasks/abc177_e" target="_blank" rel="noopener">ABC177 E - Coprime</a><span class="note">全部の数を素因数分解する</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/enumerate_primes" target="_blank" rel="noopener">Library Checker - Enumerate Primes</a><span class="note">素数だけを列挙する</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

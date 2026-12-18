@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ガウスの消去法 (連立一次方程式) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>ガウスの消去法 (連立一次方程式)</h1>
+    <p>1 つの式を何倍かしてほかの式から引くことをくり返し、変数を 1 つずつ消して連立一次方程式を解く。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>変数 x1, ..., xN についての一次方程式 N 個を並べた連立一次方程式を解く。係数と右辺を並べた表 (拡大係数行列) に対して、次の操作をしても解は変わらない。</p>
+<p>行を入れ替える。1 つの行を 0 でない数で割る。1 つの行の何倍かを、ほかの行から引く。</p>
+<p>列を左から順に見て、0 でないマス (ピボット) のある行を選び、ピボットが 1 になるように割る。そして、ほかの行からその列を消す。最後に各変数の値がそのまま右辺に残る。ピボットが見つからない列の変数は、自由に決められる。左辺が全部 0 なのに右辺が 0 でない行が残ったら、解はない。</p>
+    <p>計算量: O(N^3)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-cur" aria-hidden="true"></span>ピボット</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>ピボットの行</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>いま見ている列</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>解</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="start">row ← 0</span><span class="line" data-key="col">列 c を左から順に:</span><span class="line" data-key="find" style="--indent: 4">row 行目から下で、列 c が 0 でない行を探す</span><span class="line" data-key="free" style="--indent: 8">なければ: 変数 x(c) は自由。次の列へ</span><span class="line" data-key="swap" style="--indent: 8">あれば: row 行目と入れ替える</span><span class="line" data-key="scale" style="--indent: 4">row 行目を、列 c のマスが 1 になるように割る</span><span class="line" data-key="elim" style="--indent: 4">ほかの各行から、列 c が 0 になるように引く</span><span class="line" data-key="next" style="--indent: 4">row ← row + 1</span><span class="line" data-key="end">残った行を見て、解が 1 つか、ないか、無数にあるかを決める</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>ピボット</code></dt>
+        <dd>その列の変数を消すために選んだ、0 でないマス。</dd>
+        <dt><code>ランク</code></dt>
+        <dd>ピボットの個数。意味のある式の本数を表す。</dd>
+        <dt><code>競プロでは</code></dt>
+        <dd>分数の代わりに、素数で割った余りで計算することが多い。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/system_of_linear_equations" target="_blank" rel="noopener">Library Checker - System of Linear Equations</a><span class="note">そのまま (余りで計算する)</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/matrix_det" target="_blank" rel="noopener">Library Checker - Determinant of Matrix</a><span class="note">行列式も同じ方法で求まる</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/matrix_rank" target="_blank" rel="noopener">Library Checker - Rank of Matrix</a><span class="note">ランク</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

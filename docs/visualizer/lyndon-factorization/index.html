@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lyndon 分解 (Duval のアルゴリズム) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Lyndon 分解 (Duval のアルゴリズム)</h1>
+    <p>文字列を、辞書順で大きい順に並ぶ「Lyndon 文字列」に切り分ける。3 つの位置を動かすだけの線形時間。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>自分の真の接尾辞 (途中から最後までの部分) のどれよりも辞書順で小さい文字列を、Lyndon 文字列という。たとえば ab や aab は Lyndon 文字列だが、aba や aa は違う。どんな文字列も、Lyndon 文字列を辞書順で大きい順 (同じものの続きもよい) に並べた形に、ちょうど 1 通りに切り分けられる。これを Lyndon 分解という。</p>
+<p>Duval のアルゴリズムは、まだ切っていない部分の先頭 i から読み進め、読んだ部分がいつも「同じ Lyndon 文字列のくり返し + その途中まで」になるようにする。くり返しの長さは j - k である。次の文字が期待より大きければ、読んだ部分全体が 1 つの新しい Lyndon 文字列になる。小さければ、くり返しの分だけ切り出す。</p>
+    <p>計算量: O(N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>いま読んでいる部分</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>比べている s[k] と s[j]</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>切り出した Lyndon 文字列 (色は順番)</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="start">i &lt; N の間: j ← i + 1, k ← i</span><span class="line" data-key="loop" style="--indent: 4">j &lt; N で s[k] ≦ s[j] の間:</span><span class="line" data-key="greater" style="--indent: 8">s[k] &lt; s[j] なら: k ← i  (全体が 1 つの Lyndon 文字列)</span><span class="line" data-key="equal" style="--indent: 8">s[k] = s[j] なら: k ← k + 1  (くり返しの続き)</span><span class="line" data-key="next" style="--indent: 8">j ← j + 1</span><span class="line" data-key="cut" style="--indent: 4">長さ j - k ずつ、k を超えない間切り出し、i を進める</span><span class="line" data-key="end">全部切り分けた</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>辞書順</code></dt>
+        <dd>先頭から比べて、最初に違った文字で決める順番。片方が途中で終わるときは、短い方が先。</dd>
+        <dt><code>最小の巡回シフト</code></dt>
+        <dd>文字列を 2 回つなげて Lyndon 分解すると、回転させた中で辞書順最小のものが見つかる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/lyndon_factorization" target="_blank" rel="noopener">Library Checker - Lyndon Factorization</a><span class="note">そのまま</span></li>
+        <li><a href="https://atcoder.jp/contests/abc223/tasks/abc223_b" target="_blank" rel="noopener">ABC223 B - String Shifting</a><span class="note">最小の巡回シフト (小さいので愚直でもよい)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

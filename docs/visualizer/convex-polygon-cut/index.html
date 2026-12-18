@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>凸多角形の切断 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>凸多角形の切断</h1>
+    <p>凸多角形を直線で切り、直線の左側に残る部分を、頂点を 1 周見るだけで求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>反時計回りに頂点を並べた凸多角形と、点 P から点 Q へ向かう直線がある。多角形のうち、直線の左側 (直線の上も含む) にある部分を求める。残る部分も凸多角形になる。</p>
+<p>頂点を順に見て、左側にあれば残す。となり合う 2 頂点が直線をはさんで反対側にあれば、その辺と直線の交点を加える。左右の判定には外積を使う。(Q - P) × (A - P) が正なら A は左側、負なら右側、0 なら直線の上にある。</p>
+<p>何本もの直線で順に切っていくと、「すべての直線の左側」という領域 (半平面の共通部分) も求まる。</p>
+    <p>計算量: O(N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-point s-active" aria-hidden="true"></span>左側の頂点</li>
+<li><span class="key k-point s-off" aria-hidden="true"></span>右側の頂点</li>
+<li><span class="key k-point s-cur" aria-hidden="true"></span>いま見ている頂点</li>
+<li><span class="key k-point s-done" aria-hidden="true"></span>残る多角形の頂点</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>切る直線</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま見ている辺</li>
+<li><span class="key k-polygon s-range" aria-hidden="true"></span>元の多角形</li>
+<li><span class="key k-polygon s-done" aria-hidden="true"></span>残る多角形</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">残す頂点の列を空にする</span><span class="line" data-key="side">各頂点 A について (次の頂点を B とする): 左右を外積で調べる</span><span class="line" data-key="keep" style="--indent: 4">A が左側か直線の上なら: A を加える</span><span class="line" data-key="drop" style="--indent: 4">A が右側なら: 加えない</span><span class="line" data-key="cross" style="--indent: 4">A と B が直線をはさんで反対側なら: 辺 AB と直線の交点を加える</span><span class="line" data-key="end">できた列が、残る多角形</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>外積</code></dt>
+        <dd>2 つのベクトル (a, b), (c, d) に対する ad - bc。2 つ目が 1 つ目の左側を向いていれば正になる。</dd>
+        <dt><code>半平面</code></dt>
+        <dd>直線で分けた平面の片側。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_4_C" target="_blank" rel="noopener">AOJ CGL_4_C - Convex Cut</a><span class="note">そのまま (残る面積を答える)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ダブリング ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>ダブリング</h1>
+    <p>「1 回進む」「2 回進む」「4 回進む」…の行き先を表にしておき、何回先でもすぐに求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>どの頂点からも行き先が 1 つに決まっているとき、頂点 v から k 回進んだ先を求める。k が 10^18 のように大きくても、k を 2 進数で表して、2 のべき乗回の移動を組み合わせれば、log k 回で着く。</p>
+<p>nxt[j][v] を、v から 2^j 回進んだ先とする。2^j 回進むのは、2^(j-1) 回を 2 回続けるのと同じなので、nxt[j][v] = nxt[j-1][nxt[j-1][v]] と、小さい j から順に作れる。</p>
+<p>行き先だけでなく、通った頂点の重みの和や最小値も、同じように表にできる。</p>
+    <p>計算量: 前計算 O(N log K), 1 回の質問 O(log K)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-cur" aria-hidden="true"></span>いまいる頂点</li>
+<li><span class="key k-node s-range" aria-hidden="true"></span>通ってきた頂点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>答え</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いまの移動の表の矢印</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま使ったマス</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="base">nxt[0][v] ← v の行き先</span><span class="line" data-key="build">j = 1, 2, ... の順に: nxt[j][v] ← nxt[j-1][nxt[j-1][v]]</span><span class="line" data-key=""></span><span class="line" data-key="">進む(v, k):</span><span class="line" data-key="bit1" style="--indent: 4">k の 2 進表示の桁 j が 1 なら: v ← nxt[j][v]</span><span class="line" data-key="bit0" style="--indent: 4">桁 j が 0 なら: 何もしない</span><span class="line" data-key="ret" style="--indent: 4">v が答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>関数グラフ</code></dt>
+        <dd>どの頂点からも辺がちょうど 1 本出ているグラフ。進み続けると、必ず閉路に入る。</dd>
+        <dt><code>2 進表示</code></dt>
+        <dd>13 = 1101 なので、13 回は 1 回 + 4 回 + 8 回に分けられる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc167/tasks/abc167_d" target="_blank" rel="noopener">ABC167 D - Teleporter</a><span class="note">そのまま</span></li>
+        <li><a href="https://atcoder.jp/contests/abc241/tasks/abc241_e" target="_blank" rel="noopener">ABC241 E - Putting Candies</a><span class="note">重みの和も表にする</span></li>
+        <li><a href="https://atcoder.jp/contests/abc179/tasks/abc179_e" target="_blank" rel="noopener">ABC179 E - Sequence Sum</a><span class="note">余りを頂点と見る</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

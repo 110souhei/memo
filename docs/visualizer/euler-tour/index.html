@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>オイラーツアー (部分木を区間にする) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>オイラーツアー (部分木を区間にする)</h1>
+    <p>DFS で入った順に番号をつけると、どの部分木も番号の連続した区間になる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>根つき木を DFS でたどり、頂点に入ったときの番号を in[v]、v の部分木を全部たどり終えたときの次の番号を out[v] とする。v の部分木の頂点は、ちょうど番号が in[v] 以上 out[v] 未満のものになる。</p>
+<p>頂点を番号の順に並べておけば、「部分木の和」「部分木に足す」といった操作が、数列の区間の操作になる。BIT やセグメント木をそのまま使える。</p>
+    <p>計算量: 前計算 O(N), 部分木を区間に直すのは O(1)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node" aria-hidden="true"></span>まだ入っていない</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>入ったが、まだ出ていない</li>
+<li><span class="key k-node s-off" aria-hidden="true"></span>出た頂点</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いまいる頂点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>聞かれた部分木</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>聞かれた部分木の区間</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="start">番号 t ← 0, DFS(根)</span><span class="line" data-key=""></span><span class="line" data-key="">DFS(v):</span><span class="line" data-key="enter" style="--indent: 4">in[v] ← t, order[t] ← v, t ← t + 1</span><span class="line" data-key="child" style="--indent: 4">v の各子 u について: DFS(u)</span><span class="line" data-key="leave" style="--indent: 4">out[v] ← t</span><span class="line" data-key=""></span><span class="line" data-key="">部分木(v):</span><span class="line" data-key="query" style="--indent: 4">区間 [in[v], out[v]) が v の部分木</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>in[v], out[v]</code></dt>
+        <dd>v の部分木が占める番号の区間 [in[v], out[v])。</dd>
+        <dt><code>order</code></dt>
+        <dd>番号の順に並べた頂点の列。</dd>
+        <dt><code>祖先の判定</code></dt>
+        <dd>in[u] ≦ in[v] &lt; out[u] なら、u は v の祖先 (または同じ頂点)。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc202/tasks/abc202_e" target="_blank" rel="noopener">ABC202 E - Count Descendants</a><span class="note">部分木の中の、深さが D の頂点を数える</span></li>
+        <li><a href="https://atcoder.jp/contests/abc294/tasks/abc294_g" target="_blank" rel="noopener">ABC294 G - Distance Queries on a Tree</a><span class="note">辺の重みの変更と 2 頂点の距離</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kruskal 再構築木 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Kruskal 再構築木</h1>
+    <p>Kruskal 法で成分をまとめるたびに親の頂点を作ると、「2 頂点を結ぶ道の最大の辺の最小値」が LCA で求まる木になる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>重みつきの無向グラフの辺を、重みの小さい順に見る。辺の両端が別の成分なら、新しい頂点を作り、2 つの成分の根をその子にする。新しい頂点には辺の重みを書く。こうしてできる二分木を Kruskal 再構築木という。葉がグラフの頂点、葉でない頂点が最小全域木の辺になる。</p>
+<p>2 頂点 u, v がはじめて同じ成分になるのは、木の上での LCA を作ったときである。だから、LCA に書かれた重みは、「u から v への道で通る辺の重みの最大値」をできるだけ小さくしたときの値になる。また、重み x 以下の辺だけで u から行ける頂点は、木のある頂点の部分木の葉全体になる。</p>
+    <p>計算量: O(M log M)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node" aria-hidden="true"></span>グラフの頂点 (葉)</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>辺を表す頂点</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いま作った頂点</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま見ている辺</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>使った辺</li>
+<li><span class="key k-edge s-skip" aria-hidden="true"></span>使わなかった辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">グラフの各頂点を、1 頂点だけの木にする</span><span class="line" data-key="sort">辺を重みの小さい順に見る: 辺 (u, v, w) について</span><span class="line" data-key="same" style="--indent: 4">u と v が同じ木にあれば: 使わない</span><span class="line" data-key="join" style="--indent: 4">別の木なら: 重み w の頂点を作り、2 つの木の根をその子にする</span><span class="line" data-key="end">できた木の LCA(u, v) の重みが、最大の辺の最小値</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>最小全域木</code></dt>
+        <dd>全部の頂点をつなぐ木のうち、重みの和が最小のもの。</dd>
+        <dt><code>ボトルネック</code></dt>
+        <dd>道で通る辺の重みの最大値。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/agc002/tasks/agc002_d" target="_blank" rel="noopener">AGC002 D - Stamp Rally</a><span class="note">2 点から合わせて Z 個の頂点へ行けるまで</span></li>
+        <li><a href="https://atcoder.jp/contests/abc394/tasks/abc394_g" target="_blank" rel="noopener">ABC394 G - Dense Buildings</a><span class="note">道の途中の高さの最小値を最大にする</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

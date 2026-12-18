@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mo のアルゴリズム ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Mo のアルゴリズム</h1>
+    <p>区間の質問をうまい順番に並べ替え、区間の端を 1 つずつ動かして、前の答えを使い回す。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>変わらない数列に対して、区間 [l, r) についての質問がたくさんあり、全部を先に読んでおけるとする。区間に要素を 1 つ足したり引いたりしたときの答えの変化が速く計算できるなら、Mo のアルゴリズムが使える。ここでは、区間の中の違う値の個数を求める。</p>
+<p>いまの区間の端を 1 つずつ動かして、次の質問の区間に変えていく。順番が悪いと端が行ったり来たりするので、左端を幅 N / √Q ほどのブロックに分け、同じブロックの中では右端の小さい順に並べる。すると、左端の動きは 1 回につきブロックの幅くらい、右端の動きは 1 ブロックにつき N くらいで済み、合計が O(N √Q) になる。</p>
+    <p>計算量: O(N √Q) 回の追加・削除</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-range" aria-hidden="true"></span>いまの区間</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いま出入りした要素</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いまの質問</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>答えた質問</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="sort">質問を (l のブロック, r) の順に並べる</span><span class="line" data-key="init">L ← R ← 0, count は全部 0, 答え ← 0</span><span class="line" data-key="query">並べた順に、質問 [l, r) について:</span><span class="line" data-key="add" style="--indent: 4">区間を広げる: 入った値の count を増やす。0 から 1 になれば答え + 1</span><span class="line" data-key="del" style="--indent: 4">区間を縮める: 出た値の count を減らす。1 から 0 になれば答え - 1</span><span class="line" data-key="ans" style="--indent: 4">区間が [l, r) になったら、答えを記録する</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>オフライン</code></dt>
+        <dd>質問を全部読んでから、都合のよい順番で答えること。</dd>
+        <dt><code>ブロック</code></dt>
+        <dd>左端を、決まった幅ごとに区切ったもの。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc174/tasks/abc174_f" target="_blank" rel="noopener">ABC174 F - Range Set Query</a><span class="note">このページと同じ質問</span></li>
+        <li><a href="https://atcoder.jp/contests/abc242/tasks/abc242_g" target="_blank" rel="noopener">ABC242 G - Range Pairing Query</a><span class="note">同じ色の組の数</span></li>
+        <li><a href="https://atcoder.jp/contests/abc293/tasks/abc293_g" target="_blank" rel="noopener">ABC293 G - Triple Index</a><span class="note">同じ値 3 つの組の数</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/static_range_count_distinct" target="_blank" rel="noopener">Library Checker - Static Range Count Distinct</a><span class="note">このページと同じ質問</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

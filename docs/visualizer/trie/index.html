@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trie (トライ木) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Trie (トライ木)</h1>
+    <p>文字列の集まりを、先頭が同じ部分を共有する木にまとめる。先頭が一致する相手の数がすぐにわかる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>いくつかの文字列を、根から 1 文字ずつ辺をたどる木で表したものを Trie という。先頭の部分 (接頭辞) が同じ文字列は、その部分の頂点を共有する。根からある頂点までの文字をつなげたものが、1 つの接頭辞に対応する。</p>
+<p>各頂点に「そこを通った文字列の本数」を持たせると、その接頭辞を持つ文字列の本数になる。ここでは、文字列を順に加えながら、前に加えた文字列それぞれとの「先頭から一致する長さ」の合計を求める。新しい文字列がたどる各頂点の本数を足すと、ちょうどその合計になる。</p>
+    <p>計算量: 1 つの文字列につき O(長さ)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-cur" aria-hidden="true"></span>いまいる頂点</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>いまの文字列で通った頂点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>文字列の終わり</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま通った辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">根だけの木から始める, 答え ← 0</span><span class="line" data-key="word">各文字列 s について: v ← 根</span><span class="line" data-key="char" style="--indent: 4">s の各文字 c について:</span><span class="line" data-key="go" style="--indent: 8">v から c の子があれば: そこへ進む</span><span class="line" data-key="new" style="--indent: 8">なければ: 新しい頂点を作って進む</span><span class="line" data-key="count" style="--indent: 8">答え ← 答え + count[v], count[v] ← count[v] + 1</span><span class="line" data-key="mark" style="--indent: 4">最後の頂点に「文字列の終わり」の印をつける</span><span class="line" data-key="end">答えが、全部の組の一致する長さの合計</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>接頭辞</code></dt>
+        <dd>文字列の先頭からの一部分。</dd>
+        <dt><code>count[v]</code></dt>
+        <dd>頂点 v を通った文字列の本数。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc353/tasks/abc353_e" target="_blank" rel="noopener">ABC353 E - Yet Another Sigma Problem</a><span class="note">このページと同じ値を求める</span></li>
+        <li><a href="https://atcoder.jp/contests/abc287/tasks/abc287_e" target="_blank" rel="noopener">ABC287 E - Karuta</a><span class="note">ほかの文字列と一致する長さの最大値</span></li>
+        <li><a href="https://atcoder.jp/contests/abc377/tasks/abc377_g" target="_blank" rel="noopener">ABC377 G - Edit to Match</a><span class="note">頂点に最小の手間を持たせる</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>
