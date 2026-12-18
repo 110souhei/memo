@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2 次元 Fenwick 木 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>2 次元 Fenwick 木</h1>
+    <p>Fenwick 木を縦と横の両方に使う。点への加算も長方形の和も、O(log H log W) 個のマスを見るだけで済む。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>H × W の表について、点への加算と、長方形の和の質問に答える。行と列の番号は 1 から始める。</p>
+<p>1 次元の Fenwick 木では、bit[i] が「i で終わる長さ lowbit(i) の区間」の和を持つ (lowbit(i) は、i の 2 進表記で一番下の 1 の位)。2 次元では、bit[i][j] が「i 行目で終わる lowbit(i) 行」と「j 列目で終わる lowbit(j) 列」が重なった長方形の和を持つ。</p>
+<p>点 (x, y) への加算では、i = x, x + lowbit(x), ... と j = y, y + lowbit(y), ... の全部の組に足す。左上からの和 S(x, y) は、i = x, x − lowbit(x), ... と j = y, y − lowbit(y), ... の全部の組の和になる。長方形の和は、S を 4 つ足し引きして求める。</p>
+<p>ライブラリは、点の座標を先に全部読んで、出てくる場所の分だけマスを作る (座標が大きくてもよい)。このページでは表全体を持つ形で見せる。</p>
+    <p>計算量: 1 操作あたり O(log H log W)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>いま足した / 読んだマス</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>質問の長方形 / 読んだマスが受け持つ場所</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>加算した点</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="add">add(x, y, v): i を x から、i += lowbit(i) で H まで:</span><span class="line" data-key="addj" style="--indent: 2">j を y から、j += lowbit(j) で W まで: bit[i][j] += v</span><span class="line" data-key="sum">S(x, y): i を x から、i −= lowbit(i) で 0 になるまで:</span><span class="line" data-key="sumj" style="--indent: 2">j を y から、j −= lowbit(j) で 0 になるまで: bit[i][j] を足す</span><span class="line" data-key="rect">和 = S(x2, y2) − S(x1 − 1, y2) − S(x2, y1 − 1) + S(x1 − 1, y1 − 1)</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>lowbit(i)</code></dt>
+        <dd>i の 2 進表記で一番下の 1 の位 (6 = 110 なら 2)。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/point_add_rectangle_sum" target="_blank" rel="noopener">Library Checker - Point Add Rectangle Sum</a><span class="note">座標が大きいので、質問を先に読んで出てくる座標だけを持つ</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/rectangle_sum" target="_blank" rel="noopener">Library Checker - Rectangle Sum</a><span class="note">点を全部足してから答える</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

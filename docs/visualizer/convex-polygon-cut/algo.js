@@ -54,7 +54,7 @@ Viz.define({
 
         let poly;
         while (true) {
-            const pts = Array.from({ length: Viz.rand(9, 13) }, () => [
+            const pts = Array.from({ length: 9 }, () => [
                 Viz.rand(5, 45),
                 Viz.rand(5, 45)
             ]);

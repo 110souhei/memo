@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>K 番目までの最短路 (Eppstein の考え方) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>K 番目までの最短路 (Eppstein の考え方)</h1>
+    <p>最短路から外れる辺の「遠回りの量」を求めておくと、歩道の長さは、最短の長さに遠回りの量を足したものになる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>重みつき有向グラフで、s から t への歩道の長さを短い順に K 個求める。歩道は、同じ頂点や辺を何度通ってもよい。</p>
+<p>各頂点から t までの最短距離 d を求め、最短路の次の辺を 1 本ずつ選んで木 (最短路木) にする。木にない辺 u → v を通ると、最短の場合より δ = w + d[v] − d[u] (0 以上) だけ長くなる。s から t への歩道は、途中で通る「木にない辺」の列と 1 対 1 に対応し、その長さは d[s] + δ の和になる。木にない辺の間は、木の辺をたどるしかないからである。</p>
+<p>そこで、木にない辺の列を δ の和の小さい順に取り出していく。優先度付きキューから列を 1 つ取り出したら、その続きに 1 本加えた列を入れる。</p>
+<p>ライブラリは、頂点ごとに「木をたどる途中で使える辺」のヒープを永続化して持ち、1 回に入れる候補を 4 個以下にしている。このページでは、加えられる辺を全部入れる簡単な形で見せる。</p>
+    <p>計算量: O((N + M) log N + K log K)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-edge s-use" aria-hidden="true"></span>最短路木の辺</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>取り出した歩道の辺</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>取り出した歩道が通る、木にない辺</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>取り出した歩道の頂点</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いまキューに入れた列</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="dist">全部の頂点から t への最短距離 d と、最短路木を求める</span><span class="line" data-key="delta">木にない辺 u → v の遠回りの量 δ = w + d[v] − d[u]</span><span class="line" data-key="push0">空の列 (最短路) を、長さ d[s] でキューに入れる</span><span class="line" data-key="pop">K 回: 長さが最小の列を取り出す。これが次に短い歩道</span><span class="line" data-key="push" style="--indent: 2">最後に入った頂点から木をたどる途中の、木にない辺それぞれを列に加えて、キューに入れる</span><span class="line" data-key="end">取り出した順に、短い歩道が並ぶ</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>歩道</code></dt>
+        <dd>辺をつないだ道。同じ頂点や辺を何度通ってもよい。</dd>
+        <dt><code>最短路木</code></dt>
+        <dd>各頂点について、t への最短路の次の辺を 1 本選んだもの。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/k_shortest_walk" target="_blank" rel="noopener">Library Checker - K-Shortest Walk</a><span class="note">そのまま解ける</span></li>
+        <li><a href="https://atcoder.jp/contests/abc123/tasks/abc123_d" target="_blank" rel="noopener">ABC123 D - Cake 123</a><span class="note">ケーキ 1 個を多重辺 1 本にすると、K 番目までの歩道になる</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

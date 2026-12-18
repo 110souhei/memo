@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>分割数 (オイラーの五角数定理) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>分割数 (オイラーの五角数定理)</h1>
+    <p>n を正の整数の和に分ける方法の数は、五角数だけ前の値を、符号を 2 つずつ変えながら足し引きすると求まる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>正の整数 n を、順番を区別せずに正の整数の和で表す方法の数を分割数 p(n) という。たとえば 4 = 3 + 1 = 2 + 2 = 2 + 1 + 1 = 1 + 1 + 1 + 1 なので p(4) = 5。p(0) = 1 とする。</p>
+<p>「1 から順に、使う数を増やす」DP では O(N^2) かかる。オイラーの五角数定理 (1 − x)(1 − x^2)(1 − x^3)… = 1 − x − x^2 + x^5 + x^7 − x^12 − x^15 + … を使うと、もっと速い。左辺の逆数が分割数の母関数 Σ p(n) x^n なので、両辺を比べて次の式になる。</p>
+<p>p(n) = p(n − 1) + p(n − 2) − p(n − 5) − p(n − 7) + p(n − 12) + p(n − 15) − …</p>
+<p>出てくる 1, 2, 5, 7, 12, 15, … は、i = 1, 2, 3, … に対する i(3i − 1)/2 と i(3i + 1)/2 で、一般五角数という。符号は i が奇数なら +、偶数なら −。n 以下の五角数は O(√n) 個しかない。</p>
+    <p>計算量: O(N√N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>いま求めた p(n)</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>足す項 p(n − g)</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>引く項 p(n − g)</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いま使う五角数</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="pent">N 以下の五角数 g = i(3i − 1)/2, i(3i + 1)/2 と、その符号を並べる</span><span class="line" data-key="init">p(0) = 1</span><span class="line" data-key="sum">n = 1, 2, ..., N の順に: g ≤ n の五角数について、符号 × p(n − g) を足す</span><span class="line" data-key="end">p(0), ..., p(N) が求まった</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>五角数</code></dt>
+        <dd>点を正五角形の形に並べたときの個数 1, 5, 12, 22, …。負の i でも同じ式を使うと、間の 2, 7, 15, … も出る。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/partition_function" target="_blank" rel="noopener">Library Checker - Partition Function</a><span class="note">そのまま解ける (答えは素数で割った余り)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

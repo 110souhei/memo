@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2 円の共通接線 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>2 円の共通接線</h1>
+    <p>接線に垂直な単位ベクトル n を未知数にすると、条件は n との内積 1 つだけになる。外接線 2 本と内接線 2 本が同じ式で求まる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>2 つの円の両方に接する直線を全部求める。2 円が接線の同じ側にあるものを共通外接線、反対側にあるものを共通内接線という。2 円の位置によって 0〜4 本になる。</p>
+<p>円 1 (中心 c1、半径 r1) と円 2 (中心 c2、半径 r2) の共通接線に垂直な単位ベクトルを n とすると、接点は c1 + r1 n と c2 + s r2 n になる (外接線は s = +1、内接線は s = −1)。2 つの接点を結ぶ向きは n に垂直なので、d = c2 − c1 とおいて n · d = r1 − s r2。</p>
+<p>|d|^2 = D とする。長さ 1 の n と d の内積は −√D 以上 √D 以下なので、(r1 − s r2)^2 &lt; D なら n は 2 つ、等しければ 1 つ (2 円が接していて、接点を通る 1 本)、大きければ 0 個になる。</p>
+    <p>計算量: O(1)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-point s-cur" aria-hidden="true"></span>2 円の中心</li>
+<li><span class="key k-point s-active" aria-hidden="true"></span>いま求めた接点</li>
+<li><span class="key k-point s-done" aria-hidden="true"></span>求めた接点</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま求めた接線</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>求めた接線 (色は外接線と内接線)</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま比べている値</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">d = c2 − c1、D = |d|^2</span><span class="line" data-key="kind">s = +1 (外接線)、−1 (内接線) について: h = r1 − s r2 とし、h^2 と D を比べる</span><span class="line" data-key="line" style="--indent: 2">n · d = h となる単位ベクトル n ごとに: 接点は c1 + r1 n と c2 + s r2 n</span><span class="line" data-key="end">全部の接線が求まった</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>共通外接線</code></dt>
+        <dd>2 円が直線の同じ側にある接線。</dd>
+        <dt><code>共通内接線</code></dt>
+        <dd>2 円が直線をはさんで反対側にある接線。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_7_G" target="_blank" rel="noopener">AOJ CGL_7_G - Common Tangent</a><span class="note">共通接線の、円 1 の上の接点を全部求める</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_7_F" target="_blank" rel="noopener">AOJ CGL_7_F - Tangent to a Circle</a><span class="note">点から円への接線 (円 2 の半径が 0 のときと同じ)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

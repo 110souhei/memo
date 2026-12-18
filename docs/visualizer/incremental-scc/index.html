@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>辺を足していく強連結成分 (オフライン) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>辺を足していく強連結成分 (オフライン)</h1>
+    <p>辺を順に足すとき、各辺の両端が同じ強連結成分になる時刻を、時刻の分割統治でまとめて求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>辺のない有向グラフに、辺 e0, e1, ..., e(M−1) を順に足していく。どの時点でも強連結成分 (互いに行き来できる頂点の集まり) がわかるようにしたい。</p>
+<p>辺 ei の両端が同じ強連結成分に入る最初の時刻を t_i とする (e0〜et を足し終えた時を時刻 t とし、最後まで入らなければ M)。1 度同じ成分になれば、辺を足しても離れない。時刻 t の強連結成分は、t_i ≤ t の辺だけを無向辺と見たときの連結成分に等しい。よって t_i さえ求まれば、小さい順に Union-Find で併合するだけでよい。</p>
+<p>全部の t_i は、時刻の分割統治で求める。「t_i が l 以上 r 未満とわかっている辺」の集合について、真ん中の時刻で強連結成分を求め、両端が同じ成分になっていた辺を前半へ、残りを後半へ送る。ライブラリは、すでに同じ成分とわかった頂点を縮約して、1 段の計算量を集合の大きさに抑えている。</p>
+    <p>計算量: O(N + M log M)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-edge s-use" aria-hidden="true"></span>張った辺</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま調べている集合 E の辺</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>強連結成分 (色は 2 頂点以上の成分ごと)</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま決まった t</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>いま調べている範囲</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="solve">solve(l, r, E): E は、t が l 以上 r 未満の辺の集合</span><span class="line" data-key="leaf" style="--indent: 2">r − l = 1 なら、E の辺の t は全部 l</span><span class="line" data-key="scc" style="--indent: 2">m = (l + r) / 2。e0〜e(m−1) を足したグラフの強連結成分を求める</span><span class="line" data-key="split" style="--indent: 2">両端が同じ成分の辺 (番号が m 未満) は solve(l, m, ·) へ、残りは solve(m, r, ·) へ</span><span class="line" data-key="merge">t の小さい順に Union-Find で併合すると、各時刻の強連結成分になる</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>強連結成分</code></dt>
+        <dd>どの 2 頂点も互いに行き来できる、極大な頂点の集まり。</dd>
+        <dt><code>オフライン</code></dt>
+        <dd>足す辺を先に全部知っていること。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/incremental_scc" target="_blank" rel="noopener">Library Checker - Strongly Connected Components (Incremental)</a><span class="note">併合のたびに 2 つの成分の和の積を足す</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

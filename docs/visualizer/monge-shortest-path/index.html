@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monge な重みの最短路 (簡易版 LARSCH) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Monge な重みの最短路 (簡易版 LARSCH)</h1>
+    <p>重みが Monge なら、最短路の直前の頂点は右へ行くほど右にずれる。分割統治で、調べる辺を O(N log N) 本に減らす。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>頂点 0, 1, ..., N があり、i &lt; j の全部の組に重み w(i, j) の辺 i → j がある。0 から各頂点への最短距離 d[j] = min_{i &lt; j} (d[i] + w(i, j)) を求める。列を区間に区切るときのコストの最小化は、この形になる。そのまま計算すると O(N^2) かかる。</p>
+<p>重みが Monge とは、a ≤ b ≤ c ≤ e のとき w(a, c) + w(b, e) ≤ w(a, e) + w(b, c) となることをいう。このとき、j の最短路の直前の頂点 p[j] は、j が増えると減らないように選べる。</p>
+<p>この単調さを使い、区間 [l, r] の両端の p[l] と p[r] がわかっていれば、真ん中 m の p[m] は p[l] から p[r] までだけを調べればよい。ただし d[i] が決まってからでないと i からの辺は使えないので、左半分を先に解き、左半分の頂点から r への辺を調べてから、右半分を解く。</p>
+<p>このページの例は、高さ h の足場を跳ぶ問題で、w(i, j) = (h[j] − h[i])^2 + C。h が小さい順に並んでいれば Monge になる。</p>
+    <p>計算量: O(N log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>いま調べた辺</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>その列の最小の候補</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>前に調べた辺</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いま変わった d</li>
+<li><span class="key k-bar s-done" aria-hidden="true"></span>最短路で通る足場</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">d[0] = 0。辺 0 → N を調べて、d[N] と p[N] の仮の値にする</span><span class="line" data-key="mid">solve(l, r): m = (l + r) / 2 について、i = p[l], ..., p[r] からの辺を調べる。d[m] が決まる</span><span class="line" data-key="left" style="--indent: 2">solve(l, m)</span><span class="line" data-key="right" style="--indent: 2">i = l + 1, ..., m から r への辺を調べて、d[r] と p[r] を更新する</span><span class="line" data-key="rec" style="--indent: 2">solve(m, r)</span><span class="line" data-key="end">全部の d が決まった</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>Monge</code></dt>
+        <dd>一部が重なる 2 区間の重みの和が、同じ両端で作った「外側と内側」の 2 区間の重みの和以下になる性質。</dd>
+        <dt><code>p[j]</code></dt>
+        <dd>j への最短路で、j の直前に通る頂点。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/dp/tasks/dp_z" target="_blank" rel="noopener">EDPC Z - Frog 3</a><span class="note">このページの例と同じ問題</span></li>
+        <li><a href="https://atcoder.jp/contests/abc355/tasks/abc355_g" target="_blank" rel="noopener">ABC355 G - Baseball</a><span class="note">ちょうど K 個選ぶので、辺 1 本ごとに λ を足して本数を合わせる (Alien DP)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

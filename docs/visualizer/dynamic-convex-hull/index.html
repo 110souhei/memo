@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>点の追加ができる凸包 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>点の追加ができる凸包</h1>
+    <p>上側と下側の凸包を x の順に並べて持ち、新しい点の両隣から、へこむ点を取り除いていく。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>平面に点を 1 つずつ足しながら、そのときまでの点の凸包 (全部の点を含む最小の凸多角形) を保つ。</p>
+<p>凸包を、左端の点から右端の点まで上を通る道 (上の凸包) と、下を通る道 (下の凸包) に分け、それぞれを x の順に並べた集合で持つ。上の凸包に点 p を足すときは、まず p の x を挟む 2 点を探す。p がその 2 点を結ぶ線分の上か下側にあれば、凸包は変わらない。そうでなければ p を入れ、右隣と左隣について、へこんでいる (右に曲がらなくなった) 点がなくなるまで取り除く。下の凸包は、上下を逆にして同じことをする。</p>
+<p>1 つの点は 1 回しか取り除かれないので、取り除く回数の合計は N 回以下になる。</p>
+    <p>計算量: 追加 1 回あたり償却 O(log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-point s-cur" aria-hidden="true"></span>いま足す点</li>
+<li><span class="key k-point s-done" aria-hidden="true"></span>凸包の頂点</li>
+<li><span class="key k-point s-off" aria-hidden="true"></span>凸包の頂点ではなくなった点</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>上の凸包</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>下の凸包</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>足した点</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="locate">点 p を足す。x の順の集合の中で、p の両隣を探す</span><span class="line" data-key="inside" style="--indent: 2">p が両隣を結ぶ線分より内側か、線分の上: 変わらない</span><span class="line" data-key="insert" style="--indent: 2">そうでなければ p を入れる</span><span class="line" data-key="right" style="--indent: 4">右隣がへこむ間、右隣を取り除く</span><span class="line" data-key="left" style="--indent: 4">左隣がへこむ間、左隣を取り除く</span><span class="line" data-key="end">上の凸包と下の凸包をつなぐと、凸包になる</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>上の凸包</code></dt>
+        <dd>凸包の周のうち、左端から右端まで上側を通る部分。</dd>
+        <dt><code>下の凸包</code></dt>
+        <dd>同じく、下側を通る部分。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/static_convex_hull" target="_blank" rel="noopener">Library Checker - Static Convex Hull</a><span class="note">点を全部足したあとの凸包を出力する</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_4_A" target="_blank" rel="noopener">AOJ CGL_4_A - Convex Hull</a><span class="note">辺の上の点も答えに入れるので、並べ方に注意する</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

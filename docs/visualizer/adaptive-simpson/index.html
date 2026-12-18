@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>適応的シンプソン法 (数値積分) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>適応的シンプソン法 (数値積分)</h1>
+    <p>関数を放物線で近似して面積を求める。半分に分けて計算し直した値との差が大きいところだけを、さらに細かく分ける。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>関数 f の区間 [a, b] での定積分 (グラフの下の面積) を、f の値だけを使って求める。</p>
+<p>両端と真ん中 m の 3 点を通る放物線で f を近似すると、その面積は S(a, b) = (b − a) / 6 × (f(a) + 4 f(m) + f(b)) になる (シンプソンの公式)。3 次以下の多項式なら正確な値になる。</p>
+<p>区間を半分に分けて計算した S(a, m) + S(m, b) と、分ける前の S(a, b) の差は、誤差の大きさの目安になる。差が 15 ε 以下なら、その区間は終わりにする (差の 1/15 を足すと、もっと正確になる)。大きければ、左右それぞれについて許す誤差を ε / 2 にして、同じことをくり返す。変化の激しいところだけが細かく分かれる。</p>
+    <p>計算量: 分けた区間の数に比例</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-polygon s-active" aria-hidden="true"></span>いまの区間の、半分ずつの放物線の面積</li>
+<li><span class="key k-polygon s-done" aria-hidden="true"></span>終わった区間</li>
+<li><span class="key k-point s-cur" aria-hidden="true"></span>いまの区間で f を計算した 5 点</li>
+<li><span class="key k-point s-done" aria-hidden="true"></span>前に f を計算した点</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>関数 f のグラフ</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>いまの区間全体の放物線</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いまの区間の値</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="whole">S = 区間 [a, b] の放物線の面積</span><span class="line" data-key="half">左右半分ずつの面積 SL, SR を求め、差 D = SL + SR − S を見る</span><span class="line" data-key="accept" style="--indent: 2">|D| ≤ 15 ε: SL + SR + D / 15 を答えに足す</span><span class="line" data-key="split" style="--indent: 2">大きければ: 左半分と右半分を、それぞれ ε / 2 で計算する</span><span class="line" data-key="end">全部の区間の和が積分の値</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>ε</code></dt>
+        <dd>許す誤差の大きさ。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=1313" target="_blank" rel="noopener">AOJ 1313 - Intersection of Two Prisms</a><span class="note">断面積が x の 2 次以下の式になる区間ごとに、シンプソンの公式を使う</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>64 分木の整数集合 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>64 分木の整数集合</h1>
+    <p>整数の集合を 64 個ずつの 01 の塊にまとめ、塊が空かどうかをまた 64 個ずつまとめる。次の要素も前の要素も、数段で見つかる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>0 以上 N 未満の整数の集合について、追加、削除と、「x 以上で最小の要素」(next)、「x 以下で最大の要素」(prev) に答える。</p>
+<p>一番下の段では、整数 x が集合にあるかを 1 ビットで持ち、64 ビットずつ 1 つの語にまとめる。1 つ上の段では、下の段の語が空でないかを 1 ビットで持つ。これを語が 1 つになるまで重ねる。N = 2^24 でも 4 段で済む。</p>
+<p>next(x) では、まず x のいる語の、x 以上の位置に 1 があるかを見る。なければ 1 段上がり、自分より右の語に空でないものがあるかを見る。見つかったら、一番左の 1 を選びながら下の段へ降りる。1 語の中で一番左 (右) の 1 を探すのはビット演算 1 回で済む。</p>
+<p>このページでは、見やすいように 1 語を 4 ビットにした 3 段の木 (N = 48) で見せる。</p>
+    <p>計算量: 1 操作あたり O(log_64 N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-active" aria-hidden="true"></span>いま見た / 書き換えた語</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>上がっていく / 降りていく途中の語</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>空でない語</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>操作で変わった / 答えになった要素</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="ins">insert(x): 下の段から順に、x のいる位置のビットを 1 にする</span><span class="line" data-key="era">erase(x): 下の段のビットを 0 にする。語が空になったら、上の段のビットも 0 にする</span><span class="line" data-key="up">next(x) / prev(x): いまの語の、x から右 (左) に 1 があるか見る。なければ 1 段上がって隣から探す</span><span class="line" data-key="down" style="--indent: 2">見つかったら、一番左 (右) の 1 を選びながら下の段へ降りる</span><span class="line" data-key="none" style="--indent: 2">一番上でも見つからなければ、答えはない</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>語</code></dt>
+        <dd>まとめて 1 回で扱えるビットの並び。ライブラリでは 64 ビット、このページでは 4 ビット。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/predecessor_problem" target="_blank" rel="noopener">Library Checker - Predecessor Problem</a><span class="note">そのまま解ける</span></li>
+        <li><a href="https://atcoder.jp/contests/abc228/tasks/abc228_d" target="_blank" rel="noopener">ABC228 D - Linear Probing</a><span class="note">空いている位置の集合で next を使う</span></li>
+        <li><a href="https://atcoder.jp/contests/abc370/tasks/abc370_d" target="_blank" rel="noopener">ABC370 D - Cross Explosion</a><span class="note">行ごと・列ごとに残っている壁の集合を持つ</span></li>
+        <li><a href="https://atcoder.jp/contests/abc330/tasks/abc330_e" target="_blank" rel="noopener">ABC330 E - Mex and Update</a><span class="note">「個数が 0 の値」の集合の最小値が mex</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

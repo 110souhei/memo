@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>連 (run) の列挙 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>連 (run) の列挙</h1>
+    <p>同じ文字列が 2 回以上続く場所を全部見つける。真ん中で分け、真ん中をまたぐものだけを、共通部分の長さ (Z アルゴリズム) で調べる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>文字列 S の区間 [l, r) が周期 p を持つとは、その中で p 文字離れた文字がいつも等しいことをいう。長さが 2p 以上で、左右どちらにも伸ばせず、p が最小の周期であるものを連 (run) という。たとえば mississippi の連は ississi (p = 3)、2 つの ss、pp (p = 1) の 4 つ。連の個数は N 未満で、文字列の中のくり返しは全部、連の中にある。</p>
+<p>分割統治で求める (Main–Lorentz の方法)。区間 [l, r) を真ん中 m で分け、左半分だけ、右半分だけに入るくり返しは再帰で見つける。m をまたぐ周期 p のくり返しは、次のように見つかる。m と m − p (または m + p) から左右に、文字が等しい間伸ばす。左に x 文字、右に y 文字伸びたとき、x + y ≥ p なら、長さ 2p 以上のくり返しになる。</p>
+<p>伸びる長さ x, y は「文字列の途中と、ある決まった場所との共通部分の長さ」なので、Z アルゴリズムで全部の p についてまとめて O(r − l) で求まる。最後に、全体の中でもう伸ばせないものだけを残し、同じ区間では最小の p だけを残す。</p>
+    <p>計算量: O(N log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-range" aria-hidden="true"></span>いま調べている区間</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>真ん中 m の文字</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>見つかったくり返し</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>連になった周期</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="split">区間 [l, r) を真ん中 m で分ける</span><span class="line" data-key="left" style="--indent: 2">p = 1, ..., m − l: m − p と m を比べ、左に x 文字、右に y 文字伸ばす</span><span class="line" data-key="right" style="--indent: 2">p = 1, ..., r − m: m と m + p を比べ、同じように伸ばす</span><span class="line" data-key="add" style="--indent: 2">x + y ≥ p なら、周期 p のくり返し。全体で左右に伸ばせなければ、連として加える</span><span class="line" data-key="rec" style="--indent: 2">左半分と右半分を再帰で調べる</span><span class="line" data-key="uniq">同じ区間では、最小の p だけを残す</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>周期 p</code></dt>
+        <dd>p 文字離れた文字がいつも等しいこと。</dd>
+        <dt><code>Z アルゴリズム</code></dt>
+        <dd>文字列の各位置から、先頭と何文字一致するかを O(N) で求める方法。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/runenumerate" target="_blank" rel="noopener">Library Checker - Run Enumerate</a><span class="note">そのまま解ける</span></li>
+        <li><a href="https://atcoder.jp/contests/arc060/tasks/arc060_d" target="_blank" rel="noopener">ARC060 F - Best Representation</a><span class="note">接頭辞と接尾辞がくり返しになっているかを調べる</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Link-Cut 木 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Link-Cut 木</h1>
+    <p>森の辺を足したり切ったりしながら、道の和を答える。木をいくつかの道に分け、道ごとに splay 木で持つ。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>頂点に値がある森について、辺の追加 (link)、辺の削除 (cut)、2 頂点を結ぶ道の値の和 (sum) を、どれも償却 O(log N) で行う。</p>
+<p>各頂点は、子のうち高々 1 つと「太い辺」で結ばれているとする。すると森は、太い辺でつながった道に分かれる。道ごとに、頂点を根に近い順に並べた splay 木で持つ。道の一番上の頂点の親は、splay 木の根から出る特別なリンク (道の親) で覚える。</p>
+<p>中心になる操作は expose(v)。木の根から v までが 1 本の太い道になり、v がその splay 木の根になるように、道をつなぎ替える。道の向きを逆にすれば、v を木の根にできる (evert)。evert(u) のあとに expose(v) をすれば、v の splay 木がちょうど u-v の道になるので、和は根を見るだけでわかる。</p>
+    <p>計算量: 1 操作あたり償却 O(log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-active" aria-hidden="true"></span>いまの操作で 1 本につないだ道</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いまの操作の 2 頂点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>道の頂点 (答えに入る)</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>太い辺 / splay 木の辺</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>道の親</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="expose">expose(v): v から道の親をたどり、途中の道を 1 本につなぐ</span><span class="line" data-key="evert">evert(v): expose(v) し、道の向きを逆にする (v が木の根になる)</span><span class="line" data-key="link">link(u, v): evert(u) し、u の道の親を v にする</span><span class="line" data-key="cut">cut(u, v): evert(u)、expose(v) し、v の splay 木から左の子 u を切り離す</span><span class="line" data-key="sum">sum(u, v): evert(u)、expose(v) し、v の splay 木全体の和が答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>太い辺</code></dt>
+        <dd>同じ splay 木に入っている、隣り合う 2 頂点の間の辺。</dd>
+        <dt><code>道の親</code></dt>
+        <dd>道の一番上の頂点の、木の上での親。</dd>
+        <dt><code>splay 木</code></dt>
+        <dd>使った頂点を回転で根に持ってくる二分探索木。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum" target="_blank" rel="noopener">Library Checker - Dynamic Tree Vertex Add Path Sum</a><span class="note">辺の付け替えと道の和 (値の変更は、expose してから書き換える)</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/dynamic_tree_vertex_set_path_composite" target="_blank" rel="noopener">Library Checker - Dynamic Tree Vertex Set Path Composite</a><span class="note">一次関数の合成を、道の向きに気をつけて持つ</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/lca" target="_blank" rel="noopener">Library Checker - Lowest Common Ancestor</a><span class="note">expose を 2 回すると、最後に着いた頂点が LCA になる</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>原始根 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>原始根</h1>
+    <p>g をかけ続けると 1〜p−1 を全部通る数を探す。p − 1 の素因数ごとに 1 回ずつべき乗を計算するだけで確かめられる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>素数 p について、1 から始めて g を何回もかけて p で割った余りをとっていくと、いつか 1 に戻る。戻るまでの回数を g の位数という。位数が p − 1 で、1, 2, ..., p − 1 を全部通るものを、p の原始根という。原始根は必ずある。</p>
+<p>位数は必ず p − 1 の約数になる。だから、位数が p − 1 より小さければ、p − 1 の素因数 q のどれかについて、位数は (p − 1) / q の約数になり、g^((p − 1) / q) ≡ 1 となる。逆に、全部の素因数 q で 1 にならなければ、位数はちょうど p − 1 である。</p>
+<p>原始根は割合が多いので、g = 2, 3, ... の順 (または乱数) に試せばすぐ見つかる。原始根があると、0 以外の数を g^k の形で表せるので、かけ算が指数の足し算になる。数論変換でも使う。</p>
+    <p>計算量: p − 1 の素因数分解 + 候補 1 つあたり O(log^2 p)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-done" aria-hidden="true"></span>g のべき乗で通る数</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>1 (始まり)</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>いま確かめている g^((p − 1) / q)</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>g をかける矢印</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いまの値</li>
+<li><span class="key k-cell s-off" aria-hidden="true"></span>1 になった (原始根ではない)</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="factor">p − 1 を素因数分解する</span><span class="line" data-key="cand">g = 2, 3, ... の順に試す:</span><span class="line" data-key="test" style="--indent: 2">素因数 q ごとに: g^((p − 1) / q) mod p が 1 なら、g は原始根ではない</span><span class="line" data-key="ok" style="--indent: 2">どれも 1 でなければ、g が原始根</span><span class="line" data-key="end">g のべき乗は、1〜p−1 を全部 1 回ずつ通る</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>位数</code></dt>
+        <dd>g^k ≡ 1 (mod p) となる最小の正の k。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/primitive_root" target="_blank" rel="noopener">Library Checker - Primitive Root</a><span class="note">そのまま解ける (p が大きいので、素因数分解は Pollard のロー法で行う)</span></li>
+        <li><a href="https://atcoder.jp/contests/abc335/tasks/abc335_g" target="_blank" rel="noopener">ABC335 G - Discrete Logarithm Problems</a><span class="note">全部の数の位数を求め、約数の関係になる組を数える</span></li>
+        <li><a href="https://atcoder.jp/contests/abc212/tasks/abc212_g" target="_blank" rel="noopener">ABC212 G - Power Pair</a><span class="note">数を g のべき乗で表し、位数ごとに数える</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

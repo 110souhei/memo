@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ドロネー三角形分割 (Bowyer–Watson 法) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>ドロネー三角形分割 (Bowyer–Watson 法)</h1>
+    <p>点を 1 つずつ足し、外接円の中に新しい点が入ってしまう三角形を消して、できた穴をその点につなぎ直す。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>平面の N 点を頂点とする三角形で凸包をすき間なく埋めることを三角形分割という。どの三角形の外接円の中にもほかの点がないものを、ドロネー三角形分割という。三角形の最小の角が一番大きくなる分割で、ボロノイ図の隣り合う点を結んだ図にもなる。ユークリッド距離の最小全域木の辺は、必ずこの中にある。</p>
+<p>Bowyer–Watson 法では、まず全部の点を囲む十分大きい三角形 (外枠) を 1 つ置き、点を 1 つずつ足していく。新しい点 p が外接円の中に入る三角形は条件を破るので消す。消えたところは 1 つの多角形の穴になる。その縁の辺と p を結んだ三角形で埋めると、また条件を満たす。最後に、外枠の頂点を使う三角形を消す。</p>
+    <p>計算量: O(N^2)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-polygon s-active" aria-hidden="true"></span>外接円に p が入るので消す三角形</li>
+<li><span class="key k-polygon s-done" aria-hidden="true"></span>新しくできた三角形 / 答えの三角形</li>
+<li><span class="key k-edge s-range" aria-hidden="true"></span>消す三角形の外接円</li>
+<li><span class="key k-edge s-skip" aria-hidden="true"></span>外枠の頂点につながる辺</li>
+<li><span class="key k-point s-cur" aria-hidden="true"></span>いま足す点 p</li>
+<li><span class="key k-point s-done" aria-hidden="true"></span>足し終えた点</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>消す三角形 / 新しくできた三角形</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">全部の点を囲む大きい三角形 (外枠) を置く</span><span class="line" data-key="bad">点 p ごとに: 外接円の中に p が入る三角形を全部消す</span><span class="line" data-key="fill" style="--indent: 2">穴の縁の辺それぞれと p を結んで、新しい三角形を作る</span><span class="line" data-key="end">外枠の頂点を使う三角形を消す</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>外接円</code></dt>
+        <dd>三角形の 3 頂点を通る円。</dd>
+        <dt><code>外枠</code></dt>
+        <dd>計算のために置く、全部の点を囲む大きい三角形。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/euclidean_mst" target="_blank" rel="noopener">Library Checker - Euclidean MST</a><span class="note">ドロネー三角形分割の辺だけで最小全域木を作る (点が多いので O(N log N) の分割が要る)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

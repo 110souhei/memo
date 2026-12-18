@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>長方形の和 (平面走査) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>長方形の和 (平面走査)</h1>
+    <p>x の小さい順に点を足していき、質問の左端と右端での「y の範囲の和」の差をとる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>重みのある点が平面に N 個ある。長方形 [l, r) × [d, u) に入る点の重みの和を、Q 個の質問について求める。</p>
+<p>縦の線を左から右へ動かし、線が通りすぎた点の重みを、y を添字にした Fenwick 木に足していく。線が x = X にあるとき、Fenwick 木の範囲 [d, u) の和は「x &lt; X で d ≤ y &lt; u の点の和」になる。</p>
+<p>よって、質問の答えは「線が r にあるときの和 − 線が l にあるときの和」で求まる。質問ごとに x = l で引く予定と、x = r で足す予定を作り、x の順に並べて 1 回の走査で全部答える。質問を先に全部読んでおく (オフライン)。</p>
+    <p>計算量: O((N + Q) log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-point s-done" aria-hidden="true"></span>線が通りすぎた点</li>
+<li><span class="key k-point s-cur" aria-hidden="true"></span>いま足した点</li>
+<li><span class="key k-polygon s-active" aria-hidden="true"></span>いまの質問の長方形</li>
+<li><span class="key k-polygon s-range" aria-hidden="true"></span>いま数えている部分 (線より左で、y が範囲の中)</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>走査の線</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま変わった値</li>
+<li><span class="key k-bar s-active" aria-hidden="true"></span>いま足し合わせる y の範囲</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="event">質問ごとに、x = l で「引く」、x = r で「足す」の予定を作り、x の順に並べる</span><span class="line" data-key="point">予定の x = X まで線を動かし、x &lt; X の点の重みを Fenwick 木の y の場所に足す</span><span class="line" data-key="sub" style="--indent: 2">「引く」予定: 答えから範囲 [d, u) の和を引く</span><span class="line" data-key="add" style="--indent: 2">「足す」予定: 答えに範囲 [d, u) の和を足す</span><span class="line" data-key="end">全部の予定が終わったら、答えがそろう</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>平面走査</code></dt>
+        <dd>線を一方向に動かし、通りすぎたものを順に処理する方法。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/rectangle_sum" target="_blank" rel="noopener">Library Checker - Rectangle Sum</a><span class="note">そのまま解ける</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

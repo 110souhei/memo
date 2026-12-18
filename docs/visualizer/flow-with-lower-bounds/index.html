@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>流量に下限がある最大流 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>流量に下限がある最大流</h1>
+    <p>下限の分を先に流したことにして、各頂点の過不足を補助の頂点 S, T からの最大流で埋める。埋めきれたら、残りを流す。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>有向グラフの各辺に流量の下限 lo と上限 hi がある。s と t 以外の全部の頂点で入る量と出る量が等しく、どの辺の流量も lo 以上 hi 以下になる流れのうち、s から t への流量が最大のものを求める。そのような流れがないこともある。</p>
+<p>辺 u → v には必ず lo だけ流れるので、先に流したことにして、残りの容量を hi − lo とする。すると v には lo だけ余り、u には lo だけ足りない。この過不足を、補助の頂点 S, T を使って直す。余っている頂点へ S から、足りない頂点から T へ、過不足の分の容量の辺を張る。s と t では入る量と出る量が違ってよいので、s と t の間には両向きに容量 ∞ の辺を張る。</p>
+<p>S から T への最大流で S から出る辺が全部いっぱいになれば、条件を満たす流れがある。そうでなければ、ない。流れがあれば、補助の辺を取り除き、残りの容量で s から t へ流せるだけ流すと、最大になる。</p>
+    <p>計算量: 最大流 2 回</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-edge s-use" aria-hidden="true"></span>流れている辺</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま流した道</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>補助の辺</li>
+<li><span class="key k-edge s-skip" aria-hidden="true"></span>使い終わった補助の辺</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>道の頂点</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま変わった値</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="lower">辺 u → v [lo, hi]: 容量を hi − lo にし、v の過不足に lo を足し、u の過不足から lo を引く</span><span class="line" data-key="super">過不足が正の v へ S → v、負の v から v → T を張る。s と t の間に両向きの容量 ∞ の辺を張る</span><span class="line" data-key="feas">S から T へ流せるだけ流す</span><span class="line" data-key="judge">S から出る辺にすき間があれば、条件を満たす流れはない</span><span class="line" data-key="more">補助の辺を取り除き、残りの容量で s から t へ流せるだけ流す</span><span class="line" data-key="end">各辺の流量は lo + 流した量</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>過不足</code></dt>
+        <dd>下限の分だけ流したときの、頂点に入る量 − 出る量。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc285/tasks/abc285_g" target="_blank" rel="noopener">ABC285 G - Tatami</a><span class="note">必ず使うマスの辺に下限 1 を付けて、流れがあるかを調べる</span></li>
+        <li><a href="https://atcoder.jp/contests/abc354/tasks/abc354_g" target="_blank" rel="noopener">ABC354 G - Select Strings</a><span class="note">頂点の重みを下限にした最小流で、重みつきの最大反鎖を求める</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

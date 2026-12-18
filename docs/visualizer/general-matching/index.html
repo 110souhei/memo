@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>一般グラフの最大マッチング (Edmonds の花) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>一般グラフの最大マッチング (Edmonds の花)</h1>
+    <p>奇閉路があると、増加路の探索が行き詰まる。奇閉路 (花) を 1 つの頂点に縮めて、探索を続ける。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>無向グラフから、端点を共有しない辺をできるだけ多く選ぶ。選んだ辺の集合をマッチング、その最大のものを最大マッチングという。</p>
+<p>マッチしていない頂点から始めて、「選んでいない辺」と「選んだ辺」を交互に通り、別のマッチしていない頂点で終わる道を増加路という。増加路の辺の選び方を入れ替えると、マッチングが 1 本増える。増加路がなくなれば最大である。</p>
+<p>始点 r から BFS で交互に進み、r から偶数本目の頂点を偶、奇数本目の頂点を奇とする。二部グラフならこれだけで増加路が見つかる。一般のグラフでは、偶の頂点どうしを結ぶ辺が見つかると、奇閉路ができる。これを花という。花の頂点は、右回りか左回りかを選べば、どれも r から偶数本で着ける。そこで花の頂点を全部偶にし、根元の 1 頂点に縮めたものとして探索を続ける。</p>
+    <p>計算量: O(V^3 + VE)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-active" aria-hidden="true"></span>偶の頂点</li>
+<li><span class="key k-node s-range" aria-hidden="true"></span>奇の頂点</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いま見ている v と u</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>マッチングの辺</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>BFS で通った辺</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま見ている辺 / 増加路</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="root">マッチしていない頂点 r ごとに: r を偶として BFS を始める</span><span class="line" data-key="grow" style="--indent: 2">偶の v から、まだ見ていない u へ (u の相手は w): u を奇、w を偶にする</span><span class="line" data-key="flower" style="--indent: 2">偶の v から、別の花に属する偶の u へ: 奇閉路 (花) を根元に縮め、花の頂点を全部偶にする</span><span class="line" data-key="augment" style="--indent: 2">偶の v から、マッチしていない u へ: 増加路の辺を入れ替える (マッチングが 1 本増える)</span><span class="line" data-key="fail" style="--indent: 2">どれもなくなれば、r から始まる増加路はない</span><span class="line" data-key="end">全部の頂点を調べたら、最大マッチング</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>増加路</code></dt>
+        <dd>マッチしていない 2 頂点を、選んでいない辺と選んだ辺を交互に通って結ぶ道。</dd>
+        <dt><code>花</code></dt>
+        <dd>偶の頂点どうしの辺でできる、頂点が奇数個の閉路。</dd>
+        <dt><code>根元</code></dt>
+        <dd>花の中で、始点 r に一番近い頂点。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/general_matching" target="_blank" rel="noopener">Library Checker - Matching on General Graph</a><span class="note">最大マッチングの組を出力する</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>
