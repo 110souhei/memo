@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>最小費用流 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>最小費用流</h1>
+    <p>残余グラフで費用が最小の道を見つけては流す、をくり返して、決まった量を最小の費用で流す。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>有向グラフの各辺に、容量と「1 だけ流したときの費用」がある。始点 s から終点 t へ量 F を流すとき、費用の合計を最小にする問題を最小費用流という。F を流しきれないときは、流せる最大の量まで流す。</p>
+<p>流した辺には、同じだけ押し戻せる逆向きの辺 (費用は符号を反対にしたもの) があると考える。これを残余グラフという。残余グラフで s から t への費用が最小の道を見つけ、その道に流せるだけ流す、をくり返すと、各時点で「その量を流す最小の費用」になっている。逆向きの辺の費用は負になるので、ここでは最短路を Bellman-Ford 法で求める (ライブラリはポテンシャルを使い、Dijkstra 法で速くしている)。</p>
+    <p>計算量: O(F · N M) (最短路を Bellman-Ford 法で求めるとき)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-edge s-use" aria-hidden="true"></span>流れている辺</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いまの道で通る辺</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>いまの道が逆向きに通る辺 (押し戻す)</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>始点と終点</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>いまの道の頂点</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">流量 ← 0, 費用 ← 0</span><span class="line" data-key="path">流量 &lt; F の間: 残余グラフで s から t への費用最小の道を探す</span><span class="line" data-key="none" style="--indent: 4">道がなければ: 終わり</span><span class="line" data-key="push" style="--indent: 4">d ← min(道の残り容量の最小値, F - 流量) だけ流す。費用 ← 費用 + d × 道の費用</span><span class="line" data-key="end">流量と費用が答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>残余グラフ</code></dt>
+        <dd>辺にまだ流せる量と、流した分を押し戻せる逆向きの辺を合わせたグラフ。</dd>
+        <dt><code>道の費用</code></dt>
+        <dd>道の辺の費用の和。逆向きに通る辺は費用の符号が反対になる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/practice2/tasks/practice2_e" target="_blank" rel="noopener">ACL Practice E - MinCostFlow</a><span class="note">コストを「大きい定数 - 値」にして、最大化を最小化に直す</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/assignment" target="_blank" rel="noopener">Library Checker - Assignment Problem</a><span class="note">二部グラフで N だけ流す</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

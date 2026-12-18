@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>半径 r の円に入る点の最大数 (角度の掃引) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>半径 r の円に入る点の最大数 (角度の掃引)</h1>
+    <p>いちばん多く点を入れる円は、ある点を円周の上に通るように動かせる。その点のまわりで円を回し、ほかの点が入る角度の区間を掃引する。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>平面上の N 点と半径 r があるとき、半径 r の円 (円周も含む) に同時に入れられる点の最大数を求める。最適な円は、中の点を失わずに動かして、ある点 p が円周の上にくるようにできる。</p>
+<p>そこで各点 p について、p を円周の上に通る円を p のまわりで回すことを考える。円の中心は p から距離 r のところにあり、向き θ で決まる。ほかの点 q が円に入る θ は、q までの距離が 2r 以下なら、q の向きを中心に幅 ±acos(d / 2r) の区間になる。区間の端を角度の順に並べて、入るときに +1、出るときに -1 しながら掃引すると、同時に入る点の最大数がわかる。</p>
+    <p>計算量: O(N^2 log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-point s-cur" aria-hidden="true"></span>円周の上に置く点 p</li>
+<li><span class="key k-point s-active" aria-hidden="true"></span>p から 2r 以内の点</li>
+<li><span class="key k-point s-done" aria-hidden="true"></span>いちばん多く入る向きの円に入る点</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>その向きの円</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="center">各点 p について: p を円周の上に通る半径 r の円を考える</span><span class="line" data-key="interval" style="--indent: 4">ほかの点 q (距離 2r 以内) が円に入る、円の向きの角度の区間を求める</span><span class="line" data-key="sweep" style="--indent: 4">区間の端を角度の順に並べ、入るときは +1、出るときは -1 して最大を数える</span><span class="line" data-key="best" style="--indent: 4">最大の個数 + 1 (p 自身) で答えを更新する</span><span class="line" data-key="end">答えは、どの p についても最大の個数</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>円の向き θ</code></dt>
+        <dd>p から円の中心への向き。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=1132" target="_blank" rel="noopener">AOJ 1132 - Circle and Points</a><span class="note">半径 1 の円に入る点の最大数</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

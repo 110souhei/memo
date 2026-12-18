@@ -154,6 +154,8 @@
         const all = view.points.map(p => [p.x, p.y]);
         for (const g of view.polygons || []) all.push(...g.points);
         for (const c of view.circles || []) all.push([c.x - c.r, c.y - c.r], [c.x + c.r, c.y + c.r]);
+        if (view.fitLines || !all.length) for (const l of view.lines || []) all.push(l.from, l.to); // fitLines か点がないときは、線の端も範囲に入れる
+        if (!all.length) all.push([0, 0]);
         const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
         const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
         const k = Math.min(640 / (x1 - x0 || 1), 360 / (y1 - y0 || 1));

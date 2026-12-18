@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Li Chao 木 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Li Chao 木</h1>
+    <p>直線の追加と、ある x での最小値の問い合わせを、区間の真ん中で勝つ直線だけを頂点に残して O(log N) で処理する。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>直線 y = a x + b をいくつも加えながら、「ある x での y の最小値」を答えるデータ構造。x がとりうる値の範囲をセグメント木のように分け、各頂点に直線を 1 本だけ持たせる。</p>
+<p>直線 f を加えるときは根から始め、頂点の区間の真ん中 m で、頂点の直線 g と f を比べて、小さい方を頂点に残す。2 本の直線は 1 回しか交わらないので、負けた方が勝つ可能性があるのは、左端で勝っていれば左半分、右端で勝っていれば右半分だけである。そちらの子へ進んで同じことをする。x での最小値は、根から x を含む葉までに通る頂点の直線の値の最小値になる。</p>
+    <p>計算量: 追加・問い合わせとも O(log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-cur" aria-hidden="true"></span>いまの頂点</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>直線を置いた頂点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>問い合わせで通った頂点</li>
+<li><span class="key k-edge s-active" aria-hidden="true"></span>いま加える直線</li>
+<li><span class="key k-point s-done" aria-hidden="true"></span>問い合わせの答え</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="add">直線 f を加える: 根から始める</span><span class="line" data-key="mid" style="--indent: 4">頂点の区間の真ん中 m で、f の方が小さければ、頂点の直線と f を入れ替える</span><span class="line" data-key="side" style="--indent: 4">左端で f の方が小さければ f を左の子へ、右端で小さければ右の子へ。どちらでもなければ捨てる</span><span class="line" data-key="query">x での最小値: 根から x を含む葉まで下り、通った頂点の直線の値の最小値</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>区間 [l, r)</code></dt>
+        <dd>頂点が受け持つ x の範囲 (x は整数 0〜7)。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/dp/tasks/dp_z" target="_blank" rel="noopener">EDPC Z - Frog 3</a><span class="note">Convex Hull Trick</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/line_add_get_min" target="_blank" rel="noopener">Library Checker - Line Add Get Min</a><span class="note">問い合わせを先読みして座標を集める</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/segment_add_get_min" target="_blank" rel="noopener">Library Checker - Segment Add Get Min</a><span class="note">線分を区間の頂点に分けて加える</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

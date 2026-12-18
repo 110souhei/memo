@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monotone Minima ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Monotone Minima</h1>
+    <p>各行の最小値の位置が、下の行ほど右にある行列では、真ん中の行の最小値を求めて上下に分けると、全部の行の最小値が O((N + M) log N) で求まる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>N × M の行列 A で、各行の最小値の位置 (同じ値ならいちばん左) を argmin(i) とする。argmin(0) ≤ argmin(1) ≤ ... が成り立つ行列を monotone という。A[i][j] = (p_i - q_j)² + w_j (p と q は小さい順) のように、Monge な行列は monotone になる。</p>
+<p>真ん中の行 m の最小値の位置 k を、列を全部見て求める。すると上の行の最小値は列 k より左、下の行は列 k より右にしかない。上下を同じように分けていくと、各段で見るマスは合わせて O(N + M) 個、段の数は O(log N) なので、全部で O((N + M) log N) になる。</p>
+    <p>計算量: O((N + M) log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-range" aria-hidden="true"></span>いま調べている列</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いま見つけた最小値</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>最小値が決まった行のその位置</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="solve">solve(行 [t, b), 列 [l, r]): 行が空なら終わり</span><span class="line" data-key="mid" style="--indent: 4">真ん中の行 m の最小値の位置 k を、列 l〜r だけ調べて求める (同じ値なら左)</span><span class="line" data-key="up" style="--indent: 4">上の行は solve(行 [t, m), 列 [l, k])</span><span class="line" data-key="down" style="--indent: 4">下の行は solve(行 [m + 1, b), 列 [k, r])</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>argmin(i)</code></dt>
+        <dd>行 i の最小値の位置 (同じ値ならいちばん左)。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary" target="_blank" rel="noopener">Library Checker - Min Plus Convolution (Convex and Arbitrary)</a><span class="note">行 k・列 j の要素を a[k - j] + b[j] にする</span></li>
+        <li><a href="https://atcoder.jp/contests/dp/tasks/dp_z" target="_blank" rel="noopener">EDPC Z - Frog 3</a><span class="note">Monge な DP を monotone minima で速くする</span></li>
+        <li><a href="https://atcoder.jp/contests/abc355/tasks/abc355_g" target="_blank" rel="noopener">ABC355 G - Baseball</a><span class="note">Monge な費用で K 本の辺の最短路</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

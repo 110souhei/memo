@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>根付き木の同型判定 (AHU) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>根付き木の同型判定 (AHU)</h1>
+    <p>子の番号の並びに番号をつけていくと、形が同じ部分木には同じ番号がつく。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>2 つの根付き木は、子の順番を入れ替えて同じ形にできるとき同型という。各頂点の部分木に「形の番号」をつけ、同じ形なら同じ番号、違う形なら違う番号になるようにしたい。</p>
+<p>葉から順に、頂点 v の子の番号を小さい順に並べた列を作る。この列が初めて出てきたなら新しい番号をつけ、前に出てきたならその番号を使う。形が同じ部分木は子の番号の並びも同じになるので、同じ番号がつく。2 つの木が同型かは、根の番号が等しいかでわかる。</p>
+    <p>計算量: O(N log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-done" aria-hidden="true"></span>番号が決まった頂点 (色は番号ごと)</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いまの頂点</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いまの頂点の子の番号の並び</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">表 (子の番号の並び → 番号) は空</span><span class="line" data-key="order">番号の大きい頂点から順に v を見る (子は親より番号が大きいので、子が先に決まる)</span><span class="line" data-key="key" style="--indent: 4">v の子の番号を小さい順に並べた列を作る</span><span class="line" data-key="new" style="--indent: 4">列が表になければ: 新しい番号をつけて表に加える</span><span class="line" data-key="get" style="--indent: 4">v の番号 ← 表にあるその列の番号</span><span class="line" data-key="end">同じ番号の頂点は、部分木の形が同じ</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>同型</code></dt>
+        <dd>子の順番を入れ替えて同じ形にできること。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/rooted_tree_isomorphism_classification" target="_blank" rel="noopener">Library Checker - Rooted Tree Isomorphism Classification</a><span class="note">このページと同じく、全部の部分木に形の番号をつける</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ハンガリアン法 (割当問題) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>ハンガリアン法 (割当問題)</h1>
+    <p>N 人に N 個の仕事を 1 つずつ割り当てる費用の最小値を、ポテンシャルを調整しながら 1 人ずつ加えて求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>N × N の費用の表 a[i][j] (人 i が仕事 j をする費用) がある。各人に別々の仕事を 1 つずつ割り当て、費用の合計を最小にする問題を割当問題という。</p>
+<p>人ごとの値 u[i] と仕事ごとの値 v[j] (ポテンシャル) を、どのマスでも a[i][j] - u[i] - v[j] ≥ 0 になるように持つ。この値が 0 のマスを「タイトなマス」と呼ぶ。人を 1 人ずつ加え、タイトなマスだけを通って空いている仕事まで割り当てを付け替える道を探す。道がなければ、届いた人の u を δ 増やし、届いた仕事の v を δ 減らして、新しいタイトなマスを作る。全員を割り当てたとき、タイトなマスだけを使っているので、合計は最小になる。</p>
+    <p>計算量: O(N^3)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-done" aria-hidden="true"></span>割り当てたマス</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>届いた人の行</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いまタイトになったマス</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">u ← 0, v ← 0, どの仕事も空き</span><span class="line" data-key="row">人 i を 1 人ずつ加える: 届いた人 ← {i}</span><span class="line" data-key="scan" style="--indent: 4">届いた人から、まだ届いていない仕事 j への a - u - v の最小値 minv[j] を更新する</span><span class="line" data-key="delta" style="--indent: 4">最小の minv を δ とし、届いた人の u を δ 増やし、届いた仕事の v を δ 減らす</span><span class="line" data-key="reach" style="--indent: 4">その仕事 j が空いていれば道ができた。埋まっていれば、j の人も届いた人にする</span><span class="line" data-key="aug" style="--indent: 4">道に沿って割り当てを付け替える</span><span class="line" data-key="end">費用の合計 = 割り当てたマスの a の和</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>ポテンシャル</code></dt>
+        <dd>人ごとの u[i] と仕事ごとの v[j]。a[i][j] - u[i] - v[j] ≥ 0 を保つ。</dd>
+        <dt><code>タイトなマス</code></dt>
+        <dd>a[i][j] - u[i] - v[j] = 0 のマス。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/assignment" target="_blank" rel="noopener">Library Checker - Assignment Problem</a><span class="note">このページと同じ問題</span></li>
+        <li><a href="https://atcoder.jp/contests/abc373/tasks/abc373_g" target="_blank" rel="noopener">ABC373 G - No Cross Matching</a><span class="note">距離の和が最小の割当では、どの線分も交差しない</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

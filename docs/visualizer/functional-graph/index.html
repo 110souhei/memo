@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Functional グラフ (行き先が 1 つのグラフ) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Functional グラフ (行き先が 1 つのグラフ)</h1>
+    <p>どの頂点からも辺が 1 本だけ出ているグラフは、閉路に木がぶら下がった形になる。各頂点から閉路までの距離と、行き着く閉路を求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>各頂点 v に行き先 a[v] が 1 つだけあるグラフを Functional グラフという。どの頂点から行き先をたどっても、いずれ閉路に入って回り続ける。つながった部分ごとに閉路がちょうど 1 つあり、そこに木がぶら下がった形 (ρ の形) になる。</p>
+<p>未訪問の頂点から行き先をたどり、通った頂点を道に積む。今回の道の上の頂点に戻ってきたら、そこから先が新しい閉路である。前に調べ終えた頂点に着いたら止まる。最後に道を逆順に見て、「閉路までの距離 = 次の頂点の距離 + 1」で決めていく。</p>
+    <p>計算量: O(N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-active" aria-hidden="true"></span>いまの道の頂点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>調べ終えた頂点 (色は行き着く閉路ごと)</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いまの頂点</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>閉路の辺</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま通った辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">全頂点が未訪問</span><span class="line" data-key="start">未訪問の頂点 s から: 行き先をたどり、通った頂点を道に積む</span><span class="line" data-key="cycle" style="--indent: 4">今回の道の上の頂点に戻ったら: そこから先が新しい閉路 (距離 0)</span><span class="line" data-key="known" style="--indent: 4">前に調べ終えた頂点に着いたら: 止まる</span><span class="line" data-key="back" style="--indent: 4">道を逆順に: 距離 ← 次の頂点の距離 + 1, 閉路は次の頂点と同じ</span><span class="line" data-key="end">各頂点の、閉路までの距離と行き着く閉路が決まった</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>閉路までの距離</code></dt>
+        <dd>行き先を何回たどると閉路の頂点に着くか。閉路の上なら 0。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc167/tasks/abc167_d" target="_blank" rel="noopener">ABC167 D - Teleporter</a><span class="note">閉路に入るまでと、閉路の長さがわかれば K 回後がわかる</span></li>
+        <li><a href="https://atcoder.jp/contests/abc357/tasks/abc357_e" target="_blank" rel="noopener">ABC357 E - Reachability in Functional Graph</a><span class="note">行ける頂点の数は、閉路までの距離 + 閉路の長さ</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

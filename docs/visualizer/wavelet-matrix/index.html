@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wavelet Matrix ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Wavelet Matrix</h1>
+    <p>値を上の桁から 1 ビットずつ見て、0 のものを前、1 のものを後ろへ順序を保って並べ替えた表を作る。区間の k 番目に小さい値が、桁の数だけ下りるだけで求まる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>長さ N の数列に対して、「区間 [l, r) で k 番目に小さい値」などを答えるデータ構造。値を 2 進で書き、上の桁から段を作る。各段では、いまの並びの各値のその桁のビットを記録し、ビットが 0 のものを前、1 のものを後ろへ、順序を保ったまま並べ替えて次の段に渡す。段ごとに 0 の個数 Z も覚える。</p>
+<p>問い合わせでは、上の段から区間 [l, r) の中の 0 の個数 c を数える。k &lt; c なら答えのその桁は 0 で、区間は 0 の側 (前の方) の対応する位置に移る。そうでなければ桁は 1 で、k から c を引き、区間は 1 の側 (Z より後ろ) に移る。区間の新しい位置は「そこまでの 0 (または 1) の個数」でわかるので、各段 O(1) (ビットの個数を数える表を使う) で進める。</p>
+    <p>計算量: 前計算 O(N log V)、問い合わせ O(log V)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-range" aria-hidden="true"></span>いま見ている区間</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>答えの桁が決まった段の区間</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="build">上の桁から順に、各段で: いまの並びのそのビットを記録し、0 のものを前、1 のものを後ろへ (順序を保って) 並べ替える</span><span class="line" data-key="zeros" style="--indent: 4">その段の 0 の個数 Z を覚える</span><span class="line" data-key="kth">kth(l, r, k): 上の段から:</span><span class="line" data-key="cnt" style="--indent: 4">[l, r) の中の 0 の個数 c を数える</span><span class="line" data-key="go0" style="--indent: 4">k &lt; c なら: その桁は 0。l, r を 0 の側の位置 (そこまでの 0 の個数) に移す</span><span class="line" data-key="go1" style="--indent: 4">そうでなければ: その桁は 1。k ← k - c、l, r を 1 の側の位置 (Z + そこまでの 1 の個数) に移す</span><span class="line" data-key="ans">最後に集めたビットが答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>段</code></dt>
+        <dd>1 つの桁に対応する行。上の段ほど上の桁。</dd>
+        <dt><code>Z</code></dt>
+        <dd>その段でビットが 0 の値の個数。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/range_kth_smallest" target="_blank" rel="noopener">Library Checker - Range Kth Smallest</a><span class="note">このページと同じ問い合わせ</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/static_range_frequency" target="_blank" rel="noopener">Library Checker - Static Range Frequency</a><span class="note">区間の中の値 x の個数</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

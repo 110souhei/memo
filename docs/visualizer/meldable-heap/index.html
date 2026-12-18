@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>併合できるヒープ (Leftist Heap) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>併合できるヒープ (Leftist Heap)</h1>
+    <p>2 つのヒープを、右側の道に沿ってつなぎ、左右が偏ったら入れ替えるだけで O(log N) で併合する。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>最小ヒープを二分木で表し、各頂点に rank (右の子をたどって空に着くまでの頂点数) を持たせる。どの頂点でも「左の子の rank ≥ 右の子の rank」を保つと、根から右へたどる道の長さは O(log N) になる。これを Leftist Heap という。</p>
+<p>2 つのヒープの併合 meld(a, b) は、根の値が小さい方を根にし、その右の子ともう一方のヒープを併合する。戻るときに左右の rank が逆になっていたら左右の子を入れ替える。右の道だけを下るので O(log N) で済む。追加は「頂点 1 個のヒープとの併合」、最小値の取り出しは「根を取り除き、左右の子を併合」で書ける。</p>
+    <p>計算量: 追加・取り出し・併合とも O(log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-done" aria-hidden="true"></span>ヒープの根 (色はヒープごと)</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>いま併合している道の頂点</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いまの頂点</li>
+<li><span class="key k-node s-off" aria-hidden="true"></span>取り出す根</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="meld">meld(a, b): どちらかが空なら、もう一方を返す</span><span class="line" data-key="root" style="--indent: 4">根の値が小さい方を a にする</span><span class="line" data-key="right" style="--indent: 4">a の右の子 ← meld(a の右の子, b)</span><span class="line" data-key="swap" style="--indent: 4">a の左の子の rank &lt; 右の子の rank なら、左右を入れ替える</span><span class="line" data-key="rank" style="--indent: 4">a の rank ← 右の子の rank + 1</span><span class="line" data-key="push">push(h, x): meld(h, 頂点 x だけのヒープ)</span><span class="line" data-key="pop">pop(h): 根を取り出し、meld(左の子, 右の子)</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>rank</code></dt>
+        <dd>右の子をたどって空に着くまでの頂点数。空のヒープは 0。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_9_C" target="_blank" rel="noopener">AOJ ALDS1_9_C - Priority Queue</a><span class="note">追加と取り出しだけ (最大値なので符号を反転する)</span></li>
+        <li><a href="https://atcoder.jp/contests/apc001/tasks/apc001_d" target="_blank" rel="noopener">APC001 D - Forest</a><span class="note">連結成分ごとのヒープを併合する</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

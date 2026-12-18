@@ -25,7 +25,9 @@ def make(name, force):
     intro = 'This is the page file of one visualizer. Follow the contract.\n\n' + page.split('\n## 愚直解')[0]
     def gen_brute(note=''):
         gen(brute, note + 'Write a Node module (CommonJS, 4-space indent, no comments needed): `module.exports = input => result;` It is a slow but obviously correct solution, used to test a faster one. If the text below says `(input, result)`, export `(input, result) => ...` instead: it returns `result` itself when it is valid, otherwise a string with the reason. '
-            'Do not use the algorithm named in the title, and check that loops end.\n\nTitle: ' + re.search(r'title: (.*)', page)[1] + '\n' + page.split('\n## 愚直解')[1].strip())
+            'Do not use the algorithm named in the title, and check that loops end. '
+            'The input is exactly what the page\'s parse returns, never the raw text: Viz.parseQueries gives { a, queries } (or just the queries when the text says so) with every query an object { kind: \'add\', args: [numbers in the order of the form] }; '
+            'Viz.parseGraph gives { n, edges: [{ u, v, w }] } (objects, not arrays); Viz.parseArray gives an array of numbers. Indices are 0-based and ranges [l, r) are half-open unless the text says otherwise.\n\nTitle: ' + re.search(r'title: (.*)', page)[1] + '\n' + page.split('\n## 愚直解')[1].strip())
     if force or not os.path.exists(f'{ROOT}/{brute}'): gen_brute()
     if force or not os.path.exists(f'{ROOT}/{algo}'):
         refs = ['test/visualizer/contract.md'] + (['docs/visualizer/scc/algo.js'] if name != 'scc' and os.path.exists(f'{ROOT}/docs/visualizer/scc/algo.js') else [])

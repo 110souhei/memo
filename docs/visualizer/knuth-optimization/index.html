@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Knuth 最適化 (区間 DP) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Knuth 最適化 (区間 DP)</h1>
+    <p>区間 DP で、最適な分割点が opt[i][j-1] ≤ opt[i][j] ≤ opt[i+1][j] を満たすとき、分割点を試す範囲を絞って O(N³) を O(N²) にする。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>dp[i][j] = min_{i&lt;k&lt;j} (dp[i][k] + dp[k][j]) + w(i, j) という形の区間 DP を考える。ここでは例として、隣り合う山を 2 つずつ合わせて 1 つにするとき、合わせた山の大きさの和を費用として、全体を 1 つにする最小の費用を求める (w(i, j) = 区間の大きさの和)。</p>
+<p>w が四角不等式と単調性を満たすと、最小を与える分割点 opt[i][j] は opt[i][j-1] ≤ opt[i][j] ≤ opt[i+1][j] を満たす。そこで k をこの範囲だけで試す。長さを固定すると、試す範囲の長さの和は O(N) なので、全体で O(N²) になる。</p>
+    <p>計算量: O(N^2)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-cur" aria-hidden="true"></span>いま求めた dp[i][j]</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>最小になった dp[i][k] と dp[k][j]</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>試した分割点 k の範囲</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">dp[i][i+1] ← 0, opt[i][i+1] ← i + 1</span><span class="line" data-key="len">区間の長さ 2, 3, ... の順に、各区間 [i, j) について:</span><span class="line" data-key="range" style="--indent: 4">分割点 k を opt[i][j-1] 以上 opt[i+1][j] 以下だけ試す</span><span class="line" data-key="best" style="--indent: 4">dp[i][j] ← min(dp[i][k] + dp[k][j]) + w(i, j), opt[i][j] ← 最小になった k</span><span class="line" data-key="end">dp[0][N] が答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>w(i, j)</code></dt>
+        <dd>区間 [i, j) の山の大きさの和。</dd>
+        <dt><code>opt[i][j]</code></dt>
+        <dd>dp[i][j] を最小にする分割点 k (いちばん小さいもの)。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/dp/tasks/dp_n" target="_blank" rel="noopener">EDPC N - Slimes</a><span class="note">このページと同じ問題</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

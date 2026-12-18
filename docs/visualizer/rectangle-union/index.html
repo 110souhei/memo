@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>長方形の和集合の面積 (走査線) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>長方形の和集合の面積 (走査線)</h1>
+    <p>縦線を左から右へ動かし、帯ごとに「縦に覆われている長さ × 帯の幅」を足す。覆われた長さは、y を座標圧縮したセグメント木で保つ。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>軸に平行な長方形がいくつかあるとき、どれかに覆われている部分の面積を求める。重なった部分は 1 回だけ数える。</p>
+<p>各長方形の左端で「y の範囲 [y1, y2) を覆う回数を +1」、右端で「-1」するイベントを作り、x の順に処理する。となり合うイベントの間の帯では、覆われている y の長さ L は変わらないので、面積に L × (x の差) を足す。y を座標圧縮すると、覆う回数と覆われた長さをセグメント木で保てるので、1 回のイベントは O(log N) で済む。ここでは区間ごとの回数を表で示す。</p>
+    <p>計算量: O(N log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-polygon s-active" aria-hidden="true"></span>いまのイベントの長方形</li>
+<li><span class="key k-polygon s-done" aria-hidden="true"></span>面積に足した部分</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>走査線</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>覆われている区間</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="events">各長方形の左端で +1、右端で -1 するイベントを、x の順に並べる (y は座標圧縮)</span><span class="line" data-key="strip">となりのイベントとの間の帯: 面積 += (覆われた y の長さ) × (x の差)</span><span class="line" data-key="apply">イベントの y の範囲の、覆われた回数を ±1 する</span><span class="line" data-key="len">覆われた長さ = 回数が 1 以上の区間の長さの和 (ライブラリはセグメント木で保つ)</span><span class="line" data-key="end">面積の合計が答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>座標圧縮</code></dt>
+        <dd>出てくる y 座標だけを小さい順に並べ、そのあいだの区間を単位にすること。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/area_of_union_of_rectangles" target="_blank" rel="noopener">Library Checker - Area of Union of Rectangles</a><span class="note">このページと同じ問題</span></li>
+        <li><a href="https://atcoder.jp/contests/abc318/tasks/abc318_b" target="_blank" rel="noopener">ABC318 B - Overlapping sheets</a><span class="note">小さい範囲なのでマスを数えてもよい</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_4_A" target="_blank" rel="noopener">AOJ DSL_4_A - Union of Rectangles</a><span class="note">座標が大きい場合</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

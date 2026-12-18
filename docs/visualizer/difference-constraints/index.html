@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>牛ゲー (差の制約を最短路で解く) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>牛ゲー (差の制約を最短路で解く)</h1>
+    <p>「x_v - x_u ≤ w」という形の制約を、u から v への重み w の辺にする。最短距離が、制約を満たす中で最大の x_v - x_0 になる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>変数 x_0, ..., x_{N-1} について、「x_v - x_u ≤ w」という形の制約がいくつもあるとき、x_v - x_0 が取りうる最大の値を求める。この形の問題を、牛ゲー (差分制約) という。</p>
+<p>制約を u から v への重み w の辺にすると、どの道 0 → ... → v でも、制約を足し合わせて x_v - x_0 ≤ (道の重み) が成り立つ。だから x_v - x_0 は最短距離 d[v] 以下で、実際に x_v = d[v] とおくと全部の制約を満たす。負の閉路があれば、制約は矛盾していて解がない。0 から行けない頂点は、x_v をいくらでも大きくできる。</p>
+    <p>計算量: O(N M)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-active" aria-hidden="true"></span>距離がわかった頂点</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いま距離を下げた頂点</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま使った制約</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">d[0] ← 0、ほかは ∞</span><span class="line" data-key="round">N - 1 回くり返す: 全部の制約 (辺) を順に見る</span><span class="line" data-key="relax" style="--indent: 4">d[u] + w &lt; d[v] なら d[v] ← d[u] + w</span><span class="line" data-key="check">最後にもう 1 回見て、まだ下げられる制約があれば: 矛盾 (負の閉路)</span><span class="line" data-key="end">d[v] が x_v - x_0 の最大値 (∞ なら上限なし)</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>差分制約</code></dt>
+        <dd>x_v - x_u ≤ w という形の不等式。</dd>
+        <dt><code>負の閉路</code></dt>
+        <dd>重みの和が負の閉路。制約を足し合わせると 0 &lt; 0 のような矛盾になる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc404/tasks/abc404_g" target="_blank" rel="noopener">ABC404 G - Specified Range Sums</a><span class="note">累積和を変数にする</span></li>
+        <li><a href="https://atcoder.jp/contests/abc216/tasks/abc216_g" target="_blank" rel="noopener">ABC216 G - 01Sequence</a><span class="note">制約が多いので、辺の重みを非負にして Dijkstra 法にする</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

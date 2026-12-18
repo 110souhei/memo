@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>商の列挙 (floor(N / i) の値ごとの区間) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>商の列挙 (floor(N / i) の値ごとの区間)</h1>
+    <p>floor(N / i) がとる値は O(√N) 種類しかない。同じ値になる i はひとつながりの区間になり、その右端は floor(N / floor(N / i)) で求まる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>i = 1, 2, ..., N について q = floor(N / i) を考える。i ≤ √N の i は √N 個しかなく、i &gt; √N なら q &lt; √N なので、q がとる値は合わせて 2√N 個ほどしかない。</p>
+<p>さらに、同じ q になる i はひとつながりの区間 [i, j] になり、その右端は j = floor(N / q) である。そこで「i から始め、q と j を求めて区間 [i, j] をまとめ、i ← j + 1」をくり返すと、Σ f(floor(N / i)) のような和を O(√N) 回の計算で求められる。</p>
+    <p>計算量: O(√N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-bar s-active" aria-hidden="true"></span>いまの区間</li>
+<li><span class="key k-bar s-done" aria-hidden="true"></span>まとめ終えた区間 (色は交互)</li>
+<li><span class="key k-box s-active" aria-hidden="true"></span>いまの区間と値</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">i ← 1</span><span class="line" data-key="val">q ← floor(N / i)</span><span class="line" data-key="right" style="--indent: 4">q になる最後の i は j ← floor(N / q)</span><span class="line" data-key="group" style="--indent: 4">区間 [i, j] をまとめて 1 つの値 q とする</span><span class="line" data-key="next" style="--indent: 4">i ← j + 1 (i ≤ N の間くり返す)</span><span class="line" data-key="end">値は約 2√N 種類</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>floor(x)</code></dt>
+        <dd>x 以下の最大の整数。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/enumerate_quotients" target="_blank" rel="noopener">Library Checker - Enumerate Quotients</a><span class="note">floor(N / i) の値を全部出す</span></li>
+        <li><a href="https://atcoder.jp/contests/abc230/tasks/abc230_e" target="_blank" rel="noopener">ABC230 E - Fraction Floor Sum</a><span class="note">値 × 区間の長さの和</span></li>
+        <li><a href="https://atcoder.jp/contests/abc172/tasks/abc172_d" target="_blank" rel="noopener">ABC172 D - Sum of Divisors</a><span class="note">倍数の個数 floor(N / i) ごとにまとめる</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

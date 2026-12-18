@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slope Trick ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Slope Trick</h1>
+    <p>傾きが整数の折れ線の凸関数を、傾きが変わる点の集まり 2 つ (ヒープ) で持つ。「|x - a| を足す」や「累積の最小をとる」がヒープの操作で O(log N) になる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>f(x) = min_f + Σ_{l∈L} max(0, l - x) + Σ_{r∈R} max(0, x - r) と書ける凸関数を考える。L と R は傾きが 1 変わる点 (折れ点) の多重集合で、L の最大値 ≤ R の最小値 のとき、f は L の最大値から R の最小値までで最小値 min_f をとる。</p>
+<p>max(0, x - a) を足すときは、min_f に max(0, L の最大 - a) を足し、a を L に入れてから L の最大を R に移す。max(0, a - x) はその逆で、|x - a| は両方を足せばよい。「f(x) ← min_{y≤x} f(y)」(左からの累積最小) は、右側の上り坂をなくすことなので R を空にするだけでよい。L と R をヒープで持てば、どれも O(log N) になる。</p>
+    <p>計算量: 1 回の操作で O(log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-point s-active" aria-hidden="true"></span>L の折れ点</li>
+<li><span class="key k-point s-done" aria-hidden="true"></span>R の折れ点</li>
+<li><span class="key k-point s-cur" aria-hidden="true"></span>いま足した a</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="right">max(0, x - a) を足す: min_f += max(0, L の最大 - a)。a を L に入れ、L の最大を R に移す</span><span class="line" data-key="left">max(0, a - x) を足す: min_f += max(0, a - R の最小)。a を R に入れ、R の最小を L に移す</span><span class="line" data-key="abs">|x - a| を足す: 上の 2 つを両方する</span><span class="line" data-key="pmin">左からの累積最小をとる: R を空にする</span><span class="line" data-key="smin">右からの累積最小をとる: L を空にする</span><span class="line" data-key="min">f の最小値は min_f、最小になる x の範囲は [L の最大, R の最小]</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>折れ点</code></dt>
+        <dd>関数の傾きが変わる x。L は最小の範囲の左側、R は右側の折れ点。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc217/tasks/abc217_h" target="_blank" rel="noopener">ABC217 H - Snuketoon</a><span class="note">平行移動と、片側の一次関数を足す操作</span></li>
+        <li><a href="https://atcoder.jp/contests/arc123/tasks/arc123_d" target="_blank" rel="noopener">ARC123 D - Inc, Dec - Decomposition</a><span class="note">累積の最小をとりながら |x - a| を足す</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

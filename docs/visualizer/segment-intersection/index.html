@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>線分の交差判定 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>線分の交差判定</h1>
+    <p>2 本の線分が交わるかを、外積の符号 (左にあるか右にあるか) だけで判定する。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>線分 AB と線分 CD が共有点を持つかを判定する。点 P が直線 AB の左にあるか右にあるかは、外積 (B - A) × (P - A) の符号でわかる (正なら左、負なら右、0 なら直線の上)。</p>
+<p>2 本の線分が交わるのは、C と D が直線 AB をはさんで反対側 (またはどちらかが直線の上) にあり、かつ A と B が直線 CD をはさんで反対側にあるときである。4 つの外積がすべて 0 のとき、4 点は 1 本の直線の上にあり、そのときは x と y の範囲が重なるかで判定する。</p>
+    <p>計算量: O(1)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-edge s-active" aria-hidden="true"></span>線分 AB</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>線分 CD</li>
+<li><span class="key k-point s-active" aria-hidden="true"></span>A と B</li>
+<li><span class="key k-point s-done" aria-hidden="true"></span>C と D</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="ab">AB から見た C と D の向き: d1 ← (B - A) × (C - A), d2 ← (B - A) × (D - A)</span><span class="line" data-key="cd">CD から見た A と B の向き: d3 ← (D - C) × (A - C), d4 ← (D - C) × (B - C)</span><span class="line" data-key="line">4 つとも 0 なら (同じ直線の上): x と y の範囲が両方重なれば交わる</span><span class="line" data-key="sign">そうでなければ: d1 d2 ≤ 0 かつ d3 d4 ≤ 0 のとき交わる</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>外積</code></dt>
+        <dd>(x1, y1) × (x2, y2) = x1 y2 - y1 x2。正なら 2 つ目は 1 つ目から反時計回りの向き。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_2_B" target="_blank" rel="noopener">AOJ CGL_2_B - Intersection</a><span class="note">このページと同じ判定</span></li>
+        <li><a href="https://atcoder.jp/contests/abc016/tasks/abc016_4" target="_blank" rel="noopener">ABC016 D - 一刀両断</a><span class="note">線分と交わる辺の数を数える</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

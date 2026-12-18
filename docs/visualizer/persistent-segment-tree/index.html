@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>永続セグメント木 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>永続セグメント木</h1>
+    <p>値を変えるときに、根からその葉までの頂点だけを新しく作り、ほかは前の版と共有する。どの昔の版にも問い合わせられる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>過去の状態 (版) をすべて残したまま、新しい版を作れるデータ構造を永続データ構造という。セグメント木では、1 点を変えると値が変わる頂点は、根からその葉までの O(log N) 個だけである。そこで、その頂点だけをコピーして新しく作り、変わらない側の子は前の版の頂点をそのまま指す。新しい根が新しい版の根になる。</p>
+<p>版ごとに根を覚えておけば、どの版でも普通のセグメント木と同じように区間の和を求められる。全体をコピーすると O(N) かかるところが、O(log N) で済む。</p>
+    <p>計算量: 変更・取得とも O(log N)、変更 1 回で頂点が O(log N) 個増える</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-active" aria-hidden="true"></span>この操作で新しく作った頂点</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いまの頂点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>和に使った頂点</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>和を求める区間</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">版 0: 数列からセグメント木を作る</span><span class="line" data-key="set">set(版 v, i, x): 版 v の根から葉 i へ下る</span><span class="line" data-key="copy" style="--indent: 4">通る頂点をコピーした新しい頂点を作る。もう一方の子は元の頂点を共有する</span><span class="line" data-key="pull" style="--indent: 4">新しい頂点の値 ← 2 つの子の和</span><span class="line" data-key="root">新しい根が、新しい版の根になる</span><span class="line" data-key="sum">sum(版 v, l, r): 版 v の根から、普通のセグメント木と同じように和を求める</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>版</code></dt>
+        <dd>ある時点での数列。set のたびに 1 つ増え、前の版も残る。</dd>
+        <dt><code>#番号</code></dt>
+        <dd>頂点を作った順の番号。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/rectangle_sum" target="_blank" rel="noopener">Library Checker - Rectangle Sum</a><span class="note">点を x の順に入れた版を作り、2 つの版の和の差</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/range_kth_smallest" target="_blank" rel="noopener">Library Checker - Range Kth Smallest</a><span class="note">先頭 i 個の値ごとの個数を版 i にする</span></li>
+        <li><a href="https://atcoder.jp/contests/abc339/tasks/abc339_g" target="_blank" rel="noopener">ABC339 G - Smaller Sum</a><span class="note">値の小さい順に入れた版で和を求める。問い合わせが逐次でも解ける</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

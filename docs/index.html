@@ -17,18 +17,26 @@
     <section>
         <h2>グラフ</h2>
         <ul class="pages">
+            <li><a href="visualizer/auxiliary-tree/">Auxiliary Tree (補助木)</a><p>木の頂点をいくつか選んだとき、それらと LCA だけを残した小さな木を、行きがけ順に並べて作る。</p></li>
             <li><a href="visualizer/bellman-ford/">最短経路 (Bellman-Ford 法)</a><p>負のコストの辺があっても使える最短経路。全部の辺を見ることを、高々 N 回くり返す。</p></li>
             <li><a href="visualizer/bipartite/">二部グラフの判定</a><p>隣り合う頂点が必ず違う色になるように、2 色で塗り分けられるかを調べる。</p></li>
             <li><a href="visualizer/bipartite-matching/">二部グラフの最大マッチング (増加路)</a><p>左と右の頂点を、重ならないようにできるだけ多く組にする。組み替えの道を探して 1 組ずつ増やす。</p></li>
+            <li><a href="visualizer/block-cut-tree/">Block-Cut 木 (二重頂点連結成分)</a><p>1 頂点を消しても切れないまとまり (ブロック) を DFS とスタックで取り出す。ブロックと関節点をつなぐと木になる。</p></li>
             <li><a href="visualizer/cycle-detection/">閉路の検出 (有向グラフ)</a><p>DFS でいま通っている道の上に戻る辺を見つけたら、そこに閉路がある。</p></li>
+            <li><a href="visualizer/difference-constraints/">牛ゲー (差の制約を最短路で解く)</a><p>「x_v - x_u ≤ w」という形の制約を、u から v への重み w の辺にする。最短距離が、制約を満たす中で最大の x_v - x_0 になる。</p></li>
             <li><a href="visualizer/dijkstra/">最短経路 (Dijkstra 法)</a><p>辺のコストが 0 以上のグラフで、出発点から全頂点への最短距離を、近い頂点から順に確定させる。</p></li>
+            <li><a href="visualizer/enumerate-triangles/">三角形の列挙</a><p>辺を次数の小さい方から大きい方へ向けると、どの頂点からも出る辺が O(√M) 本になり、三角形を O(M√M) で全部見つけられる。</p></li>
             <li><a href="visualizer/eulerian-trail/">オイラー路 (Hierholzer 法)</a><p>すべての辺をちょうど 1 回ずつ通る一筆書きの道を、行き止まりから逆に並べて作る。</p></li>
+            <li><a href="visualizer/functional-graph/">Functional グラフ (行き先が 1 つのグラフ)</a><p>どの頂点からも辺が 1 本だけ出ているグラフは、閉路に木がぶら下がった形になる。各頂点から閉路までの距離と、行き着く閉路を求める。</p></li>
             <li><a href="visualizer/global-min-cut/">全域最小カット (Stoer-Wagner 法)</a><p>グラフを 2 つに切り離すのに必要な、辺の重みの合計の最小値を、つながりの強い順に頂点を加えて求める。</p></li>
+            <li><a href="visualizer/hungarian/">ハンガリアン法 (割当問題)</a><p>N 人に N 個の仕事を 1 つずつ割り当てる費用の最小値を、ポテンシャルを調整しながら 1 人ずつ加えて求める。</p></li>
             <li><a href="visualizer/kruskal/">最小全域木 (Kruskal 法)</a><p>全頂点をつなぐ辺の選び方のうち、コストの合計が最小のものを、軽い辺から順に決める。</p></li>
             <li><a href="visualizer/lowlink/">橋と関節点 (lowlink)</a><p>取り除くとグラフが切れてしまう辺 (橋) と頂点 (関節点) を、1 回の DFS で全部見つける。</p></li>
             <li><a href="visualizer/max-flow/">最大流 (増加路)</a><p>出発点から終点へ、辺の容量を超えずにどれだけ流せるかを、流す・押し戻すをくり返して求める。</p></li>
+            <li><a href="visualizer/min-cost-flow/">最小費用流</a><p>残余グラフで費用が最小の道を見つけては流す、をくり返して、決まった量を最小の費用で流す。</p></li>
             <li><a href="visualizer/scc/">強連結成分分解 (Tarjan 法)</a><p>有向グラフを、互いに行き来できる頂点のまとまりに分ける。1 回の DFS で済む。</p></li>
             <li><a href="visualizer/topological-sort/">トポロジカルソート</a><p>閉路のない有向グラフの頂点を、すべての辺が左から右へ向くように一列に並べる。</p></li>
+            <li><a href="visualizer/tree-isomorphism/">根付き木の同型判定 (AHU)</a><p>子の番号の並びに番号をつけていくと、形が同じ部分木には同じ番号がつく。</p></li>
             <li><a href="visualizer/two-sat/">2-SAT</a><p>「A または B」の形の条件を全部満たす真偽の割り当てを、強連結成分分解で見つける。</p></li>
             <li><a href="visualizer/warshall-floyd/">全点対最短経路 (Warshall-Floyd 法)</a><p>すべての 2 頂点の組の最短距離を、経由してよい頂点を 1 つずつ増やしながら求める。</p></li>
             <li><a href="visualizer/zero-one-bfs/">0-1 BFS</a><p>辺のコストが 0 か 1 だけのグラフの最短距離を、両端キューを使って、優先度付きキューなしで求める。</p></li>
@@ -53,14 +61,22 @@
             <li><a href="visualizer/binary-trie/">Binary Trie (XOR の最小値)</a><p>整数を 2 進数の上の桁から順にたどる木に入れて、「x との XOR が最小の数」を桁の数だけの手間で見つける。</p></li>
             <li><a href="visualizer/cumulative-sum-2d/">2 次元累積和</a><p>左上からの和を表に作っておき、どんな長方形の和も 4 つの値の足し引きだけで答える。</p></li>
             <li><a href="visualizer/disjoint-sparse-table/">Disjoint Sparse Table</a><p>区切りから左右へ累積した表を段ごとに作り、和のような演算でも、区間を 2 つの値だけで答える。</p></li>
+            <li><a href="visualizer/dual-segment-tree/">双対セグメント木 (区間に足して 1 点を取る)</a><p>区間への加算を、区間を覆う O(log N) 個の頂点にメモするだけにする。1 点の値は、葉から根までのメモの和になる。</p></li>
             <li><a href="visualizer/fenwick-tree/">BIT (Fenwick 木)</a><p>添字の 2 進表示を使って、1 点への加算と先頭からの和を O(log N) で処理する、短くて速いデータ構造。</p></li>
+            <li><a href="visualizer/implicit-treap/">Implicit Treap (列の分割と結合)</a><p>位置をキーにした平衡二分木 (Treap) で、列を好きな位置で 2 つに分けたり、2 つをつないだりする。挿入も削除も O(log N)。</p></li>
             <li><a href="visualizer/interval-set/">区間の集合</a><p>数の集合を、重ならない区間の並びとして持つ。足すときは触れる区間を 1 つにまとめ、取り除くときは切り分ける。</p></li>
             <li><a href="visualizer/lazy-segment-tree/">遅延セグメント木</a><p>区間への一括の加算を、必要になるまで子に伝えないことで、区間の変更も区間の取得も O(log N) にする。</p></li>
+            <li><a href="visualizer/li-chao-tree/">Li Chao 木</a><p>直線の追加と、ある x での最小値の問い合わせを、区間の真ん中で勝つ直線だけを頂点に残して O(log N) で処理する。</p></li>
+            <li><a href="visualizer/meldable-heap/">併合できるヒープ (Leftist Heap)</a><p>2 つのヒープを、右側の道に沿ってつなぎ、左右が偏ったら入れ替えるだけで O(log N) で併合する。</p></li>
+            <li><a href="visualizer/merge-sort-tree/">Merge Sort Tree</a><p>セグメント木の各頂点に、その区間の値をソートした列を持たせる。区間の中で x 未満の値の個数が、O(log² N) で数えられる。</p></li>
+            <li><a href="visualizer/persistent-segment-tree/">永続セグメント木</a><p>値を変えるときに、根からその葉までの頂点だけを新しく作り、ほかは前の版と共有する。どの昔の版にも問い合わせられる。</p></li>
             <li><a href="visualizer/rollback-union-find/">巻き戻しのできる Union-Find</a><p>まとめた操作を、新しいものから順に取り消せる Union-Find。経路圧縮をせず、変えたところを記録しておく。</p></li>
             <li><a href="visualizer/segment-tree/">セグメント木</a><p>数列を半分ずつに分けた区間の値を木で持ち、1 点の変更と区間の最小値を、どちらも O(log N) で処理する。</p></li>
+            <li><a href="visualizer/slope-trick/">Slope Trick</a><p>傾きが整数の折れ線の凸関数を、傾きが変わる点の集まり 2 つ (ヒープ) で持つ。「|x - a| を足す」や「累積の最小をとる」がヒープの操作で O(log N) になる。</p></li>
             <li><a href="visualizer/sparse-table/">Sparse Table</a><p>長さが 2 のべき乗の区間の最小値を全部作っておき、どんな区間の最小値も 2 つを見るだけで答える。</p></li>
             <li><a href="visualizer/swag/">SWAG (キューの最小値)</a><p>2 本のスタックでキューを作り、先頭からの取り出しと末尾への追加をしながら、全体の最小値をいつでも O(1) で答える。</p></li>
             <li><a href="visualizer/union-find/">Union-Find</a><p>グループを 1 つにまとめることと、同じグループかの判定を、木の根を比べるだけで高速に行う。</p></li>
+            <li><a href="visualizer/wavelet-matrix/">Wavelet Matrix</a><p>値を上の桁から 1 ビットずつ見て、0 のものを前、1 のものを後ろへ順序を保って並べ替えた表を作る。区間の k 番目に小さい値が、桁の数だけ下りるだけで求まる。</p></li>
             <li><a href="visualizer/weighted-union-find/">重み付き Union-Find</a><p>Union-Find の各頂点に「親との差」を持たせて、同じグループの 2 つの値の差を答える。</p></li>
         </ul>
     </section>
@@ -72,8 +88,10 @@
             <li><a href="visualizer/lcs/">最長共通部分列 (LCS)</a><p>2 つの文字列の両方に、順番を保って現れる文字の並びのうち、最も長いものを表で求める。</p></li>
             <li><a href="visualizer/lyndon-factorization/">Lyndon 分解 (Duval のアルゴリズム)</a><p>文字列を、辞書順で大きい順に並ぶ「Lyndon 文字列」に切り分ける。3 つの位置を動かすだけの線形時間。</p></li>
             <li><a href="visualizer/manacher/">最長の回文 (Manacher 法)</a><p>各位置を中心とする回文の長さを、すでに見つけた大きな回文の左右対称を使って、線形時間で全部求める。</p></li>
+            <li><a href="visualizer/palindromic-tree/">回文木 (Eertree)</a><p>文字列に現れる異なる回文を、長さ -1 と 0 の 2 つの根から伸ばす木で、1 文字ずつ足しながら全部見つける。</p></li>
             <li><a href="visualizer/rolling-hash/">ローリングハッシュ</a><p>文字列を 1 つの数 (ハッシュ値) に直し、どの部分文字列のハッシュ値も O(1) で取り出して比べる。</p></li>
             <li><a href="visualizer/suffix-array/">Suffix Array (接尾辞配列)</a><p>文字列のすべての接尾辞を辞書順に並べる。比べる長さを 1, 2, 4, ... と倍にしながら並べ替える。</p></li>
+            <li><a href="visualizer/suffix-automaton/">Suffix Automaton</a><p>文字列のすべての部分文字列を受理する最小のオートマトンを、1 文字ずつ足しながら作る。状態は 2N 個未満。</p></li>
             <li><a href="visualizer/trie/">Trie (トライ木)</a><p>文字列の集まりを、先頭が同じ部分を共有する木にまとめる。先頭が一致する相手の数がすぐにわかる。</p></li>
             <li><a href="visualizer/z-algorithm/">Z アルゴリズム</a><p>文字列の各位置から始まる部分が、先頭と何文字一致するかを、一致のわかった区間を使い回して線形時間で求める。</p></li>
         </ul>
@@ -81,9 +99,13 @@
     <section>
         <h2>数学</h2>
         <ul class="pages">
+            <li><a href="visualizer/crt/">中国剰余定理 (CRT)</a><p>「x を m_i で割った余りが r_i」をいくつも満たす x を、2 つずつ拡張ユークリッドの互除法でまとめて求める。</p></li>
             <li><a href="visualizer/discrete-log/">離散対数 (Baby-step Giant-step)</a><p>a を何乗すると b になるか (mod p) を、√p 歩の小さい歩みと √p 歩の大きい歩みで挟み撃ちにして求める。</p></li>
+            <li><a href="visualizer/enumerate-quotients/">商の列挙 (floor(N / i) の値ごとの区間)</a><p>floor(N / i) がとる値は O(√N) 種類しかない。同じ値になる i はひとつながりの区間になり、その右端は floor(N / floor(N / i)) で求まる。</p></li>
+            <li><a href="visualizer/floor-sum/">floor sum</a><p>Σ floor((a i + b) / m) を、a と b を m で割った余りに減らしては、縦と横を入れ替える、をくり返して O(log) で求める。</p></li>
             <li><a href="visualizer/gaussian-elimination/">ガウスの消去法 (連立一次方程式)</a><p>1 つの式を何倍かしてほかの式から引くことをくり返し、変数を 1 つずつ消して連立一次方程式を解く。</p></li>
             <li><a href="visualizer/linear-sieve/">線形篩 (最小の素因数)</a><p>N 以下のすべての数の「いちばん小さい素因数」を、どの合成数にもちょうど 1 回だけ書き込んで求める。</p></li>
+            <li><a href="visualizer/pollard-rho/">Pollard の ρ 法 (素因数分解)</a><p>x ← x² + c (mod n) の列は、n の素因数 p で割った余りで見るといずれ輪になる。2 倍の速さで追いかけ、差と n の gcd をとると p が見つかる。</p></li>
             <li><a href="visualizer/prime/">素数の列挙 (エラトステネスの篩)</a><p>小さい素数から順に、その倍数を消していく。最後まで消えずに残った数が素数である。</p></li>
             <li><a href="visualizer/stern-brocot/">Stern-Brocot 木</a><p>すべての正の分数が 1 回ずつ現れる二分探索木。2 つの分数の分子どうし、分母どうしを足すと、その間の分数ができる。</p></li>
             <li><a href="visualizer/xor-basis/">XOR 基底</a><p>たくさんの数から、XOR で同じ数を全部作れる、できるだけ少ない数の組を取り出す。</p></li>
@@ -96,6 +118,12 @@
             <li><a href="visualizer/convex-hull/">凸包 (Andrew の方法)</a><p>平面上の点を全部囲む、最小の凸多角形を求める。左から右へ 2 回なぞるだけで済む。</p></li>
             <li><a href="visualizer/convex-polygon-cut/">凸多角形の切断</a><p>凸多角形を直線で切り、直線の左側に残る部分を、頂点を 1 周見るだけで求める。</p></li>
             <li><a href="visualizer/enclosing-circle/">最小包含円</a><p>すべての点を含む、いちばん小さい円を、点を 1 つずつ加えながら直していく。</p></li>
+            <li><a href="visualizer/kd-tree/">kd 木 (長方形の中の点を数える)</a><p>点を x と y で交互に真ん中で分けた木を作ると、長方形の中の点を、関係のない部分をまとめて飛ばしながら数えられる。</p></li>
+            <li><a href="visualizer/max-points-in-circle/">半径 r の円に入る点の最大数 (角度の掃引)</a><p>いちばん多く点を入れる円は、ある点を円周の上に通るように動かせる。その点のまわりで円を回し、ほかの点が入る角度の区間を掃引する。</p></li>
+            <li><a href="visualizer/polygon/">点と多角形の内外判定</a><p>点から右へ伸ばした半直線が、多角形の辺と何回交わるかを数える。奇数回なら内側。</p></li>
+            <li><a href="visualizer/rectangle-union/">長方形の和集合の面積 (走査線)</a><p>縦線を左から右へ動かし、帯ごとに「縦に覆われている長さ × 帯の幅」を足す。覆われた長さは、y を座標圧縮したセグメント木で保つ。</p></li>
+            <li><a href="visualizer/rotating-calipers/">キャリパー法 (凸多角形の直径)</a><p>凸多角形のいちばん遠い 2 頂点を、2 本の平行な線ではさみながら一周回して O(N) で見つける。</p></li>
+            <li><a href="visualizer/segment-intersection/">線分の交差判定</a><p>2 本の線分が交わるかを、外積の符号 (左にあるか右にあるか) だけで判定する。</p></li>
         </ul>
     </section>
     <section>
@@ -103,9 +131,11 @@
         <ul class="pages">
             <li><a href="visualizer/doubling/">ダブリング</a><p>「1 回進む」「2 回進む」「4 回進む」…の行き先を表にしておき、何回先でもすぐに求める。</p></li>
             <li><a href="visualizer/inversion-count/">転倒数</a><p>「前にある方が大きい」組の個数を、値ごとの個数を数えながら左から順に求める。</p></li>
+            <li><a href="visualizer/knuth-optimization/">Knuth 最適化 (区間 DP)</a><p>区間 DP で、最適な分割点が opt[i][j-1] ≤ opt[i][j] ≤ opt[i+1][j] を満たすとき、分割点を試す範囲を絞って O(N³) を O(N²) にする。</p></li>
             <li><a href="visualizer/largest-rectangle/">ヒストグラムの最大長方形</a><p>棒グラフの中に収まる、いちばん大きな長方形の面積を、スタックで 1 回なぞるだけで求める。</p></li>
             <li><a href="visualizer/lis/">最長増加部分列 (LIS)</a><p>数列から順番を保って選んだ、増え続ける並びの最大の長さを、二分探索で求める。</p></li>
             <li><a href="visualizer/mo/">Mo のアルゴリズム</a><p>区間の質問をうまい順番に並べ替え、区間の端を 1 つずつ動かして、前の答えを使い回す。</p></li>
+            <li><a href="visualizer/monotone-minima/">Monotone Minima</a><p>各行の最小値の位置が、下の行ほど右にある行列では、真ん中の行の最小値を求めて上下に分けると、全部の行の最小値が O((N + M) log N) で求まる。</p></li>
         </ul>
     </section>
 </main>

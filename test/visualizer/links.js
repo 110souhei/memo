@@ -14,7 +14,7 @@ const norm = s => s.normalize('NFKC').toLowerCase().replace(/&#\d+;|&[a-z]+;|[^a
                 const real = lc ? 'https://api.github.com/repos/yosupo06/library-checker-problems/git/trees/master?recursive=1' : url;
                 const r = await fetch(real, { headers: { 'user-agent': 'Mozilla/5.0' } }); status = r.status;
                 const body = await r.text();
-                if (aoj) got = (body.match(/<H1>([^<]*)/) || [])[1] || '';
+                if (aoj) got = ((body.match(/<H1>([\s\S]*?)<\/H1>/) || [])[1] || '').replace(/<[^>]*>/g, ' ');
                 else if (lc) got = body.includes(`/${lc[1]}/info.toml`) ? title : '';
                 else got = (body.match(/<title>(.*?)<\/title>/s) || [])[1] || '';
             } catch (e) { status = e.message; }

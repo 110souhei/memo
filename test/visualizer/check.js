@@ -88,8 +88,10 @@ function checkNode(name, runs = 300) {
     for (const p of algo.presets) if (!p.text || /random|ランダム|乱数/i.test(p.name)) throw new Error(`remove the preset "${p.name}": "Random" in the page file describes the function random(), it is not a preset`);
     const brute = require(path.join(__dirname, 'brute', name + '.js'));
     const texts = algo.presets.map(p => p.text).concat(Array.from({ length: runs }, () => call('random()', () => algo.random())));
+    const results = new Set();
     texts.forEach((text, t) => {
         const label = t < algo.presets.length ? `preset "${algo.presets[t].name}"` : 'random input', steps = [];
+        let prevAt = null;
         let shape = null;
         try {
             const input = algo.parse(text), copy = structuredClone(input);
@@ -103,20 +105,25 @@ function checkNode(name, runs = 300) {
                     if (!/[。」)]$/.test(msg)) throw new Error(`the message must end with 。: ${msg}`);
                     if (/。 /.test(msg)) throw new Error(`no space after 。 in Japanese: ${msg}`);
                     if (/[\d\w)] ので/.test(msg)) throw new Error(`write なので after a number or a name, not ので: ${msg}`);
+                    if (/^(初期状態|初期化|開始)。$/.test(msg)) throw new Error(`a step that only says "${msg}" is not in the page file: remove it, or say what the first state is`);
+                    if (i > 0 && steps[i - 1] === msg && prevAt !== null && ![].concat(at).some(k => prevAt.split(',').includes(k))) throw new Error(`two steps in a row say the same thing: one step may have several keys in \`at\`, e.g. ['a', 'b'] (${msg})`);
                     shape = checkViews(structuredClone(views), shape);
                     collect(views, seen);
                     if (t < algo.presets.length && algo.presets[t].pos && views[0].type !== 'graph') throw new Error('remove pos from the presets: it is only for a main view of type graph');
                     if (t < algo.presets.length && algo.presets[t].pos && algo.presets[t].pos.some(([x, y]) => !(34 <= x && x <= 686 && 34 <= y && y <= 406))) throw new Error(`preset "${algo.presets[t].name}": every pos must be inside x 34..686, y 34..406 (the graph box is 720 x 440)`);
                     if (t < algo.presets.length && algo.presets[t].pos && algo.presets[t].pos.length !== views[0].nodes.length) throw new Error('pos must have one [x, y] per node');
                 } catch (e) { throw new Error(`step ${i} ("${msg}"): ${e.message}`); }
-                steps.push(msg);
+                steps.push(msg); prevAt = [].concat(at).join(',');
                 if (steps.length > 600) throw new Error('more than 600 steps');
             }));
             const want = JSON.stringify(call('the brute force', () => brute(copy, structuredClone(result)))), got = JSON.stringify(result);
             if (want !== got) throw new Error(`wrong result ${got}, brute force says ${want}`);
+            if (t >= algo.presets.length) results.add(got);
             if (t < algo.presets.length) lens.push(steps.length);
         } catch (e) { throw new Error(`${label}\n${text}\n-> ${e.message}\n${(e.stack || '').split('\n').filter(l => l.includes('algo.js')).slice(0, 2).join('\n')}`); }
     });
+    // run と愚直解が同じように間違えて (答えが 0 や [] のまま) 通るのを防ぐ
+    if (runs >= 20 && results.size === 1) throw new Error(`run() returns the same result ${[...results][0]} for every random input: it must return the answer described under "Result"`);
     for (const bad of ['', 'x y z', '0', '-1 -1', '99 99', '3 1\n0 9 9 9']) {
         try { call('parse() or run()', () => algo.run(algo.parse(bad), () => { })); } catch (e) { if (!/[぀-ヿ一-鿿]/.test(e.message)) throw new Error(`bad input ${JSON.stringify(bad)} gives a non-Japanese error: ${e.message}`); }
     }

@@ -47,7 +47,7 @@ For edges, lines and links: 'use' solid dark, 'alt' dashed dark, 'skip' dotted g
   A node may have `pos: [x, y]` (0..720, 0..440), its initial place when the preset has no pos. label defaults to the vertex number; sub is a small text of at most 6 characters inside the circle; edge label is e.g. the weight. At most 20 nodes.
 - { type: 'tree', name, nodes: [{ parent, label, sub, state, group, edgeLabel, edgeState }], links: [{ u, v, state, group }] }
   parent is a node index or -1 for a root (several roots are allowed); nodes may be added from step to step; children are drawn in index order; links are extra curved arrows (failure links etc.). At most 40 nodes.
-- { type: 'plane', name, points: [{ x, y, label, state, group }], lines: [{ from: [x, y], to: [x, y], state, group }], polygons: [{ points: [[x, y], ...], state, group }], circles: [{ x, y, r, state, group }] }
+- { type: 'plane', name, points: [{ x, y, label, state, group }], lines: [{ from: [x, y], to: [x, y], state, group }], polygons: [{ points: [[x, y], ...], state, group }], circles: [{ x, y, r, state, group }], fitLines } (the box fits the points, polygons and circles; lines may go outside and are cut off. Set fitLines: true when the lines must be fully visible, e.g. graphs of functions)
   Mathematical coordinates (y up), scaled automatically to all points.
 - { type: 'bars', name, values: [{ v, label, state, group }], boxes: [{ from, to, height, state, group, label }] }
   v >= 0; a box covers the bars from..to (inclusive) up to the given height.

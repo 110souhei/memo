@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Merge Sort Tree ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Merge Sort Tree</h1>
+    <p>セグメント木の各頂点に、その区間の値をソートした列を持たせる。区間の中で x 未満の値の個数が、O(log² N) で数えられる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>セグメント木の各頂点に、受け持つ区間の値を小さい順に並べた列を持たせたものを Merge Sort Tree という。各頂点の列は、2 つの子の列をマージ (マージソートの 1 段) すれば作れる。どの段も合わせて N 個なので、全体の大きさは O(N log N) である。</p>
+<p>区間 [l, r) の中で x 未満の値の個数は、区間をセグメント木の O(log N) 個の頂点に分け、それぞれの列で二分探索した個数を足せばよい。</p>
+    <p>計算量: 前計算 O(N log N)、問い合わせ O(log² N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-active" aria-hidden="true"></span>いま作った頂点</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いま見ている頂点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>二分探索に使った頂点</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>数える区間</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="build">葉は 1 個の値。各頂点は 2 つの子の列をマージした列を持つ</span><span class="line" data-key="query">count(l, r, x): 根から下る</span><span class="line" data-key="out" style="--indent: 4">区間の外なら 0</span><span class="line" data-key="in" style="--indent: 4">区間に全部入るなら: 持っている列を二分探索して、x 未満の個数</span><span class="line" data-key="part" style="--indent: 4">一部だけ重なるなら: 2 つの子の答えの和</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>マージ</code></dt>
+        <dd>2 つのソート済みの列を、小さい順に 1 つの列にまとめること。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/static_range_frequency" target="_blank" rel="noopener">Library Checker - Static Range Frequency</a><span class="note">x 以下と x 未満の個数の差</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/range_kth_smallest" target="_blank" rel="noopener">Library Checker - Range Kth Smallest</a><span class="note">答えを二分探索する</span></li>
+        <li><a href="https://atcoder.jp/contests/abc339/tasks/abc339_g" target="_blank" rel="noopener">ABC339 G - Smaller Sum</a><span class="note">列の累積和も持たせる</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

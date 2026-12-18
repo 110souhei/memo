@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>中国剰余定理 (CRT) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>中国剰余定理 (CRT)</h1>
+    <p>「x を m_i で割った余りが r_i」をいくつも満たす x を、2 つずつ拡張ユークリッドの互除法でまとめて求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>x ≡ r_1 (mod m_1), x ≡ r_2 (mod m_2), ... をすべて満たす x を求める。解があれば、それは x ≡ r (mod lcm(m_1, m_2, ...)) という 1 つの式にまとまる。これを中国剰余定理という。</p>
+<p>いまの解 x ≡ r (mod m) と次の式 x ≡ r_i (mod m_i) をまとめる。x = r + m t とおくと、m t ≡ r_i - r (mod m_i) を解けばよい。g = gcd(m, m_i) とすると、r_i - r が g で割り切れなければ解はない。割り切れれば、t ≡ (r_i - r)/g × (m/g の逆数) (mod m_i/g) で、逆数は拡張ユークリッドの互除法で求まる。新しい解は x ≡ r + m t (mod lcm(m, m_i))。</p>
+    <p>計算量: 式 1 つにつき O(log m)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-done" aria-hidden="true"></span>いままでの式を全部満たす数</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いまの式</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>まとめ終えた式</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">x ≡ 0 (mod 1) から始める</span><span class="line" data-key="gcd">各式 x ≡ r_i (mod m_i): g ← gcd(m, m_i) (拡張ユークリッドの互除法で m/g の逆数も求める)</span><span class="line" data-key="none" style="--indent: 4">r_i - r が g で割り切れなければ: 解なし</span><span class="line" data-key="merge" style="--indent: 4">t ← (r_i - r)/g × (m/g の逆数) mod (m_i/g), r ← r + m t, m ← lcm(m, m_i)</span><span class="line" data-key="end">x ≡ r (mod m) が全部の式の解</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>x ≡ r (mod m)</code></dt>
+        <dd>x を m で割った余りが r であること。</dd>
+        <dt><code>lcm</code></dt>
+        <dd>最小公倍数。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc193/tasks/abc193_e" target="_blank" rel="noopener">ABC193 E - Oversleeping</a><span class="note">時刻の範囲ごとに CRT</span></li>
+        <li><a href="https://atcoder.jp/contests/abc186/tasks/abc186_e" target="_blank" rel="noopener">ABC186 E - Throne</a><span class="note">拡張ユークリッドの互除法で一次合同式を解く</span></li>
+        <li><a href="https://yukicoder.me/problems/no/187" target="_blank" rel="noopener">yukicoder - No.187 中華風 (Hard)</a><span class="note">法が互いに素でない場合</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>
