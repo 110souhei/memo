@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2 次元ローリングハッシュ (長方形のパターン検索) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>2 次元ローリングハッシュ (長方形のパターン検索)</h1>
+    <p>各行で横に転がすハッシュを作り、その値を縦にもう一度転がしてまとめる。パターンと同じハッシュの位置が、パターンの現れる場所。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>H × W の文字の表の中で、R × C の表 (パターン) と一致する場所をすべて求める。全部の位置で文字を比べると O(HWRC)。</p>
+<p>各行で、長さ C の区間のハッシュ h = Σ s[c + k] B1^(C−1−k) を、左から 1 文字ずつ転がして求める (先頭の文字の分を引き、B1 倍して次の文字を足す)。次に各列 c で、縦に R 個並んだ行ハッシュを、同じように基数 B2 で上から転がしてまとめる。こうして全位置の R × C の長方形のハッシュが O(HW) で求まり、パターンのハッシュと比べればよい。実際は大きな素数で割った余りを使うが、このページは表が小さいので、文字を a = 1, b = 2, c = 3、B1 = 4、B2 = 4^C として割らずに計算する (4 進数で書いた数そのものなので、衝突しない)。</p>
+    <p>計算量: O(HW)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-range" aria-hidden="true"></span>いま見ている列</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>パターンが現れた長方形</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>パターンと等しいハッシュ</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="rowhash">各行で、長さ C の区間のハッシュを左から転がして求める</span><span class="line" data-key="pat">パターンも同じように、行ごとのハッシュを縦にまとめる</span><span class="line" data-key="colhash">列 c ごとに、縦に R 個並んだ行ハッシュを上から転がしてまとめる</span><span class="line" data-key="match" style="--indent: 2">パターンのハッシュと等しい位置を答えに加える</span><span class="line" data-key="end">見つかった位置が答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>ローリングハッシュ</code></dt>
+        <dd>文字列を B 進数の数とみなした値。区間をずらすとき、出ていく文字の分を引いて B 倍し、入る文字を足せば O(1) で更新できる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_14_C" target="_blank" rel="noopener">AOJ ALDS1_14_C - Pattern Search</a><span class="note">このページと同じ問題</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

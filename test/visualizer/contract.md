@@ -41,6 +41,11 @@ For edges, lines and links: 'use' solid dark, 'alt' dashed dark, 'skip' dotted g
 - Use only states that the page file mentions.
 - `parse` must return exactly the object that the page file describes; the tester passes it to another program.
 - views() must return the same views in every step, also in the first and the last one.
+- Change the variables first, then call `step`: the picture must already show what the message says (the value is written, the item is popped, the edge is marked). Never call `step` before the assignment that the message describes.
+- The message says only what happened in this step. Do not announce a result before the views contain it.
+- A blank label of a graph or tree node shows the node index. Pass '·' for a node that has nothing to show.
+- Binary trees: children are drawn in index order, so create the left child before the right child.
+- `pos` is a place on the 720 x 440 canvas, never coordinates of the input. Use a plane view for points with coordinates. Keep two nodes at least 80 apart and do not put three connected nodes on one line.
 
 ## Views (every view has `type` and a Japanese `name`)
 - { type: 'graph', name, directed, nodes: [{ label, sub, state, group }], edges: [{ u, v, label, state, group }] }

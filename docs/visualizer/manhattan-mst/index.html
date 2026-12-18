@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>マンハッタン距離の最小全域木 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>マンハッタン距離の最小全域木</h1>
+    <p>各点のまわりを 45° ずつ 8 つの扇形に分け、扇形ごとに一番近い点への辺だけを候補にする。候補は O(N) 本なので、Kruskal 法で最小全域木が求まる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>平面上の N 点を、2 点の距離をマンハッタン距離 |x_i − x_j| + |y_i − y_j| とする完全グラフとみて、最小全域木を求める。辺は N(N − 1)/2 本あるので、全部を並べると遅い。</p>
+<p>点 p のまわりを 45° ずつ 8 つの扇形に分けると、同じ扇形にある 2 点 q, r が |pq| ≤ |pr| なら |qr| ≤ |pr| になる。三角形 p, q, r で一番長い辺 pr は最小全域木に要らないので、各点からは扇形ごとに一番近い点への辺だけを考えればよい。候補は 8N 本以下になり、Kruskal 法で O(N log N)。ライブラリは、座標を (x, y), (y, x), (−x, y), (y, −x) と変えながら x + y の順に点を見て、扇形ごとに一番近い点を map で求める。</p>
+    <p>計算量: O(N log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-edge s-alt" aria-hidden="true"></span>点 p のまわりの扇形の境目</li>
+<li><span class="key k-edge s-range" aria-hidden="true"></span>候補の辺</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま見ている辺</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>最小全域木の辺</li>
+<li><span class="key k-edge s-skip" aria-hidden="true"></span>両端がもうつながっているので使わない辺</li>
+<li><span class="key k-point s-cur" aria-hidden="true"></span>扇形を調べている点 p</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="near">各点 p について、8 つの扇形ごとに一番近い点への辺を候補にする (ライブラリは走査と map で求める)</span><span class="line" data-key="sort">候補の辺を重みの小さい順に並べる</span><span class="line" data-key="kruskal">順に見て、両端がまだつながっていなければ使う (Union-Find)</span><span class="line" data-key="skip" style="--indent: 2">もうつながっていれば使わない</span><span class="line" data-key="end">使った N − 1 本が最小全域木</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>マンハッタン距離</code></dt>
+        <dd>縦と横の移動だけで測った距離 |x_i − x_j| + |y_i − y_j|。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/manhattanmst" target="_blank" rel="noopener">Library Checker - Manhattan MST</a><span class="note">このページと同じ問題</span></li>
+        <li><a href="https://atcoder.jp/contests/abc178/tasks/abc178_e" target="_blank" rel="noopener">ABC178 E - Dist Max</a><span class="note">マンハッタン距離を x + y と x − y で考える</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

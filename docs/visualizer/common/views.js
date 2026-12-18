@@ -89,6 +89,18 @@
             if (view.directed) d.head = svg(d.g, 'path', { class: 'head' });
             if (!isBlank(d.e.label)) d.label = svg(d.g, 'text', { class: 'elabel' }, d.e.label);
         }
+        // 辺が別の頂点の裏を通るとき、その頂点をよけるのに要る曲がり具合 (左右のうち小さい方)
+        const detour = (a, b, u, v) => {
+            const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1, need = [0, 0];
+            ctx.pos.forEach((p, i) => {
+                const t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len / len, h = ((p[1] - a[1]) * dx - (p[0] - a[0]) * dy) / len;
+                if (i === u || i === v || t <= 0 || t >= 1 || Math.abs(h) >= r) return;
+                const w = Math.max(2 * t * (1 - t), 0.3);
+                need[0] = Math.max(need[0], (r + 10 + h) / w);
+                need[1] = Math.max(need[1], (r + 10 - h) / w);
+            });
+            return need[0] <= need[1] ? need[0] : -need[1];
+        };
         const place = () => edges.forEach(({ e, g, bend, shaft, head, label }) => {
             const a = ctx.pos[e.u], b = ctx.pos[e.v];
             if (e.u === e.v) {
@@ -99,7 +111,7 @@
                 if (label) label.setAttribute('y', -r - 40);
                 return;
             }
-            const c = curve(a, b, r, bend, view.directed);
+            const c = curve(a, b, r, bend + detour(a, b, e.u, e.v), view.directed);
             shaft.setAttribute('d', c.shaft);
             if (head) head.setAttribute('d', c.head);
             if (label) { label.setAttribute('x', c.mid[0]); label.setAttribute('y', c.mid[1] + 5); }

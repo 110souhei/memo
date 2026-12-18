@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>三分探索 (整数の凸関数の最小値) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>三分探索 (整数の凸関数の最小値)</h1>
+    <p>区間を 3 つに分ける 2 点 m1 &lt; m2 の値を比べ、最小がないとわかった端の 1/3 を捨てる。区間が小さくなったら残りを全部調べる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>凸な関数 f (隣どうしの差 f(x + 1) − f(x) が増えていく、つまり谷が 1 つの形) の、整数区間 [lo, hi] での最小値を、f を O(log N) 回だけ呼んで求める。</p>
+<p>区間を 3 等分する 2 点 m1 &lt; m2 をとる。f(m1) &gt; f(m2) なら、凸なので m1 より左に最小はない (左端から m1 までを捨てる)。f(m1) ≤ f(m2) なら、最小の値は m2 より左にもある (m2 から右端までを捨てる)。1 回で区間が 2/3 になるので O(log N) 回で済む。区間が 3 点以下になったら全部調べる。差 f(x + 1) − f(x) の符号を二分探索しても同じことができる。実数の場合は黄金分割探索で f を呼ぶ回数を減らせる。</p>
+    <p>計算量: O(log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-bar s-cur" aria-hidden="true"></span>m1 と m2</li>
+<li><span class="key k-bar s-off" aria-hidden="true"></span>捨てた部分</li>
+<li><span class="key k-bar s-done" aria-hidden="true"></span>最小値</li>
+<li><span class="key k-box s-range" aria-hidden="true"></span>いまの区間</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="loop">hi − lo ≥ 3 の間: m1 = lo + ⌊(hi − lo) / 3⌋、m2 = hi − ⌊(hi − lo) / 3⌋</span><span class="line" data-key="left" style="--indent: 2">f(m1) &gt; f(m2) なら lo = m1 + 1</span><span class="line" data-key="right" style="--indent: 2">そうでなければ hi = m2 − 1</span><span class="line" data-key="check">残りの区間を全部調べて最小値を答える</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc279/tasks/abc279_d" target="_blank" rel="noopener">ABC279 D - Freefall</a><span class="note">凸関数の最小値 (整数で三分探索する)</span></li>
+        <li><a href="https://atcoder.jp/contests/arc054/tasks/arc054_b" target="_blank" rel="noopener">ARC054 B - ムーアの法則</a><span class="note">実数で三分探索する</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>両端優先度付きキュー (区間ヒープ) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>両端優先度付きキュー (区間ヒープ)</h1>
+    <p>値を 2 個ずつ組にして、組を区間 [lo, hi] とみなした二分ヒープに並べる。親の区間が子の区間を含むので、根の組が最小と最大になる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>値の追加、最小値の取り出し、最大値の取り出しのすべてを O(log N) で行う。</p>
+<p>配列を 2 個ずつの組 (lo, hi) (lo ≤ hi) に分け、組を完全二分木に並べる。最後の組だけは 1 個でもよい。どの組も、親の区間 [lo, hi] に含まれるようにする (区間ヒープ)。すると lo だけを見れば最小ヒープ、hi だけを見れば最大ヒープになっていて、根の lo が最小、根の hi が最大。追加は最後の組に入れて、親の lo より小さければ lo の側を、親の hi より大きければ hi の側を上へ交換していく。取り出しは、最後の値を根に移して、lo (または hi) の側を下へ交換していく。</p>
+    <p>計算量: 追加・取り出しとも O(log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-cur" aria-hidden="true"></span>いま見ている組</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>値が変わった組</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>値が変わった位置</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="push">push(x): 最後の組に x を入れる。組の中で lo &gt; hi なら入れ替える</span><span class="line" data-key="upmin" style="--indent: 2">親の lo より小さい間、親の lo と交換して上る</span><span class="line" data-key="upmax" style="--indent: 2">親の hi より大きい間、親の hi と交換して上る</span><span class="line" data-key="popmin">popmin: 根の lo を取り出し、最後の値を根の lo に置く</span><span class="line" data-key="downmin" style="--indent: 2">子の lo の小さい方より大きい間、交換して下りる (組の中で lo &gt; hi なら入れ替える)</span><span class="line" data-key="popmax">popmax: 根の hi を取り出し、最後の値を根の hi に置く</span><span class="line" data-key="downmax" style="--indent: 2">子の hi の大きい方より小さい間、交換して下りる (組の中で lo &gt; hi なら入れ替える)</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>区間ヒープ</code></dt>
+        <dd>各頂点が区間 [lo, hi] を持ち、親の区間が子の区間を含むように並べた二分木。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/double_ended_priority_queue" target="_blank" rel="noopener">Library Checker - Double-Ended Priority Queue</a><span class="note">このページと同じ操作</span></li>
+        <li><a href="https://atcoder.jp/contests/arc147/tasks/arc147_a" target="_blank" rel="noopener">ARC147 A - Max Mod Min</a><span class="note">最大値と最小値をくり返し取り出す</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

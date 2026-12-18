@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Miller–Rabin 素数判定 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Miller–Rabin 素数判定</h1>
+    <p>n − 1 = d · 2^s と分け、a^d, a^(2d), ..., a^(2^(s−1) d) を調べる。n が素数なら、1 か n − 1 が決まった形で現れる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>n が素数かどうかを、試し割りより速く判定する。n が奇素数なら、1 の平方根は ±1 しかない。</p>
+<p>n − 1 = d · 2^s (d は奇数) と書く。底 a について x = a^d mod n を求め、2 乗をくり返して a^(2d), ..., a^(2^(s−1) d) を作る。n が素数なら、フェルマーの小定理から a^(n−1) = 1 で、その平方根をたどると「x = 1 から始まる」か「途中で n − 1 が出る」のどちらかになる。どちらも起きなければ n は合成数と確定する (a は証拠)。いくつかの決まった底ですべて通れば素数と判定する。このページは底 2, 3, 5, 7 を使う (n &lt; 3,215,031,751 なら正しい)。ライブラリは 64 ビット全体で正しくなる 7 個の底を使う。</p>
+    <p>計算量: O(k log n) (k は使う底の個数)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>1 または n − 1 (底が通った値)</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いま求めた値</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="small">n &lt; 2 なら素数でない。n が 2 か底なら素数、偶数なら合成数</span><span class="line" data-key="split">n − 1 = d · 2^s (d は奇数) と分ける</span><span class="line" data-key="base">底 a ごとに: x = a^d mod n</span><span class="line" data-key="pass" style="--indent: 2">x = 1 か x = n − 1 なら、この底は通る</span><span class="line" data-key="square" style="--indent: 2">そうでなければ s − 1 回まで 2 乗し、n − 1 が出れば通る</span><span class="line" data-key="fail" style="--indent: 2">最後まで n − 1 が出なければ、n は合成数</span><span class="line" data-key="prime">全部の底で通れば素数</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>証拠</code></dt>
+        <dd>n が合成数であることを示した底 a。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/primality_test" target="_blank" rel="noopener">Library Checker - Primality Test</a><span class="note">10^18 までの数の素数判定</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_1_C" target="_blank" rel="noopener">AOJ ALDS1_1_C - Prime Numbers</a><span class="note">素数の個数を数える (試し割りでも解ける)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

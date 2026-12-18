@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>オフライン動的連結性 (時間のセグメント木) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>オフライン動的連結性 (時間のセグメント木)</h1>
+    <p>辺がある時刻の区間を、時間軸のセグメント木の O(log Q) 個の頂点に載せる。根から DFS し、入るときに辺をつなぎ、出るときに取り消す。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>辺の追加・削除と「2 頂点がつながっているか」の質問が混ざった列を、先に全部受け取ってまとめて答える。Union-Find は辺の削除ができないが、直前の併合を取り消すこと (Undo) ならできる。</p>
+<p>各辺が存在する時刻の区間 [追加, 削除) を求め、時刻を葉にしたセグメント木で、その区間をちょうど覆う O(log Q) 個の頂点に辺を載せる。根から DFS して、頂点に入るときに載っている辺を Undo できる Union-Find でつなぎ、出るときに取り消す。葉 (時刻 t) に着いたときにつながっている辺は、ちょうど時刻 t にある辺なので、その時刻の質問に答えられる。</p>
+    <p>計算量: O(Q log Q log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-cur" aria-hidden="true"></span>いまいる頂点</li>
+<li><span class="key k-node s-active" aria-hidden="true"></span>DFS の途中の頂点 (載っている辺がつながっている)</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>出た頂点 (木) / 2 頂点以上のまとまり (グラフ、色で区別)</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>いまつながっている辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="build">各辺の存在する時刻の区間を、ちょうど覆う頂点に載せる</span><span class="line" data-key="enter">頂点に入る: 載っている辺を Union-Find でつなぐ</span><span class="line" data-key="query">葉 (時刻 t) に着いた: その時刻の質問に答える</span><span class="line" data-key="undo">頂点から出る: その頂点でつないだ分を取り消す</span><span class="line" data-key="end">全部の質問に答えた</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>Undo できる Union-Find</code></dt>
+        <dd>経路圧縮をせず、併合の記録をスタックに積んで、新しい順に取り消せるようにした Union-Find。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/dynamic_graph_vertex_add_component_sum" target="_blank" rel="noopener">Library Checker - Dynamic Graph Vertex Add Component Sum</a><span class="note">頂点の値の和も答える</span></li>
+        <li><a href="https://atcoder.jp/contests/abc264/tasks/abc264_e" target="_blank" rel="noopener">ABC264 E - Blackout 2</a><span class="note">削除だけなら、逆から追加すればよい</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

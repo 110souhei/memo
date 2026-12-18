@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>区間ふるい (エラトステネスの区間版) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>区間ふるい (エラトステネスの区間版)</h1>
+    <p>√R までの素数を普通のふるいで求め、その倍数を区間 [L, R) から消す。残った数が区間の素数になる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>L, R が大きくても R − L が小さければ、区間 [L, R) の素数を全部求められる。区間の合成数 n は √n 以下 (つまり √R 以下) の素因数を持つので、√R までの素数の倍数を区間から消せば、残りが素数になる。</p>
+<p>まず √R までの素数を普通のエラトステネスのふるいで求める。素数 p ごとに、区間の中の p の倍数のうち p^2 以上のもの (max(p^2, L 以上で最小の p の倍数) から p おき) を消す。p^2 より小さい倍数は、もっと小さい素因数で消えているので、始める位置はそこでよい。区間の長さ分の配列だけで済むので、R が 10^12 でも R − L が 10^6 程度なら動く。</p>
+    <p>計算量: O(√R log log R + (R − L) log log R)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-off" aria-hidden="true"></span>消した数</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま消した数</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>素数 / 使い終えた素数</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いま使っている素数</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="small">√(R − 1) 以下の素数を、普通のふるいで求める</span><span class="line" data-key="mark">素数 p ごとに: max(p^2, L 以上で最小の p の倍数) から p おきに、区間の数を消す</span><span class="line" data-key="end">消されずに残った数が素数</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc227/tasks/abc227_g" target="_blank" rel="noopener">ABC227 G - Divisors of Binomial Coefficient</a><span class="note">N − K + 1 から N までの数を、区間ふるいで素因数分解する</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

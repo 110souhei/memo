@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>耳の切り落とし (多角形の三角形分割) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>耳の切り落とし (多角形の三角形分割)</h1>
+    <p>多角形の「耳」を見つけて三角形として切り落とすことを、三角形が 1 つになるまでくり返す。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>辺どうしが交わらない多角形 (単純多角形) を、頂点どうしを結ぶ対角線で N − 2 個の三角形に分ける。</p>
+<p>頂点 v が耳であるとは、v で内側へ凸に曲がり (反時計回りなら左に曲がり)、三角形 (前の頂点, v, 次の頂点) の中や周の上に、ほかの頂点がないことをいう。4 頂点以上の単純多角形には必ず耳が 2 つ以上ある (2 つの耳の定理)。耳を切り落としても単純多角形のままなので、くり返せば三角形に分けられる。</p>
+    <p>計算量: O(N^3) (このページの素直な形。耳の候補を持ち回ると O(N^2))</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-polygon s-done" aria-hidden="true"></span>切り落とした三角形 (色は順番)</li>
+<li><span class="key k-polygon s-range" aria-hidden="true"></span>調べている三角形</li>
+<li><span class="key k-point s-cur" aria-hidden="true"></span>調べている頂点 v</li>
+<li><span class="key k-point s-active" aria-hidden="true"></span>三角形の中にある頂点</li>
+<li><span class="key k-point s-off" aria-hidden="true"></span>取り除いた頂点</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="orient">頂点が反時計回りに並ぶようにそろえる</span><span class="line" data-key="scan">残っている頂点 v を順に見て、耳かどうか調べる</span><span class="line" data-key="convex" style="--indent: 2">前 → v → 次 が左に曲がる (内側へ凸) か</span><span class="line" data-key="inside" style="--indent: 2">三角形 (前, v, 次) の中や周の上に、ほかの頂点がないか</span><span class="line" data-key="clip">耳なら三角形 (前, v, 次) を答えに加え、v を取り除く</span><span class="line" data-key="end">残った 3 頂点が最後の三角形</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>単純多角形</code></dt>
+        <dd>となり合う辺以外の辺どうしが交わらない (触れもしない) 多角形。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_3_A" target="_blank" rel="noopener">AOJ CGL_3_A - Area</a><span class="note">多角形の面積 (三角形に分けて足してもよい)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

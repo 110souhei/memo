@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ラグランジュ補間 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>ラグランジュ補間</h1>
+    <p>点 (x_i, y_i) を通る多項式を、「x_i で 1、ほかの点で 0」になる基底 L_i(x) を使って Σ y_i L_i(x) と表す。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>x 座標が相異なる N 点 (x_i, y_i) を通る N − 1 次以下の多項式 P はただ 1 つ。P の別の点 X での値を求める。</p>
+<p>L_i(x) = Π_{j ≠ i} (x − x_j) / (x_i − x_j) とすると、L_i(x_i) = 1 で、ほかの点 x_j では 0 になる。よって P(x) = Σ y_i L_i(x) は全部の点を通る。X を代入すると、1 項あたり O(N)、全体で O(N^2)。x が 0, 1, ..., N のように並んでいれば、分母が階乗になり、分子も前後からの積で求まるので O(N)。答えが n の多項式になる数え上げで、小さい n の値から大きい n の値を求めるのに使う。</p>
+    <p>計算量: O(N^2) (x が 0, 1, ..., N のときは O(N))</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-point s-done" aria-hidden="true"></span>与えられた点</li>
+<li><span class="key k-point s-cur" aria-hidden="true"></span>いまの項の点 (x_i, y_i)</li>
+<li><span class="key k-point s-active" aria-hidden="true"></span>求める点 (X, P(X))</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>足し終えた項までの和のグラフ</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>いまの項 y_i L_i(x) のグラフ</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いまの項</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="basis">各 i について L_i(X) = Π_{j ≠ i} (X − x_j) / (x_i − x_j) を求める</span><span class="line" data-key="sum" style="--indent: 2">答えに y_i × L_i(X) を足す</span><span class="line" data-key="end">P(X) = Σ y_i L_i(X)</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>基底</code></dt>
+        <dd>L_i(x) のように、1 つの点だけで 1 になり、ほかの点で 0 になる多項式。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc208/tasks/abc208_f" target="_blank" rel="noopener">ABC208 F - Cumulative Sum</a><span class="note">答えが n の多項式になるので、小さい n で求めて補間する</span></li>
+        <li><a href="https://atcoder.jp/contests/arc033/tasks/arc033_4" target="_blank" rel="noopener">ARC033 D - 見たことのない多項式</a><span class="note">x = 0, 1, ..., N の値から x = T の値を求める</span></li>
+        <li><a href="https://atcoder.jp/contests/abc137/tasks/abc137_f" target="_blank" rel="noopener">ABC137 F - Polynomial Construction</a><span class="note">係数を求める (p で割った余り)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

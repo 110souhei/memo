@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gomory–Hu 木 (Gusfield の方法) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Gomory–Hu 木 (Gusfield の方法)</h1>
+    <p>最大流を N − 1 回流して木を作る。どの 2 頂点の最小カットも、木の道にある辺の重みの最小値になる。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>重みつき無向グラフの、すべての 2 頂点 u, v の最小カット (u と v を分けるのに切る辺の重みの和の最小値 = u から v への最大流) を、N − 1 本の辺の木 1 つで表せる。木の u-v の道にある辺の重みの最小値が、元のグラフの u-v 最小カットになる。</p>
+<p>Gusfield の方法では、最初に全頂点の親を 0 にする。s = 1, 2, ..., N − 1 の順に、s と親 t = par[s] の最小カットを最大流で求め、木の辺 (s, t) の重みにする。s より後の頂点 v で、親が t で、カットの s の側にあるものは、親を s に付け替える。グラフを縮めずに済むので、実装が簡単になる。</p>
+    <p>計算量: O(N × 最大流)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-active" aria-hidden="true"></span>カットで s の側にある頂点</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>s</li>
+<li><span class="key k-node s-range" aria-hidden="true"></span>t</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>カットで切られる辺</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>木の辺が決まった頂点</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>決まった木の辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">全頂点の親を 0 にする</span><span class="line" data-key="flow">s = 1..N−1: s と t = par[s] の最小カット (最大流) を求め、木の辺 (s, t) の重みにする</span><span class="line" data-key="side" style="--indent: 2">カットで s の側にある頂点の集合 X を求める (残余グラフで s から行ける頂点)</span><span class="line" data-key="move" style="--indent: 2">v &gt; s で par[v] = t かつ v ∈ X なら、par[v] = s にする</span><span class="line" data-key="end">できた木の道の最小値が、各 2 頂点の最小カット</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>最小カット</code></dt>
+        <dd>頂点を 2 つに分けて u と v を別々にするとき、間にある辺の重みの和の最小値。最大流の値に等しい。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/awtf2026algo/tasks/awtf2026algo_a" target="_blank" rel="noopener">AWTF 2026 A - Min Cut of Graph of Min Weight</a><span class="note">木の道の最小値を容量にした完全グラフで、全頂点対の最小カットの和を求める</span></li>
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_6_A" target="_blank" rel="noopener">AOJ GRL_6_A - Maximum Flow</a><span class="note">1 組の最大流 (このページで N − 1 回求めるもの)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>最小シュタイナー木 (Dreyfus–Wagner の DP) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>最小シュタイナー木 (Dreyfus–Wagner の DP)</h1>
+    <p>dp[S][v] =「ターミナルの集合 S と頂点 v を全部つなぐ木の最小の重み」を、S の小さい順に「2 つの木を v で合わせる」と「辺で v を動かす (Dijkstra 法)」で求める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>重みつき無向グラフと K 個のターミナル (つなぎたい頂点) があるとき、ターミナルを全部つなぐ木 (ほかの頂点は通っても通らなくてもよい) の重みの最小値を求める。K が小さいときは DP で解ける。</p>
+<p>dp[S][v] を、ターミナルの集合 S と頂点 v をすべて含む木の重みの最小値とする。そういう木は、v で枝分かれするなら S を 2 つに分けた木 2 本を v で合わせたもの、そうでなければ v から辺を 1 本たどった頂点 u の木に辺を足したものになる。前者は部分集合の列挙で、後者は dp[S][·] を初期値とした Dijkstra 法で求まる。答えは dp[全部][v] の最小値。</p>
+    <p>計算量: O(3^K N + 2^K (N + M) log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-done" aria-hidden="true"></span>ターミナル</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いまの S に入るターミナル</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま求めた行</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">ターミナル t 1 個だけの S: dp[S][t] = 0</span><span class="line" data-key="merge">S を 2 つに分けて v で合わせる: dp[S][v] = min(dp[T][v] + dp[S − T][v])</span><span class="line" data-key="dijkstra">dp[S][·] を初期値に Dijkstra 法: dp[S][v] = min(dp[S][u] + w(u, v))</span><span class="line" data-key="end">dp[全部][v] の最小値が答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>ターミナル</code></dt>
+        <dd>必ずつなぐ頂点。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/minimum_steiner_tree" target="_blank" rel="noopener">Library Checker - Minimum Steiner Tree</a><span class="note">このページと同じ問題 (使う辺も答える)</span></li>
+        <li><a href="https://atcoder.jp/contests/abc364/tasks/abc364_g" target="_blank" rel="noopener">ABC364 G - Last Major City</a><span class="note">ターミナルを 1 つずつ増やしながら答える</span></li>
+        <li><a href="https://atcoder.jp/contests/abc395/tasks/abc395_g" target="_blank" rel="noopener">ABC395 G - Minimum Steiner Tree 2</a><span class="note">ターミナルが 2 個増える質問に答える</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -47,7 +47,7 @@ function sourceUrl(source, name) { // name: lib/ ブランチの名前 (原稿�
 
 // 各ページのデータを構築
 const pages = pageFiles.map(file => {
-    const content = fs.readFileSync(path.join(PAGE_DIR, file), 'utf8');
+    const content = fs.readFileSync(path.join(PAGE_DIR, file), 'utf8').replace(/\r\n/g, '\n');
     const name = path.basename(file, '.md');
 
     // ヘッダーとセクション分割
@@ -70,6 +70,10 @@ const pages = pageFiles.map(file => {
             sections[current].push(l);
         }
     });
+
+    // 読めなかった原稿から空のページを作らない
+    for (const k of ['title', 'lead', 'source', 'complexity']) if (!meta[k]) throw new Error(`${file}: ${k} がない`);
+    for (const k of ['定義', '疑似コード', '凡例', '問題']) if (!(sections[k] || []).some(l => l.trim())) throw new Error(`${file}: 「${k}」が空`);
 
     // 定義（パラグラフ）
     const defParagraphs = (sections['定義'] || [])

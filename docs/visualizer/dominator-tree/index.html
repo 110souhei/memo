@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>支配木 (Lengauer–Tarjan 法) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>支配木 (Lengauer–Tarjan 法)</h1>
+    <p>DFS の番号を使って「準支配点」を番号の大きい頂点から求め、そこから直接支配点 (支配木の親) を決める。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>有向グラフと始点 r があるとき、r から v へのどの道も通る頂点を v の支配点という。v 以外の支配点のうち、v に一番近いもの (直接支配点 idom(v)) を親にすると、r を根とする木 (支配木) になる。</p>
+<p>DFS で行きがけ順の番号をつけ、番号で頂点を比べる。w の準支配点 sdom(w) は、「途中の頂点がすべて w より大きい道で w に来られる頂点」のうち一番小さいもの。w に入る辺 v → w について、v &lt; w なら v が候補、v &gt; w なら v の DFS 木での祖先 u (u &gt; w) の sdom(u) が候補になる。sdom を番号の大きい順に求めたあと、木の道 sdom(w) → w の上 (sdom(w) を除く) で sdom が最小の頂点 u をとると、sdom(u) = sdom(w) なら idom(w) = sdom(w)、そうでなければ idom(w) = idom(u) になる。ライブラリは祖先の最小値を経路圧縮つきの森で求めて O(M log N) にする。</p>
+    <p>計算量: O(M log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-done" aria-hidden="true"></span>idom が決まった頂点</li>
+<li><span class="key k-node s-cur" aria-hidden="true"></span>いま調べている頂点 w</li>
+<li><span class="key k-node s-range" aria-hidden="true"></span>候補の頂点 / 木の道の頂点</li>
+<li><span class="key k-node s-off" aria-hidden="true"></span>始点から行けない頂点</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>DFS 木の辺</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>w に入る辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="dfs">始点から DFS し、行きがけ順の番号と DFS 木の親を決める</span><span class="line" data-key="semi">番号の大きい頂点 w から順に: 入る辺 v → w ごとに候補を出し、最小を sdom(w) にする</span><span class="line" data-key="idom">番号の小さい頂点 w から順に: 木の道 sdom(w) → w (sdom(w) を除く) で sdom が最小の u をとる</span><span class="line" data-key="same" style="--indent: 2">sdom(u) = sdom(w) なら idom(w) = sdom(w)</span><span class="line" data-key="other" style="--indent: 2">そうでなければ idom(w) = idom(u)</span><span class="line" data-key="end">idom を親にすると支配木</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>準支配点 sdom(w)</code></dt>
+        <dd>w より大きい頂点だけを通って w に来られる頂点のうち、番号が最小のもの (頂点は DFS の番号で比べる)。</dd>
+        <dt><code>行きがけ順</code></dt>
+        <dd>DFS で初めて訪れた順。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/dominatortree" target="_blank" rel="noopener">Library Checker - Dominator Tree</a><span class="note">このページと同じ問題</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

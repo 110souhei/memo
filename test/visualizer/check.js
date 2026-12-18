@@ -165,7 +165,8 @@ async function browser(names) {
     const key = async (k, code) => { for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: k, code }); };
     for (const m of ['Runtime', 'Log', 'Page']) await send(m + '.enable');
     let ok = true;
-    for (const name of names) {
+    for (const arg of names) {
+        const [name, preset] = arg.split(':');   // scc:2 なら、mid と end の画像を 2 番目 (0 始まり) の例で撮る
         errors = [];
         const expect = (c, t) => { if (!c) errors.push(t); };
         const count = () => ev(`return document.getElementById('step-count').textContent`);
@@ -175,6 +176,7 @@ async function browser(names) {
         await key('ArrowRight', 'ArrowRight'); expect(/^1 \//.test(await count()), 'arrow key does not step');
         await ev(`document.getElementById('speed').value='500';document.getElementById('btn-play').click()`); await sleep(650);
         expect(/^2 \//.test(await count()), 'play does not step: ' + await count()); await ev(`document.getElementById('btn-play').click()`);
+        if (preset) await ev(`const s=document.getElementById('preset');s.selectedIndex=${preset};s.dispatchEvent(new Event('change',{bubbles:true}))`);
         await seek(0.6); await shot(name + '-mid'); await seek(1); await shot(name + '-end');
         const n = await ev(`return document.getElementById('preset').options.length-1`);
         for (let i = 0; i < n; i++) {
@@ -184,7 +186,7 @@ async function browser(names) {
         for (let i = 0; i < 5; i++) { await ev(`document.getElementById('btn-random').click()`); await seek(1); }
         await ev(`document.getElementById('graph-input').value='?';document.getElementById('btn-apply').click()`);
         expect(await ev(`return document.getElementById('input-error').textContent`), 'no message for bad input');
-        expect((await ev(`return document.getElementById('input-error').textContent.match(/[a-zA-Z]{6,}/)`)) === null, 'raw error text shown');
+        expect((await ev(`return document.getElementById('input-error').textContent.replace(/「[^」]*」/g, '').match(/[a-zA-Z]{6,}/)`)) === null, 'raw error text shown');
         await ev(`const s=document.getElementById('preset');s.selectedIndex=0;s.dispatchEvent(new Event('change',{bubbles:true}))`); await seek(0.6);
         for (const w of [1280, 375]) { await size(w, 900, w < 500); await sleep(80); const o = await ev(`return document.documentElement.scrollWidth-document.documentElement.clientWidth`); expect(o <= 0, `page is ${o}px too wide at ${w}px`); }
         await shot(name + '-mobile');

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Johnson 法 (負の辺がある全点対最短路) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <h1>Johnson 法 (負の辺がある全点対最短路)</h1>
+    <p>Bellman–Ford 法で頂点ごとのポテンシャル h を求め、辺の重みを w + h(u) − h(v) ≥ 0 に付け替える。あとは各頂点から Dijkstra 法を回す。</p>
+</header>
+<section class="definition">
+    <h2>定義</h2>
+    <p>有向グラフの辺に負の重みがあっても、負の閉路がなければ、全頂点対の最短距離が定まる。Dijkstra 法は負の辺に使えないので、重みを付け替える。</p>
+<p>新しい頂点 q から全頂点へ重み 0 の辺を張り、q からの最短距離を h(v) とする (Bellman–Ford 法。負の閉路があればここで見つかる)。最短距離の性質 h(v) ≤ h(u) + w(u, v) から、w'(u, v) = w(u, v) + h(u) − h(v) は 0 以上になる。どの道でも w' の和は w の和に h(始点) − h(終点) を足しただけなので、w' での最短路は w での最短路と同じ。各頂点から w' で Dijkstra 法を回し、d(s, t) = d'(s, t) − h(s) + h(t) で戻す。</p>
+    <p>計算量: O(NM log N)</p>
+</section>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-cur" aria-hidden="true"></span>Dijkstra 法の始点</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>その始点から行ける頂点</li>
+<li><span class="key k-edge s-use" aria-hidden="true"></span>その始点からの最短路の木</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま求めた行</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="super">全頂点に h = 0 を置く (新しい頂点 q から重み 0 の辺を張ったのと同じ)</span><span class="line" data-key="bf">Bellman–Ford 法: 辺 u → v で h(v) &gt; h(u) + w なら h(v) を更新する。変わらなくなるまでくり返す</span><span class="line" data-key="neg">N 回目でも変わるなら、負の閉路がある</span><span class="line" data-key="reweight">辺の重みを w' = w + h(u) − h(v) (≥ 0) に付け替える</span><span class="line" data-key="dijkstra">各頂点 s から w' で Dijkstra 法を回し、d(s, t) = d'(s, t) − h(s) + h(t) とする</span><span class="line" data-key="end">全点対の最短距離が求まった</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>ポテンシャル</code></dt>
+        <dd>各頂点に置く値 h。辺の重みを w + h(u) − h(v) に付け替えても、最短路は変わらない。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_1_C" target="_blank" rel="noopener">AOJ GRL_1_C - All Pairs Shortest Path</a><span class="note">負の辺がある全点対最短路と、負の閉路の判定</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>
