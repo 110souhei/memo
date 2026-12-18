@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行に 2 本の線分 AB と CD を「ax ay bx by cx cy dx dy」の形で書く (4 組まで、-10〜10)',
+    inputHelp: '1 行に 2 本の線分 AB と CD を「ax ay bx by cx cy dx dy」の形で書く (4 組まで、-10〜10)。',
     presets: [
         {
             name: '基本の例',

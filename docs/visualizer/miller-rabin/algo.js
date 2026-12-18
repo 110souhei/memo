@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '判定する整数 n (1〜10^7)。入力は 1 行に整数だけ。',
+    inputHelp: '判定する整数 n (1〜10^7)。',
     presets: [
         { name: '素数', text: '997' },
         { name: 'カーマイケル数', text: '561' },

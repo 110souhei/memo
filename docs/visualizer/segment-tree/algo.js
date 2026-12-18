@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に数列 (8 個まで、0〜99)。2 行目から「set p x」または「min l r」の操作を 1 行ずつ。',
+    inputHelp: '1 行目に数列 (8 個まで、0〜99)。2 行目から操作を 1 行ずつ: 「set p x」は A[p] を x にする、「min l r」は A[l] から A[r-1] までの最小値。',
     presets: [
         {
             name: '基本の例',

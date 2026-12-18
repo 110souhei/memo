@@ -9,7 +9,7 @@
  */
 Viz.define({
     /** Input description in Japanese */
-    inputHelp: '1 行目に演算（and、or、xor）、2 行目に f、3 行目に g を書いてください（長さ 2, 4 か 8、値 0〜9）',
+    inputHelp: '1 行目に演算 (and、or、xor)、2 行目に f、3 行目に g (長さ 2, 4, 8、0〜9)。',
     /** Preset examples */
     presets: [
         {

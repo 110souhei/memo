@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に「変数の数 制約の数」、続けて制約「u v w」(x_v - x_u ≤ w) を 1 行ずつ (0-indexed、w は -9〜20) 。',
+    inputHelp: '1 行目に「変数の数 制約の数」、続けて制約「u v w」(x_v - x_u ≤ w) を 1 行ずつ (0-indexed、w は -9〜20)。',
     presets: [
         {
             name: '基本の例',

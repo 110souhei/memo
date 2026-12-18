@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>凸多角形どうしの距離 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>凸多角形どうしの距離</h1>
+    <p>2 つの凸多角形の距離を、「差の多角形」と原点の距離に直す。重なっていれば 0 になる。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-polygon s-active" aria-hidden="true"></span>凸多角形 P</li>
+<li><span class="key k-polygon s-range" aria-hidden="true"></span>凸多角形 Q</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いまつなぐ辺</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>P − Q の周</li>
+<li><span class="key k-point s-cur" aria-hidden="true"></span>原点</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>一番近い所への線</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いまつないだ辺</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="neg">Q を原点について反対にして、−Q を作る</span><span class="line" data-key="start">どちらも、一番下 (同じ高さなら左) の頂点から始める</span><span class="line" data-key="merge">辺の向きが先に来る方を選び、P − Q の周につなぐ</span><span class="line" data-key="inside">原点が P − Q の中にあれば、距離は 0</span><span class="line" data-key="dist">P − Q の各辺と原点の距離の最小値が答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>2 つの凸多角形 P と Q について、P の点と Q の点の距離の最小値を求める。重なっていれば 0 とする。</p>
+<p>P の点 p と Q の点 q の距離は、ベクトル p − q の長さである。そこで、p − q を全部集めた図形 P − Q (ミンコフスキー差) を考える。P − Q は、P と、Q を原点について反対にした −Q を足し合わせたもので、やはり凸多角形になる。</p>
+<p>求める距離は、P − Q と原点の距離に等しい。P と Q が重なっていれば p = q となる組があるので、原点が P − Q の中に入る。</p>
+<p>P − Q の周は、P の辺と −Q の辺を、向き (偏角) の順に並べてつないだものになる。どちらの辺も、もともと偏角の順に並んでいるので、2 つの列を併合するだけで O(N + M) で作れる。</p>
+    <p>計算量: O(N + M)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>ミンコフスキー差</code></dt>
+        <dd>2 つの図形から 1 点ずつ取った差 p − q を、全部集めた図形。</dd>
+        <dt><code>偏角</code></dt>
+        <dd>ベクトルの向きを、右向きから反時計回りに測った角度。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_2_D" target="_blank" rel="noopener">AOJ CGL_2_D - Distance</a><span class="note">線分どうしの距離。つぶれた凸多角形どうしの距離とみなせる</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

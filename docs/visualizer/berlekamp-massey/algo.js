@@ -1,6 +1,6 @@
 // docs/visualizer/berlekamp-massey/algo.js
 Viz.define({
-    inputHelp: '数列を空白区切りで (8 項まで、7 で割った余りなので 0〜6) で入力',
+    inputHelp: '数列を空白区切りで (8 項まで、7 で割った余りなので 0〜6)。',
     presets: [
         {
             name: '基本の例',

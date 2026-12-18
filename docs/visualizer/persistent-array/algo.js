@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に初期配列（長さ 2, 4, 8 で 0〜9 の整数）。それ以降は「set v i x」または「get v i」の 1 行ずつ。',
+    inputHelp: '1 行目に版 0 の配列 (長さ 2, 4, 8、0〜9)。2 行目から「set v i x」(版 v の A[i] を x にした新しい版を作る) か「get v i」(版 v の A[i]) を 1 行ずつ。',
     presets: [
         {
             name: '基本の例',

@@ -1,8 +1,7 @@
 // docs/visualizer/dominator-tree/algo.js
 
 Viz.define({
-    inputHelp:
-        '1 行目に「頂点数 辺数」、続けて有向辺「u v」を 1 行ずつ (0-indexed、自己ループ不可)。始点は 0 で、行きがけ順に番号を付ける。',
+    inputHelp: '1 行目に「頂点数 辺数」、続けて有向辺「u v」を 1 行ずつ (0-indexed)。始点は 0。',
     presets: [
         {
             name: '基本の例',

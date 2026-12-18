@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>べき級数の逆元 (ニュートン法) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>べき級数の逆元 (ニュートン法)</h1>
+    <p>f × g = 1 となる g を、正しい項の数を 1, 2, 4, 8, … と倍にしながら求める。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-done" aria-hidden="true"></span>正しいとわかっている g の項</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま求めた値</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>誤差の項</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">g = (f0 の逆元)。先頭 1 項が正しい</span><span class="line" data-key="mul">m 項が正しい間: f × g を 2m 項まで求める</span><span class="line" data-key="two" style="--indent: 2">2 − f g を求める (x^0 は 1、x^m より前は 0 になる)</span><span class="line" data-key="next" style="--indent: 2">g ← g × (2 − f g) を 2m 項まで求める。正しい項が 2m 個になる</span><span class="line" data-key="end">先頭 N 項を取り出す</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>形式的べき級数 f(x) = f0 + f1 x + f2 x^2 + … (f0 ≠ 0) について、f(x) g(x) = 1 となる g(x) の先頭 N 項を、素数 p で割った余りで求める。</p>
+<p>低い次数から 1 項ずつ決めていくと O(N^2) かかる。そこでニュートン法を使う。g が先頭 m 項まで正しいとき、f g = 1 + (x^m 以上の項) になる。この誤差を E とすると、g (2 − f g) = g (1 − E) となり、f を掛けると (1 + E)(1 − E) = 1 − E^2 で、誤差は x^(2m) 以上の項だけになる。つまり、1 回で正しい項の数が 2 倍になる。</p>
+<p>掛け算を数論変換で行えば、最後の 1 回が O(N log N) で、その前は半分ずつなので、全体でも O(N log N) で済む。対数、指数、平方根も、逆元と同じように倍々で求められる。</p>
+    <p>計算量: O(N log N)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>形式的べき級数</code></dt>
+        <dd>項が無限に続いてもよい多項式。収束は考えず、係数の列として扱う。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/inv_of_formal_power_series" target="_blank" rel="noopener">Library Checker - Inv of Formal Power Series</a><span class="note">そのまま解ける</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/log_of_formal_power_series" target="_blank" rel="noopener">Library Checker - Log of Formal Power Series</a><span class="note">f の微分 × f の逆元を積分する</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/exp_of_formal_power_series" target="_blank" rel="noopener">Library Checker - Exp of Formal Power Series</a><span class="note">同じ倍々の方法で求める</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

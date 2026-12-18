@@ -1,6 +1,6 @@
 // docs/visualizer/sparse-table-2d/algo.js
 Viz.define({
-    inputHelp: '1 行目に「H W」を書いてください (H は 1〜5、W は 1〜8) / 表は ${H} 行、1 行に ${W} 個書いてください (0〜9) / 質問は「min r1 r2 c1 c2」の形にしてください / 0 ≦ r1 < r2 ≦ ${H}、0 ≦ c1 < c2 ≦ ${W} にしてください / 質問は 1〜4 個にしてください.',
+    inputHelp: '1 行目に「H W」、続けて表を H 行、そのあと「min r1 r2 c1 c2」(行 r1〜r2-1、列 c1〜c2-1 の最小値) を 1 行ずつ。',
     presets: [
         {
             name: '基本の例',

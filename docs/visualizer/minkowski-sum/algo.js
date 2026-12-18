@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に「N M」、続けて A の頂点 N 行、B の頂点 M 行 (反時計回り)。',
+    inputHelp: '1 行目に「N M」、続けて A の頂点を N 行、B の頂点を M 行 (どちらも反時計回りの凸多角形、座標は -6〜6)。',
     presets: [
         {
             name: '基本の例',

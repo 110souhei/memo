@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に数列 (8 個まで、0〜20)。2 行目から「count l r x」(A[l] から A[r - 1] の中で x 未満の値を数える) を 1 行ずつ。',
+    inputHelp: '1 行目に数列 (8 個まで、0〜20)。2 行目から「count l r x」(A[l] から A[r-1] の中で x 未満の値の個数) を 1 行ずつ。',
     presets: [
         {
             name: '基本の例',

@@ -63,6 +63,8 @@ For edges, lines and links: 'use' solid dark, 'alt' dashed dark, 'skip' dotted g
 
 ## Helpers on Viz
 - Viz.fail(message): throws Error(message).
+- Viz.fmt(v, digits = 3): a number as text with at most `digits` decimals, no trailing zeros, never -0.
+- Viz.intLines(text, message) -> number[][]: the non-blank lines split into integers; fails with the message if something is not an integer.
 - Viz.rand(a, b): random integer, a <= x <= b. Viz.shuffle(array): new shuffled array.
 - Viz.parseGraph(text, { maxN, maxM, weighted, minW, maxW, loops }) -> { n, edges: [{ u, v, w }] }: first line "N M", then "u v" or "u v w" (0-indexed). loops (default false): allow self-loops. Defaults maxN 12, maxM 30, minW 0, maxW 99.
 - Viz.parseArray(text, { min, max, lo, hi }) -> number[]: integers separated by spaces; min..max is the allowed length (default 1..16), lo..hi the allowed value (default -99..99).

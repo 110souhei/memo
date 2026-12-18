@@ -1,6 +1,5 @@
 Viz.define({
-    inputHelp:
-        '「push x」(x 0〜99)、「popmin」「popmax」を 1 行ずつ (14 行まで)。',
+    inputHelp: '「push x」(x を入れる)、「popmin」(最小を取り出す)、「popmax」(最大を取り出す) を 1 行ずつ (x は 0〜99、14 個まで)。',
     presets: [
         {
             name: '基本の例',

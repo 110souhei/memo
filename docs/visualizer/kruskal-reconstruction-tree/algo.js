@@ -1,6 +1,6 @@
 Viz.define({
     // Input description in Japanese
-    inputHelp: '1 行目に「頂点数 辺数」、続けて辺「u v 重み」を 1 行ずつ (0-indexed、無向、9 頂点まで)',
+    inputHelp: '1 行目に「頂点数 辺数」、続けて辺「u v 重み」を 1 行ずつ (0-indexed、無向、9 頂点まで)。',
     // Presets described in documentation
     presets: [
         {

@@ -1,6 +1,6 @@
 // docs/visualizer/suffix-automaton/algo.js
 Viz.define({
-    inputHelp: '英小文字の文字列を 1 つ (8 文字まで) 入力してください。',
+    inputHelp: '英小文字の文字列を 1 つ (8 文字まで)。',
     presets: [
         { name: '基本の例', text: 'abcbc' },
         { name: '同じ文字',   text: 'aaaa' },

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>整数だけで求める行列式 (Bareiss) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>整数だけで求める行列式 (Bareiss)</h1>
+    <p>掃き出しで分数を出さず、最後まで整数のまま行列式を求める。割り算は、必ず割り切れる。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>いまのピボット</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>いま更新した成分</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>もう変わらない行</li>
+<li><span class="key k-cell s-off" aria-hidden="true"></span>もう使わない成分</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">prev = 1、符号 = 1</span><span class="line" data-key="pivot">k = 0, ..., N − 2 の順に: a[k][k] をピボットにする</span><span class="line" data-key="swap" style="--indent: 2">0 なら下の行と入れ替え、符号を反転する。全部 0 なら行列式は 0</span><span class="line" data-key="update" style="--indent: 2">右下の a[i][j] ← (a[i][j] × a[k][k] − a[i][k] × a[k][j]) ÷ prev</span><span class="line" data-key="next" style="--indent: 2">prev = a[k][k] とする</span><span class="line" data-key="end">符号 × a[N − 1][N − 1] が行列式</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>整数の N × N 行列の行列式を、余りではなく、整数の値そのものとして求める。</p>
+<p>ふつうのガウスの消去法は、行を割るので分数か小数が出る。分母を払いながら消すと、今度は数の桁が 1 段ごとに 2 倍になってしまう。</p>
+<p>Bareiss の方法は、k 段目の更新を (a[i][j] × a[k][k] − a[i][k] × a[k][j]) ÷ (1 つ前のピボット) とする。実は、k 段目の a[i][j] は、左上の k 行 k 列に i 行と j 列を加えた小さい行列の行列式 (小行列式) になっていて、この割り算はいつも割り切れる。値が小行列式のままなので、桁も増えすぎない。最後に右下に残った数が行列式になる。</p>
+<p>ピボットが 0 のときは下の行と入れ替え、符号を反転する。</p>
+    <p>計算量: O(N^3)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>小行列式</code></dt>
+        <dd>行列から同じ本数の行と列を選んで作る、小さい行列の行列式。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod" target="_blank" rel="noopener">Library Checker - Determinant of Matrix (Arbitrary Mod)</a><span class="note">割り算を避けて行列式を求める、同じ目的の問題</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/matrix_det" target="_blank" rel="noopener">Library Checker - Determinant of Matrix</a><span class="note">素数で割った余りなら、ふつうの消去法で解ける</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

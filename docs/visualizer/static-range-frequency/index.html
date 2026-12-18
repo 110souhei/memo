@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>区間の中の個数 (静的) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>区間の中の個数 (静的)</h1>
+    <p>区間 [l, r) に x が何個あるかを、値ごとに並べた「場所の表」の二分探索で答える。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-range" aria-hidden="true"></span>まだ探す範囲</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いま比べる組</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>質問に合う組</li>
+<li><span class="key k-bar s-range" aria-hidden="true"></span>質問の区間</li>
+<li><span class="key k-bar s-active" aria-hidden="true"></span>区間の中で x に等しい要素</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="sort">(値, 場所) の組を全部作り、小さい順に並べる</span><span class="line" data-key="left">質問 (l, r, x): (x, l) 以上の最初の位置 L を二分探索で求める</span><span class="line" data-key="right" style="--indent: 2">(x, r) 以上の最初の位置 R を二分探索で求める</span><span class="line" data-key="count" style="--indent: 2">R − L が答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>変化しない数列 a について、「区間 [l, r) に値 x が何個あるか」という質問に答える。</p>
+<p>(値, 場所) の組を全部作って並べると、同じ値がひとかたまりになり、その中では場所が小さい順に並ぶ。値が x で場所が l 以上 r 未満のものは、ひと続きの範囲になる。</p>
+<p>その範囲の左端は (x, l) 以上の最初の組、右端は (x, r) 以上の最初の組なので、どちらも二分探索で見つかる。個数は右端 − 左端になる。値に上限を設けなくてよく、数列 1 本の配列だけで済む。</p>
+    <p>計算量: 構築 O(N log N)、質問 O(log N)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>二分探索</code></dt>
+        <dd>並んだ列の真ん中と比べて、探す範囲を半分にしていく方法。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/static_range_frequency" target="_blank" rel="noopener">Library Checker - Static Range Frequency</a><span class="note">そのまま解ける</span></li>
+        <li><a href="https://atcoder.jp/contests/abc248/tasks/abc248_d" target="_blank" rel="noopener">ABC248 D - Range Count Query</a><span class="note">そのまま解ける</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

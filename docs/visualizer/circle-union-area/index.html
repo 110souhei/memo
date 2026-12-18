@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>円の和集合の面積 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>円の和集合の面積</h1>
+    <p>いくつかの円を重ねた図形の面積を、外側に見えている弧だけを 1 周分ずつ足して、正確に求める。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-point s-cur" aria-hidden="true"></span>いまの円の中心</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>隠れていない弧</li>
+<li><span class="key k-edge s-off" aria-hidden="true"></span>隠れている弧</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いま足す弧</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま足した行</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="contain">ほかの円に入っている円を捨てる</span><span class="line" data-key="each">残った円ごとに:</span><span class="line" data-key="cover" style="--indent: 2">ほかの円に隠れる角度の範囲を集めて、合わせる</span><span class="line" data-key="arc" style="--indent: 2">隠れていない弧ごとに、(x dy − y dx) / 2 の値を足す</span><span class="line" data-key="end">合計が答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>いくつかの円の少なくとも 1 つに入っている部分の面積を求める。重なった部分は 1 回だけ数える。</p>
+<p>まず、ほかの円にすっぽり入る円を捨てる。同じ円が 2 つあれば 1 つだけ残す。</p>
+<p>残った円それぞれについて、ほかの円に隠れる角度の範囲を求める。中心間の距離を d とすると、隠れる範囲は、相手の中心の方向を真ん中に、左右へ acos((r^2 + d^2 − R^2) / (2 r d)) ずつになる (余弦定理)。範囲を並べて合わせれば、隠れていない弧がわかる。</p>
+<p>和集合の境界は、隠れていない弧をつないだものになる。グリーンの定理から、境界に沿った (x dy − y dx) / 2 の合計が面積になるので、弧ごとの値を式で求めて足せばよい。中心 (x, y)、半径 r の円の角度 a から b の弧では r^2 (b − a) + r x (sin b − sin a) − r y (cos b − cos a) の半分になる。穴が空いていても、穴の周りは逆向きに回るので、自然に引かれる。</p>
+    <p>計算量: O(N^2 log N)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>グリーンの定理</code></dt>
+        <dd>図形の面積を、境界に沿った足し算で求められることを表す定理。</dd>
+        <dt><code>弧</code></dt>
+        <dd>円周の一部分。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_7_I" target="_blank" rel="noopener">AOJ CGL_7_I - Area of Intersection between Two Circles</a><span class="note">円 2 つなら、面積の合計から和集合の面積を引くと求まる</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

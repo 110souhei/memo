@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に数列（1〜9 の整数、12 個まで）。2 行目以降に「count l r」。l < r, 0 ≦ l < r ≦ ${N}。',
+    inputHelp: '1 行目に数列 (12 個まで、1〜9)。2 行目から「count l r」を 1 行ずつ (A[l] から A[r-1] の中の違う値の個数)。',
     presets: [
         {
             name: '基本の例',

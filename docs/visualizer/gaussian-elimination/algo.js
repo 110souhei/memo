@@ -23,7 +23,7 @@ function str(a) {
 
 // ---------- visualization definition ----------
 Viz.define({
-    inputHelp: '1 行目に式の数 N (1〜4) を、続いて N 行に N+1 個の整数 (-9〜9) を書く。',
+    inputHelp: '1 行目に式と変数の数 N (4 まで)、続けて 1 行に 1 つの式の係数と右辺を書く (-9〜9 の整数)。',
     presets: [
         {
             name: '解が 1 つ',

@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に a[1]〜a[N]、2 行目に b[1]〜b[N] (0〜5 の整数、2〜12 個)',
+    inputHelp: '1 行目に a[1]〜a[N]、2 行目に b[1]〜b[N] (0〜5 の整数、2〜12 個)。',
     presets: [
         {
             name: '基本の例',

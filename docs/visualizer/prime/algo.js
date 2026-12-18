@@ -1,7 +1,7 @@
 // docs/visualizer/prime/algo.js
 
 Viz.define({
-    inputHelp: '整数 N (2〜120) を 1 行で書いてください',
+    inputHelp: '整数 N を 1 つ書く (2〜120)。N 以下の素数を全部求める。',
     presets: [
         { name: '50 まで', text: '50' },
         { name: '100 まで', text: '100' },

@@ -1,6 +1,6 @@
 Viz.define({
     // 1 行目に「push x」「pop」「min」を 1 行ずつ (0-indexed)
-    inputHelp: '操作は 1 行ずつ「push x」「pop」「min」と入力します。x は 0〜99 の整数です。',
+    inputHelp: '操作を 1 行ずつ: 「push x」は末尾に x (0〜99) を追加、「pop」は先頭を取り出す、「min」は全体の最小値。',
     presets: [
         {
             name: '基本の例',

@@ -1,7 +1,7 @@
 // ドキュメント：docs/visualizer/linear-sieve/algo.js
 
 Viz.define({
-    inputHelp: '整数 N を 1 つ書く (2〜60)',
+    inputHelp: '整数 N を 1 つ書く (2〜60)。',
     presets: [
         { name: '30 まで', text: '30' },
         { name: '50 まで', text: '50' },

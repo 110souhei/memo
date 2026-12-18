@@ -49,5 +49,6 @@ for n in names:
     ok, tries, out = make(n, '--force' in sys.argv)
     print(f'[{tries} repairs] {out[:700]}', flush=True)
     if ok: good.append(n)
+run('node', 'test/visualizer/help.js', *names)
 print(run('node', 'test/visualizer/build.js')[1], flush=True)
 if good: print(run('node', 'test/visualizer/check.js', '--browser', *good)[1], flush=True)

@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '「set p x」→A[p] を x にする、または「prod l r」→A[l]〜A[r-1] の和を求める。p は 0〜15、x は 0〜9、l, r は 0〜16。',
+    inputHelp: '「set p x」(A[p] を x にする) か「prod l r」(A[l]〜A[r-1] の和) を 1 行ずつ (N = 16、はじめは全部 0、10 個まで)。',
     presets: [
         {
             name: '基本の例',

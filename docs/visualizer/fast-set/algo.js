@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '「insert x」「erase x」「next x」「prev x」を 1 行ずつ (x は 0〜47、14 行まで)',
+    inputHelp: '「insert x」「erase x」「next x」「prev x」を 1 行ずつ (x は 0〜47、14 行まで)。',
     presets: [
         {
             name: '基本の例',

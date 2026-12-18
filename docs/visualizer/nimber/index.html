@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ニムの積 (nimber) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>ニムの積 (nimber)</h1>
+    <p>XOR を足し算とする世界の掛け算。0〜15 の 16 個だけで、割り算までできる「体」になっている。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-node s-active" aria-hidden="true"></span>いま計算する積</li>
+<li><span class="key k-node s-done" aria-hidden="true"></span>求まった積</li>
+<li><span class="key k-node s-range" aria-hidden="true"></span>待っている積</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="base">a と b のどちらかが 1 以下なら、普通の積を返す</span><span class="line" data-key="split">F = いまのビット数の半分の所。a = a1 F ⊕ a0、b = b1 F ⊕ b0 と分ける</span><span class="line" data-key="low" style="--indent: 2">下どうしの積 x = a0 ⊗ b0 を求める</span><span class="line" data-key="high" style="--indent: 2">上どうしの積 y = a1 ⊗ b1 を求める</span><span class="line" data-key="cross" style="--indent: 2">z = (a1 ⊕ a0) ⊗ (b1 ⊕ b0) を求める</span><span class="line" data-key="half" style="--indent: 2">w = y ⊗ (F / 2) を求める</span><span class="line" data-key="join" style="--indent: 2">上の半分 = z ⊕ x、下の半分 = x ⊕ w</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>ニムの和は XOR である。ニムの積 a ⊗ b は、a' &lt; a と b' &lt; b の全部について (a' ⊗ b) ⊕ (a ⊗ b') ⊕ (a' ⊗ b') を集め、その中に現れない最小の非負整数 (mex) と定める。この 2 つについて、分配法則も逆元も成り立つ。</p>
+<p>定義どおりに計算すると遅いが、フェルマーの 2 べき F = 2^(2^k) (2, 4, 16, 256, …) には次の性質がある。x &lt; F なら F ⊗ x は普通の積 F x になり、F ⊗ F = F ⊕ (F / 2) になる。</p>
+<p>そこで a = a1 F ⊕ a0、b = b1 F ⊕ b0 と、上と下の半分のビットに分ける。分配法則と F ⊗ F の規則から、上の半分は (a1 ⊕ a0) ⊗ (b1 ⊕ b0) ⊕ (a0 ⊗ b0)、下の半分は (a0 ⊗ b0) ⊕ (a1 ⊗ b1 ⊗ (F / 2)) になる。それぞれは半分のビット数の積なので、再帰で求まる。</p>
+<p>コインを裏返すゲームの積のように、2 つのゲームを縦と横に組み合わせたゲームの Grundy 数は、ニムの積になる。</p>
+    <p>計算量: 1 回の掛け算 O(log^1.58 A) (64 ビットなら、表を使ってさらに速くできる)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>mex</code></dt>
+        <dd>集合に入っていない最小の非負整数。</dd>
+        <dt><code>⊕</code></dt>
+        <dd>XOR。ニムの和。</dd>
+        <dt><code>体</code></dt>
+        <dd>足し算、引き算、掛け算、0 以外での割り算ができる数の集まり。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/nim_product_64" target="_blank" rel="noopener">Library Checker - Nim Product (F_2^64)</a><span class="note">そのまま解ける</span></li>
+        <li><a href="https://atcoder.jp/contests/abc274/tasks/abc274_h" target="_blank" rel="noopener">ABC274 Ex - XOR Sum of Arrays</a><span class="note">ニムの積を使ったハッシュで、列の等しさを調べる</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

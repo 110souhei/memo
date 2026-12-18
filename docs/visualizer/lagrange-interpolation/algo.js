@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に値を求める X、続けて点「x y」を 1 行ずつ (2〜5 個、x は相異なる)',
+    inputHelp: '1 行目に値を求める X、続けて点「x y」を 1 行ずつ (2〜5 個、x は相異なる)。',
     presets: [
         {
             name: '基本の例',

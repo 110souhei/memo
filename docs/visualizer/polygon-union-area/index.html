@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>多角形の和集合の面積 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>多角形の和集合の面積</h1>
+    <p>いくつかの多角形を重ねた図形の面積を、「外側に見えている辺」だけを足して求める。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-polygon s-range" aria-hidden="true"></span>もとの多角形</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いまの辺</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>外側に見えている部分</li>
+<li><span class="key k-edge s-off" aria-hidden="true"></span>隠れている部分</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま足した行</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="each">多角形の辺 A → B ごとに:</span><span class="line" data-key="events" style="--indent: 2">ほかの多角形の辺がまたぐ所の t と、入るか出るかを集める</span><span class="line" data-key="sort" style="--indent: 2">t の順に並べる</span><span class="line" data-key="cover" style="--indent: 2">入っている多角形が 0 個の区間の長さを合計し、w とする</span><span class="line" data-key="add" style="--indent: 2">w × (A × B) / 2 を足す</span><span class="line" data-key="end">合計が答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>いくつかの多角形の少なくとも 1 つに入っている部分の面積を求める。重なった部分は 1 回だけ数える。</p>
+<p>1 つの多角形の面積は、反時計回りの辺 A → B ごとに A × B / 2 (外積の半分) を足したものになる。和集合の境界も、もとの辺のうち、ほかの多角形に隠れていない部分だけをつないだものなので、隠れていない部分についてだけ同じように足せばよい。</p>
+<p>辺 A → B の上の点を、A から B への割合 t (0 ≦ t ≦ 1) で表す。ほかの多角形の辺がこの辺をまたぐたびに、その t の所で「多角形の中に入る」か「外に出る」かが変わる。t の順に並べて、入っている多角形の数を数えれば、0 になっている区間の合計 w がわかる。この辺の分は w × (A × B) / 2 になる。</p>
+<p>同じ直線上で重なる辺は、番号が小さい多角形の分だけを数える。</p>
+    <p>計算量: O(E^2 log E) (E は辺の合計)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>外積 A × B</code></dt>
+        <dd>A = (a, b)、B = (c, d) のとき a d − b c。原点、A、B を結ぶ三角形の符号つき面積の 2 倍。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/area_of_union_of_rectangles" target="_blank" rel="noopener">Library Checker - Area of Union of Rectangles</a><span class="note">長方形だけの場合。数が多いので、平面走査で解く</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

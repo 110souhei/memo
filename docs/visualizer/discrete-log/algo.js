@@ -1,6 +1,6 @@
 (() => {
 Viz.define({
-    inputHelp: '「a b p」を空白で区切って書く (p は 199 までの素数)。',
+    inputHelp: '「a b p」を空白で区切って書く (p は 199 までの素数)。a を何乗すると、p で割った余りが b になるかを求める。',
     presets: [
         {
             name: '基本の例',

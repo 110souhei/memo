@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に「頂点数 辺数」、続けて辺「u v コスト」を 1 行ずつ (0-indexed)。',
+    inputHelp: '1 行目に「頂点数 辺数」、続けて辺「u v コスト」を 1 行ずつ (0-indexed)。木だけを受け付ける。',
     presets: [
         {
             name: '基本の例',

@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に S、2 行目に T を半角英数字で書く (12 文字まで)。',
+    inputHelp: '1 行目に S、2 行目に T を半角の英数字で書く (12 文字まで)。',
     presets: [
         {
             name: '基本の例',

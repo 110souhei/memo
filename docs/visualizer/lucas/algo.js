@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '「n k p」を 1 行に書いてください / p は 2、3、5 のどれかにしてください / 0 ≦ k ≦ n ≦ 17 にしてください',
+    inputHelp: '「n k p」を 1 行に (0 ≦ k ≦ n ≦ 17、p は 2、3、5 のどれか)。',
     presets: [
         {
             name: '基本の例',

@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行ごとに「push h x」「pop h」「meld a b」を書きます。h, a, b は 0..2、x は 0..99。例： push 0 5',
+    inputHelp: 'ヒープは 0, 1, 2 の 3 つ。「push h x」(ヒープ h に x を入れる)、「pop h」(ヒープ h の最小値を取り出す)、「meld a b」(ヒープ b を a に併合する) を 1 行ずつ。',
     presets: [
         {
             name: '基本の例',

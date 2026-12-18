@@ -1,6 +1,6 @@
 Viz.define({
     // inputHelp: Must match the page file description exactly.
-    inputHelp: '長方形「x1 y1 x2 y2」(左下と右上) を 1 行ずつ (6 個まで、0〜20) 。',
+    inputHelp: '長方形「x1 y1 x2 y2」(左下と右上) を 1 行ずつ (6 個まで、0〜20)。',
     presets: [
         {
             name: '基本の例',

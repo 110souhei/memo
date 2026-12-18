@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>三重対角の連立方程式 (トーマス法) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>三重対角の連立方程式 (トーマス法)</h1>
+    <p>隣どうしの変数だけがつながる連立方程式を、行って戻るだけの O(N) で解く。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>いま求めた値</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>計算に使う値</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>決まった答え</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="first">c'_1 = c_1 / b_1、d'_1 = d_1 / b_1</span><span class="line" data-key="down">i = 2, ..., N の順に: w = b_i − a_i c'_{i−1}</span><span class="line" data-key="ratio" style="--indent: 2">c'_i = c_i / w、d'_i = (d_i − a_i d'_{i−1}) / w</span><span class="line" data-key="last">x_N = d'_N</span><span class="line" data-key="up">i = N − 1, ..., 1 の順に: x_i = d'_i − c'_i x_{i+1}</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>i 行目が a_i x_{i−1} + b_i x_i + c_i x_{i+1} = d_i という形の連立方程式を解く。係数の行列は、対角線とその両隣だけに 0 でない数がある。</p>
+<p>ふつうのガウスの消去法は O(N^3) かかるが、この形では、1 行につき真下の 1 行だけから変数を消せばよく、新しい 0 でない成分もできない。</p>
+<p>上から順に消していくと、どの行も x_i + c'_i x_{i+1} = d'_i という形になる。1 つ上の行の x_{i−1} = d'_{i−1} − c'_{i−1} x_i を代入すると、c'_i と d'_i が、1 つ上の行の値だけで求まる。最後の行では x_N がそのまま決まり、あとは下から順に代入していく。</p>
+<p>すごろくの期待値のように、隣のマスとだけ関係する式や、スプライン曲線、熱の伝わり方の計算に現れる。途中で割る数が 0 になると使えないが、対角成分の絶対値が両隣の絶対値の和より大きければ、必ずうまくいく。</p>
+    <p>計算量: O(N)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>三重対角行列</code></dt>
+        <dd>対角線と、その 1 つ上と 1 つ下だけに 0 でない数がある行列。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/system_of_linear_equations" target="_blank" rel="noopener">Library Checker - System of Linear Equations</a><span class="note">一般の形の連立方程式。こちらは O(N^3) の消去法で解く</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

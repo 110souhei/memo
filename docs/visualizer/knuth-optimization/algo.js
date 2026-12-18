@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '山の大きさを 1 行に書く (2〜8 個、1〜20)',
+    inputHelp: '山の大きさを 1 行に書く (2〜8 個、1〜20)。',
     presets: [
         { name: '基本の例', text: '10 15 20 5' },
         { name: '6 個', text: '3 1 4 1 5 9' },

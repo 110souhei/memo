@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に「頂点数 辺数」、続けて辺「u v」を 1 行ずつ (0-indexed、無向)',
+    inputHelp: '1 行目に「頂点数 辺数」、続けて辺「u v」を 1 行ずつ (0-indexed、無向)。',
     presets: [
         {
             name: '塗り分けられる',

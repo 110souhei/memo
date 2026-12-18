@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行に 1 点「x y」を整数で書く。−50≦x, y≦50、3 点以上必要。',
+    inputHelp: '1 行に 1 点、「x y」を整数で書く。',
     presets: [
         {
             name: '基本の例',

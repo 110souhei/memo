@@ -1,7 +1,7 @@
 Viz.define({
     // 入力形式: それぞれの行は「abs a」「right a」「left a」「pmin」「smin」
     // a は 0〜20 の整数
-    inputHelp: '「abs a」「right a」「left a」「pmin」「smin」 それぞれ1行ずつ。 a は 0〜20 まで。',
+    inputHelp: '「abs a」(|x - a| を足す)、「right a」(max(0, x - a) を足す)、「left a」(max(0, a - x) を足す)、「pmin」(左からの累積最小)、「smin」(右からの累積最小) を 1 行ずつ (a は 0〜20)。',
     presets: [
         {
             name: '基本の例',

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>行列累乗 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>行列累乗</h1>
+    <p>漸化式を行列の掛け算で表すと、N 回分の計算が 2 乗のくり返しで O(log N) 回にまとまる。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>いま計算した行列</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>掛け算に使う行列</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いま見ているビット</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">R = 単位行列、B = A、n = N</span><span class="line" data-key="bit">n &gt; 0 の間: n の一番下のビットを見る</span><span class="line" data-key="mul" style="--indent: 2">1 なら R ← R × B</span><span class="line" data-key="sq" style="--indent: 2">B ← B × B とし、n を 2 で割る (切り捨て)</span><span class="line" data-key="end">R が A^N</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>K × K の正方行列 A と 0 以上の整数 N について、A を N 回掛けた A^N を求める。</p>
+<p>行列の掛け算は結合法則を満たすので、A^N は A, A^2, A^4, A^8, … のうち、N の 2 進数で 1 が立っているところだけを掛けたものになる。A^(2k) は A^k を 2 乗すれば求まるので、掛け算は log N 回程度で済む。</p>
+<p>フィボナッチ数のような漸化式は「いまの状態のベクトルに決まった行列を掛けると、次の状態になる」と書けるので、N 項目が行列累乗で求まる。グラフの隣接行列 A では、A^N の (i, j) 成分が、i から j への長さ N の歩き方の数になる。</p>
+    <p>計算量: O(K^3 log N) (K は行列の大きさ)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>単位行列</code></dt>
+        <dd>対角成分だけが 1 の行列。掛けても相手を変えない。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/pow_of_matrix" target="_blank" rel="noopener">Library Checker - Pow of Matrix</a><span class="note">そのまま解ける</span></li>
+        <li><a href="https://atcoder.jp/contests/dp/tasks/dp_r" target="_blank" rel="noopener">EDPC R - Walk</a><span class="note">長さ K の歩き方の数</span></li>
+        <li><a href="https://atcoder.jp/contests/abc009/tasks/abc009_4" target="_blank" rel="noopener">ABC009 D - 漸化式</a><span class="note">足し算と掛け算を、XOR と AND に置き換えた行列累乗</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

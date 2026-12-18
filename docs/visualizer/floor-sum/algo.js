@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '「n m a b」を 1 行に書く (Σ₍ᵢ₌₀₎ⁿ⁻¹ ⌊(a i + b)/m⌋ を求める。n, m は 1〜12、a, b は 0〜20)。',
+    inputHelp: '「n m a b」を 1 行に書く (Σ_{i=0}^{n-1} floor((a i + b) / m) を求める。n, m は 1〜12、a, b は 0〜20)。',
     presets: [
         { name: '基本の例', text: '8 5 3 2' },
         { name: 'a が大きい', text: '6 4 9 1' },

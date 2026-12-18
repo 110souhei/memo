@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '操作を 1 行ずつ: 「add l r」は l 以上 r 未満の整数を全部足す、「del l r」は全部取り除く、「mex x」は x 以上で入っていない最小の整数 (0〜20) です。',
+    inputHelp: '操作を 1 行ずつ: 「add l r」は l 以上 r 未満の整数を全部足す、「del l r」は全部取り除く、「mex x」は x 以上で入っていない最小の整数 (0〜20)。',
     presets: [
         {
             name: '基本の例',

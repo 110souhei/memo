@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '頂点は「x y」、調べる点は「in x y」の形で入力してください。',
+    inputHelp: '多角形の頂点「x y」を順に 1 行ずつ (3〜10 個、自己交差しないもの、0〜20)。調べる点は「in x y」。',
 
     presets: [
         {

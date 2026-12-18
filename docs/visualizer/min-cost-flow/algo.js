@@ -1,6 +1,6 @@
 // docs/visualizer/min-cost-flow/algo.js
 Viz.define({
-    inputHelp: '1 行目に「頂点数 辺数 流す量」、続けて辺「u v 容量 費用」を 1 行ずつ (0-indexed、有向)。頂点の番号は 0 以上 ${N - 1} 以下にしてください。容量は 1〜20、費用は 0〜20 にしてください。s = 0, t = N - 1',
+    inputHelp: '1 行目に「頂点数 辺数 流す量」、続けて辺「u v 容量 費用」を 1 行ずつ (0-indexed、有向)。始点は 0、終点は N - 1。',
     presets: [
         {
             name: '基本の例',

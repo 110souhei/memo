@@ -5,7 +5,7 @@
 
 Viz.define({
     // Input description: space-separated heights (0–20, 1–16 numbers)
-    inputHelp: '棒の高さを空白で区切って書く (0〜20、16 本まで) です。',
+    inputHelp: '棒の高さを空白で区切って書く (0〜20、16 本まで)。',
 
     // Preset examples
     presets: [

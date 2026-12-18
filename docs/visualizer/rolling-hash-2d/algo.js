@@ -1,6 +1,6 @@
 Viz.define({
     // input format: grid, "---", pattern
-    inputHelp: '表（最大 5 行 / 8 列）とパターン（最大 3 行 / 4 列）を「---」で区切って入力してください。文字は a、b、c だけです。',
+    inputHelp: '表を 1 行ずつ (5 行 8 文字まで)、「---」の行のあとにパターンを 1 行ずつ (3 行 4 文字まで)。文字は a、b、c。',
     // presets for visualizer
     presets: [
         {

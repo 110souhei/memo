@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '点「x y」を 1 行ずつ (2〜10 個、0〜20)',
+    inputHelp: '点「x y」を 1 行ずつ (2〜10 個、0〜20)。',
     presets: [
         {
             name: '基本の例',

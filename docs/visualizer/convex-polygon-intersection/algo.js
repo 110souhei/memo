@@ -1,6 +1,6 @@
 // docs/visualizer/convex-polygon-intersection/algo.js
 Viz.define({
-    inputHelp: '1 行目に「N M」、続けて A の頂点 N 行、B の頂点 M 行 (整数 0〜12、逆時計回りの凸多角形)。',
+    inputHelp: '1 行目に「N M」、続けて A の頂点を N 行、B の頂点を M 行 (どちらも反時計回りの凸多角形、0〜12)。',
     presets: [
         {
             name: '基本の例',

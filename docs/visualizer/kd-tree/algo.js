@@ -1,6 +1,5 @@
 Viz.define({
-    inputHelp:
-        '点「x y」を 1 行ずつ (10 個まで、0〜20)。問い合わせは「count x1 y1 x2 y2」の形式です。',
+    inputHelp: '点「x y」を 1 行ずつ (10 個まで、0〜20)。問い合わせは「count x1 y1 x2 y2」(長方形 x1 ≦ x ≦ x2、y1 ≦ y ≦ y2 の中の点の個数)。',
     presets: [
         {
             name: '基本の例',

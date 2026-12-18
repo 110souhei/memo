@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ビットベクタ (rank と select) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>ビットベクタ (rank と select)</h1>
+    <p>0 と 1 の列について、「先頭から r 個の中の 1 の個数」と「k 番目の 1 の場所」をすばやく答える。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-range" aria-hidden="true"></span>使う cnt のブロック</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>数えた 1 / 使う cnt</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>答えの場所</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="build">ブロックごとに、その手前までの 1 の個数 cnt を求める</span><span class="line" data-key="rank">rank(r): r が入るブロックの cnt を取り出す</span><span class="line" data-key="rest" style="--indent: 2">ブロックの中の、r より手前の 1 の個数を足す</span><span class="line" data-key="select">select(k): cnt ≤ k となる最後のブロックを二分探索で探す</span><span class="line" data-key="inside" style="--indent: 2">ブロックの中を左から数え、k 番目の 1 を見つける</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>変化しない 0 と 1 の列について、次の 2 つを答える。rank(r) は先頭の r 個 (0 番目から r − 1 番目まで) の中の 1 の個数、select(k) は k 番目 (0 から数える) の 1 の位置。</p>
+<p>列を決まった長さのブロックに分け、ブロックの手前までの 1 の個数 cnt だけを覚えておく。rank(r) は、r が入るブロックの cnt に、ブロックの中の残りの 1 の個数を足せばよい。64 ビットずつのブロックなら、残りは 1 回の命令 (popcount) で数えられるので O(1) になる。</p>
+<p>select(k) は、cnt が k 以下の最後のブロックを二分探索で見つけ、その中を数えて求める。覚える数は 64 ビットにつき 1 つなので、累積和をそのまま持つより、ずっと少ないメモリで済む。ウェーブレット行列の部品として使う。</p>
+    <p>計算量: 構築 O(N / 64)、rank O(1)、select O(log N)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>popcount</code></dt>
+        <dd>整数を 2 進数で書いたときの 1 の個数。1 命令で求まる。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/range_kth_smallest" target="_blank" rel="noopener">Library Checker - Range Kth Smallest</a><span class="note">ウェーブレット行列の中で、rank を何回も使う</span></li>
+        <li><a href="https://judge.yosupo.jp/problem/static_range_frequency" target="_blank" rel="noopener">Library Checker - Static Range Frequency</a><span class="note">これもウェーブレット行列で解ける</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '「add a b」(直線 y = ax + b を加える) か「min x」(x は 0〜7) を 1 行ずつ。',
+    inputHelp: '「add a b」(直線 y = ax + b を加える) か「min x」(x での最小値、x は 0〜7) を 1 行ずつ。',
     presets: [
         {
             name: '基本の例',

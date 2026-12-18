@@ -17,7 +17,7 @@ function isSimple(p) {
 }
 
 Viz.define({
-    inputHelp: '1 行目に「x y 半径」、続けて多角形の頂点「x y」を 1 行ずつ (3〜8 行)。',
+    inputHelp: '1 行目に円「中心の x 中心の y 半径」、続けて多角形の頂点「x y」を周の順に 1 行ずつ (3〜8 個)。',
     presets: [
         {
             name: '基本の例',

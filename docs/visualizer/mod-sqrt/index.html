@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>平方剰余の平方根 (Tonelli–Shanks) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>平方剰余の平方根 (Tonelli–Shanks)</h1>
+    <p>素数 p を法として、x^2 ≡ a となる x を求める。p − 1 を 2 で割り切れるだけ割っておくのが鍵になる。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>いま変わった値</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>1 になった t</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="euler">a^((p − 1) / 2) が 1 でなければ、平方根はない</span><span class="line" data-key="split">p − 1 = q × 2^s と分ける</span><span class="line" data-key="nonres">平方根を持たない数 z を探す</span><span class="line" data-key="init">m = s、c = z^q、t = a^q、r = a^((q + 1) / 2)</span><span class="line" data-key="order">t ≠ 1 の間: t を 2 乗していき、1 になる回数 i を求める</span><span class="line" data-key="fix" style="--indent: 2">b = c^(2^(m − i − 1))、r ← r b、c ← b^2、t ← t b^2、m ← i</span><span class="line" data-key="end">r と p − r が答え</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>素数 p と整数 a について、x^2 を p で割った余りが a になる x を求める。なければ、ないと答える。</p>
+<p>0 でない a に平方根があるかどうかは、a^((p − 1) / 2) が 1 か −1 かでわかる (オイラーの規準)。1 なら平方根が 2 つ (x と p − x) ある。</p>
+<p>p − 1 = q × 2^s (q は奇数) と書く。r = a^((q + 1) / 2)、t = a^q とすると、いつも r^2 ≡ a t が成り立つ。t が 1 になれば、r が答えになる。</p>
+<p>t は「2 乗を何回かくり返すと 1 になる」数なので、平方根を持たない数 z から作った c = z^q のべき乗を使って直す。t が 2^i 乗で初めて 1 になるとき、b = c^(2^(m − i − 1)) を r に掛け、b^2 を t に掛けると、r^2 ≡ a t を保ったまま i が必ず小さくなる。よって、多くても s 回で t = 1 になる。</p>
+    <p>計算量: O(log^2 p)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>平方剰余</code></dt>
+        <dd>平方根を持つ数。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/sqrt_mod" target="_blank" rel="noopener">Library Checker - Sqrt Mod</a><span class="note">そのまま解ける</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

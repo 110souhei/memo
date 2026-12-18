@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>線形計画法 (単体法) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>線形計画法 (単体法)</h1>
+    <p>1 次式の条件の中で、1 次式を最大にする。条件が作る多角形の頂点を、値がよくなる方へたどっていく。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-point s-active" aria-hidden="true"></span>いまの頂点</li>
+<li><span class="key k-point s-done" aria-hidden="true"></span>通った頂点</li>
+<li><span class="key k-polygon s-range" aria-hidden="true"></span>条件を満たす範囲</li>
+<li><span class="key k-edge s-alt" aria-hidden="true"></span>条件の境界</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>いまの移動</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>増やす変数の列</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>先に 0 になる行</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>ピボットの成分</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="init">全部の x を 0 とし、スラック変数を基底にする (原点から始める)</span><span class="line" data-key="enter">目的の行の係数が負の列があれば、一番小さい列の変数を増やす</span><span class="line" data-key="leave" style="--indent: 2">(右辺) ÷ (その列の正の係数) が一番小さい行の変数が、先に 0 になる</span><span class="line" data-key="unbounded" style="--indent: 2">正の係数がなければ、いくらでも大きくできる (非有界)</span><span class="line" data-key="pivot" style="--indent: 2">その 2 つの変数を入れ替え、表を掃き出す</span><span class="line" data-key="end">負の列がなければ、いまの頂点が最大</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>線形計画問題は、A x ≤ b と x ≥ 0 を満たす x の中で、c1 x1 + c2 x2 + … を最大にする問題である。条件を満たす範囲は凸多角形 (変数が多ければ凸多面体) になり、最大値があるなら、必ずどれかの頂点で取れる。</p>
+<p>条件ごとに余り (スラック変数) s ≥ 0 を足して、等式 A x + s = b に直す。変数を「基底」(値を持てる変数) と「非基底」(0 に固定する変数) に分けると、分け方 1 つが頂点 1 つに対応する。</p>
+<p>単体法は、頂点から隣の頂点へ移る。0 から増やすと目的の値がよくなる非基底の変数を 1 つ選び、どれかの基底の変数が 0 になるまで増やす。この 2 つを入れ替える操作をピボットと呼ぶ。よくなる変数がなくなれば最大で、いくら増やしても止まらなければ、最大値はない (非有界)。</p>
+<p>ここでは b ≥ 0 で、原点から始められるものだけを扱う。ライブラリは b が負のときも、補助の変数を使って最初の頂点を見つけてから同じことをする。</p>
+    <p>計算量: 1 回の移動が O(N M) (移動の回数は、最悪では指数的だが、実際には少ない)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>スラック変数</code></dt>
+        <dd>不等式の両辺の差。0 なら、条件の境界の上にいる。</dd>
+        <dt><code>ピボット</code></dt>
+        <dd>基底の変数と非基底の変数を 1 つずつ入れ替える操作。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc224/tasks/abc224_h" target="_blank" rel="noopener">ABC224 H - Security Camera 2</a><span class="note">最小化の問題を、双対をとって最大化に直すと、原点から始められる</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

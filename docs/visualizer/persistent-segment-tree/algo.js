@@ -1,6 +1,6 @@
 // docs/visualizer/persistent-segment-tree/algo.js
 Viz.define({
-    inputHelp: '1 行目に数列 (8 個まで、0〜9)。2 行目から「set v i x」か「sum v l r」(版 0 は初期状態)。',
+    inputHelp: '1 行目に数列 (8 個まで、0〜9)。2 行目から「set v i x」(版 v の A[i] を x にした新しい版を作る) か「sum v l r」(版 v の A[l] から A[r-1] の和) を 1 行ずつ。版 0 が最初の数列。',
     presets: [
         {
             name: '基本の例',

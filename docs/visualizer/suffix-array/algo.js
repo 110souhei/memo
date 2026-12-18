@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: 'ひとつの文字列（英数字、14文字まで）を入力してください。',
+    inputHelp: '文字列を 1 つ書く (英数字、14 文字まで)。',
     presets: [
         { name: '基本の例', text: 'banana' },
         { name: 'くり返しが多い', text: 'abababab' },

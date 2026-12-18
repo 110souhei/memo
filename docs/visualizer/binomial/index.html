@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>二項係数 (階乗の前計算) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>二項係数 (階乗の前計算)</h1>
+    <p>階乗とその逆元を表にしておくと、C(n, k) mod p が掛け算 2 回で求まる。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>いま求めた値</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>計算に使う値</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>質問で掛ける 3 つの値</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="fact">i = 1, ..., N の順に: i! = (i − 1)! × i</span><span class="line" data-key="inv">N! の逆元を (N!)^(p − 2) で求める</span><span class="line" data-key="back">i = N, ..., 1 の順に: (i − 1)! の逆元 = i! の逆元 × i</span><span class="line" data-key="query">C(n, k) = n! × (k! の逆元) × ((n − k)! の逆元)</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>素数 p で割った余りで、二項係数 C(n, k) = n! / (k! (n − k)!) を何回も求める。n は p より小さいとする。</p>
+<p>割り算は逆元 (掛けると 1 になる数) の掛け算に直す。0! から N! までの階乗と、その逆元を先に表にしておけば、1 つの質問は表を 3 か所見て掛けるだけで済む。</p>
+<p>逆元を 1 つずつ計算すると、1 個につき O(log p) かかる。そこで、まず N! の逆元だけをフェルマーの小定理 (a^(p−2) が a の逆元) で求める。(i − 1)! の逆元は i! の逆元に i を掛けたものなので、残りは後ろから順に掛けるだけで求まる。</p>
+    <p>計算量: 前計算 O(N)、質問 O(1)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>逆元</code></dt>
+        <dd>a に掛けると p で割った余りが 1 になる数。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod" target="_blank" rel="noopener">Library Checker - Binomial Coefficient (Prime Mod)</a><span class="note">そのまま解ける</span></li>
+        <li><a href="https://atcoder.jp/contests/abc145/tasks/abc145_d" target="_blank" rel="noopener">ABC145 D - Knight</a><span class="note">移動の回数を決めると、1 つの二項係数になる</span></li>
+        <li><a href="https://atcoder.jp/contests/abc156/tasks/abc156_d" target="_blank" rel="noopener">ABC156 D - Bouquet</a><span class="note">n が大きいときは、k 個の積で求める</span></li>
+        <li><a href="https://atcoder.jp/contests/abc034/tasks/abc034_c" target="_blank" rel="noopener">ABC034 C - 経路</a><span class="note">格子の道の数</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

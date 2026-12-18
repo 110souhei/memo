@@ -76,6 +76,8 @@ text.blabel { fill: var(--ink-2); }
 polygon.area { fill: color-mix(in srgb, var(--ink) 6%, transparent);
                stroke: var(--ink); stroke-width: 2;
                stroke-linejoin: round; }
+polygon.area.s-range  { stroke: var(--ink-2); stroke-width: 1.5; }
+polygon.area.s-active { fill: color-mix(in srgb, var(--ink) 28%, transparent); stroke-width: 3; }
 polygon.area.s-done { stroke: var(--c);
                       fill: color-mix(in srgb, var(--c) 16%, transparent); }
 
@@ -202,3 +204,7 @@ table.grid td.s-cur      { outline: 2px solid var(--ink); outline-offset: -2px; 
 #main-view table.grid:has(tr:nth-child(12)) { font-size: 13px; line-height: 1.2; }
 #main-view table.grid:has(tr:nth-child(12)) th,
 #main-view table.grid:has(tr:nth-child(12)) td { min-width: 28px; height: 22px; }
+/* 列が多い表は、横にはみ出さないように詰める */
+#main-view table.grid:has(tr > :nth-child(17)) { font-size: 13px; }
+#main-view table.grid:has(tr > :nth-child(17)) th,
+#main-view table.grid:has(tr > :nth-child(17)) td { min-width: 24px; padding-inline: 2px; }

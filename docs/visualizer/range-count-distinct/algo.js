@@ -1,6 +1,6 @@
 /* range-count-distinct.js - Visualizer for static range count distinct */
 Viz.define({
-    inputHelp: '1 行目に数列 (最大10個、1〜5)。2 行目以降は「count l r」(A[l]〜A[r-1] の値の種類数) を 1 行ずつ記述してください。',
+    inputHelp: '1 行目に数列 (10 個まで、1〜5)。2 行目から「count l r」(A[l]〜A[r-1] の値の種類数) を 1 行ずつ。',
     presets: [
         {
             name: '基本の例',

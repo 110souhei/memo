@@ -3,8 +3,7 @@
  * ソース: DataStructure/dual-segment-tree.hpp
  */
 Viz.define({
-    inputHelp:
-        '1 行目に数列 (8 個まで、0〜9)。2 行目から「add l r x」(A[l] から A[r-1] に x を足す) か「get i」(A[i] の値) を 1 行ずつ。',
+    inputHelp: '1 行目に数列 (8 個まで、0〜9)。2 行目から「add l r x」(A[l] から A[r-1] に x を足す) か「get i」(A[i] の値) を 1 行ずつ。',
     presets: [
         {
             name: '基本の例',

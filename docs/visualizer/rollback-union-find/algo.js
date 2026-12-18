@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に頂点数 N (1〜12) を書き、以降は「unite u v」「same u v」「undo」を 1 行ずつ (0-indexed)。',
+    inputHelp: '1 行目に頂点数 N (12 まで)。2 行目から「unite u v」「same u v」「undo」(最後の unite を取り消す) を 1 行ずつ (0 から数える)。',
     presets: [
         {
             name: '基本の例',

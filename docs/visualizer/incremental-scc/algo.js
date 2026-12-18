@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に「頂点数 辺数」、続けて足す順に有向辺「u v」を 1 行ずつ (0-indexed)。',
+    inputHelp: '1 行目に「頂点数 辺数」、続けて足す順に有向辺「u v」を 1 行ずつ (0-indexed、7 頂点、10 辺まで)。',
     presets: [
         {
             name: '基本の例',

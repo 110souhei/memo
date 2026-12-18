@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に「列」(0〜99 までの整数列、長さ 1〜6)。2 行目から「insert p x」か「erase p」を 1 行ずつ (0-indexed) で入力してください。',
+    inputHelp: '1 行目に最初の列 (6 個まで、0〜99)。2 行目から「insert p x」(位置 p に x を入れる) か「erase p」(位置 p の値を消す) を 1 行ずつ (0-indexed)。',
     presets: [
         {
             name: '基本の例',

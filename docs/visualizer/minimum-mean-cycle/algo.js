@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に「頂点数 辺数」、続けて辺「u v 重み」を 1 行ずつ (0-indexed、重みは -9〜9、u = v の辺は長さ 1 の閉路)。',
+    inputHelp: '1 行目に「頂点数 辺数」、続けて有向辺「u v 重み」を 1 行ずつ (0-indexed、重みは -9〜9、u = v の辺は長さ 1 の閉路)。',
     presets: [
         {
             name: '基本の例',

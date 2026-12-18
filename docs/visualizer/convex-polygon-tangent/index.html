@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>点から凸多角形への接線 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>点から凸多角形への接線</h1>
+    <p>外の点 Q から見て一番右の頂点と一番左の頂点を、周を二分探索して O(log N) で見つける。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-point s-cur" aria-hidden="true"></span>点 Q</li>
+<li><span class="key k-point s-active" aria-hidden="true"></span>いま調べる頂点 m</li>
+<li><span class="key k-point s-range" aria-hidden="true"></span>探す範囲の頂点</li>
+<li><span class="key k-point s-done" aria-hidden="true"></span>見つかった接点</li>
+<li><span class="key k-edge s-now" aria-hidden="true"></span>Q から m への線</li>
+<li><span class="key k-edge s-done" aria-hidden="true"></span>接線</li>
+<li><span class="key k-polygon s-range" aria-hidden="true"></span>凸多角形</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="start">lo = 0、hi = N とする。頂点 0 が頂上なら終わり</span><span class="line" data-key="mid">lo + 1 &lt; hi の間: m = (lo + hi) / 2。m が頂上なら終わり</span><span class="line" data-key="up" style="--indent: 2">lo から次の頂点へ左に動き、m が lo より右か、m から先で右に動くなら、頂上は手前: hi = m</span><span class="line" data-key="down" style="--indent: 2">そうでなければ、頂上は先: lo = m</span><span class="line" data-key="end">左端が決まった。左右を逆にして、右端も同じように求める</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>凸多角形と、その外にある点 Q がある。Q から多角形に引いた 2 本の接線が、多角形に触れる頂点を求める。Q から見て、全部の頂点が接線の片側にある。</p>
+<p>頂点 a と b のどちらが左に見えるかは、外積 (a − Q) × (b − Q) の符号でわかる。正なら b の方が左にある。全部の頂点を調べれば O(N) で見つかる。</p>
+<p>凸多角形の周を反時計回りに 1 周すると、Q から見た方向は、ある頂点から左へ動き続け、折り返して右へ動き続ける。このように山が 1 つなので、二分探索が使える。真ん中の頂点 m で「次の頂点がどちらに見えるか」を調べ、範囲の左端 lo とも比べれば、頂上が lo〜m と m〜hi のどちらにあるかが決まる。</p>
+<p>接線は、凸包に 1 点を加えるときや、凸な障害物をよけて進む最短経路で使う。</p>
+    <p>計算量: O(log N)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>外積</code></dt>
+        <dd>2 つのベクトル (a, b) と (c, d) の a d − b c。正なら、2 つ目が 1 つ目の左側にある。</dd>
+        <dt><code>頂上</code></dt>
+        <dd>両隣の頂点より、探している側に見える頂点。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://atcoder.jp/contests/abc286/tasks/abc286_h" target="_blank" rel="noopener">ABC286 Ex - Don't Swim</a><span class="note">凸多角形をよけて進む最短の道が、接線と周の一部になる</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

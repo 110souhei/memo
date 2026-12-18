@@ -1,6 +1,5 @@
 Viz.define({
-    inputHelp:
-        '「insert x」「erase x」「rank x」「kth k」を 1 行ずつ (x は 0〜15、k は 0〜14、最大 14 行) 入力してください。',
+    inputHelp: '「insert x」「erase x」「rank x」「kth k」を 1 行ずつ (x は 0〜15、k は 0 から数える、14 行まで)。',
     presets: [
         {
             name: '基本の例',

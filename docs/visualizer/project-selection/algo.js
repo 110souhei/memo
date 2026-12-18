@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に変数数 N (1〜5)。2 行目以降に「zero i a」,「one i a」,「pair u v c」 1 行ずつ。費用は 0〜9。',
+    inputHelp: '1 行目に変数の個数 N (1〜5)。2 行目から「zero i a」(x_i = 0 なら a)、「one i a」(x_i = 1 なら a)、「pair u v c」(x_u = 0 かつ x_v = 1 なら c) を 1 行ずつ (費用は 0〜9)。',
     presets: [
         {
             name: '基本の例',

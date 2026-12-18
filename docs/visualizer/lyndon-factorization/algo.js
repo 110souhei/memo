@@ -1,6 +1,6 @@
 Viz.define({
     // 入力形式：1 行に英数字文字列（長さ 1〜18）
-    inputHelp: '1 行目に文字列（英数字、18 文字まで）を入力してください。',
+    inputHelp: '文字列を 1 つ書く (英数字、18 文字まで)。',
     presets: [
         { name: '基本の例', text: 'abcababcaab' },
         { name: '全部同じ文字', text: 'aaaa' },

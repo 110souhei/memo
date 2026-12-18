@@ -1,7 +1,6 @@
 // docs/visualizer/convex-polygon-cut/algo.js
 Viz.define({
-    inputHelp:
-        '1 行目に切る直線の 2 点「px py qx qy」、続けて凸多角形の頂点「x y」を反時計回りに 1 行ずつ (0〜50 の整数)。',
+    inputHelp: '1 行目に切る直線の 2 点「px py qx qy」、続けて凸多角形の頂点「x y」を反時計回りに 1 行ずつ (0〜50 の整数)。P から Q へ向かって左側を残す。',
     presets: [
         {
             name: '基本の例',

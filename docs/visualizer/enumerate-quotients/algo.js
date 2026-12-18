@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: 'N を 1 つ (1〜40) で入力してください。',
+    inputHelp: 'N を 1 つ (1〜40)。',
     presets: [
         { name: '20', text: '20' },
         { name: '36', text: '36' },

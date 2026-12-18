@@ -1,7 +1,6 @@
 // docs/visualizer/general-matching/algo.js
 Viz.define({
-    inputHelp:
-        '1 行目に「頂点数 辺数」、続けて無向辺「u v」を 1 行ずつ (0-indexed、自己ループは不可)。',
+    inputHelp: '1 行目に「頂点数 辺数」、続けて無向辺「u v」を 1 行ずつ (0-indexed、10 頂点、16 辺まで)。',
     presets: [
         {
             name: '基本の例',

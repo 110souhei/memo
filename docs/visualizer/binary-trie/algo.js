@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '操作を 1 行ずつ: 「add x」は追加、「del x」は削除、「min x」は x との XOR が最小の要素を答える (x は 0〜15)。',
+    inputHelp: '操作を 1 行ずつ: 「add x」は追加、「del x」は削除、「min x」は x との XOR が最小の要素を答える (x は 0〜15、同じ数は 1 つまで)。',
     presets: [
         {
             name: '基本の例',

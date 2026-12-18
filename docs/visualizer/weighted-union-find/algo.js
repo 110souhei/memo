@@ -10,7 +10,7 @@
 
 Viz.define({
     // ---- Input ----
-    inputHelp: '1 行目に頂点数 N (1〜10) を書いてください。2 行目から「unite u v w」(p[v] - p[u] = w を加える) か「diff u v」(p[v] - p[u] を答える) を 1 行ずつ。',
+    inputHelp: '1 行目に頂点数 N (10 まで)。2 行目から「unite u v w」(p[v] - p[u] = w を加える) か「diff u v」(p[v] - p[u] を答える) を 1 行ずつ。',
 
     // ---- Presets ----
     presets: [

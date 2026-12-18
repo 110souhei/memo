@@ -19,6 +19,20 @@ const Viz = {
         return a;
     },
 
+    // 小数を digits 桁までで書く (末尾の 0 と -0 は出さない)
+    fmt(v, digits = 3) {
+        return String(+v.toFixed(digits));
+    },
+
+    // 整数だけの行に分ける (空行は無視)。整数でないものがあれば message で失敗する
+    intLines(text, message) {
+        return text.split('\n').filter(l => l.trim()).map(l => {
+            const t = l.trim().split(/\s+/);
+            if (!t.every(x => /^-?\d+$/.test(x))) Viz.fail(message);
+            return t.map(Number);
+        });
+    },
+
     // 文字列のパーサー
     parseGraph(text, { maxN = 12, maxM = 30, weighted = false, minW = 0, maxW = 99, loops = false } = {}) {
         // すべての行を保持（空行も含む）し、実際の行番号を保つ

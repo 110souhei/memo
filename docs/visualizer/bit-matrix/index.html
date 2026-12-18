@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>F2 の連立方程式 (ビット行列の掃き出し) ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>F2 の連立方程式 (ビット行列の掃き出し)</h1>
+    <p>0 と 1 だけの世界 (足し算が XOR) の連立方程式を、行どうしの XOR で解く。64 列をまとめて 1 回で計算できる。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>ピボットの行</li>
+<li><span class="key k-cell s-cur" aria-hidden="true"></span>いま調べる列</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>決まったピボットの 1</li>
+<li><span class="key k-cell s-range" aria-hidden="true"></span>いま XOR した行</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="find">列 c ごとに: まだ使っていない行から、列 c が 1 の行を探す</span><span class="line" data-key="none" style="--indent: 2">なければ、変数 c は自由 (次の列へ)</span><span class="line" data-key="swap" style="--indent: 2">見つけた行を、使っていない行の一番上に入れ替える</span><span class="line" data-key="xor" style="--indent: 2">ほかの行で列 c が 1 のもの全部に、その行を XOR する</span><span class="line" data-key="check">左側が全部 0 で、右辺が 1 の行があれば解なし</span><span class="line" data-key="end">ピボットの行の右辺が、その変数の値になる</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>F2 は 0 と 1 だけの数の世界で、足し算は XOR、掛け算は AND になる。F2 の連立方程式 A x = b を解く。スイッチを押すと決まったランプが反転するパズル (ライツアウト) は、この形になる。</p>
+<p>解き方はガウスの消去法と同じ。列ごとに、その列が 1 の行 (ピボット) を選び、ほかの行のうちその列が 1 のもの全部に、ピボットの行を XOR する。F2 では 1 + 1 = 0 なので、割り算も符号も要らない。</p>
+<p>行を 64 ビットの整数に詰めておけば、行どうしの XOR が 64 列分まとめて 1 回の命令で済む。終わったとき、左側が全部 0 なのに右辺が 1 の行があれば解はない。ピボットのない列の変数は自由に決めてよい (ここでは 0 とする)。</p>
+    <p>計算量: O(N M^2 / 64)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>XOR</code></dt>
+        <dd>2 つのビットが違えば 1、同じなら 0。</dd>
+        <dt><code>ピボット</code></dt>
+        <dd>列を消すのに使う行。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/system_of_linear_equations_mod_2" target="_blank" rel="noopener">Library Checker - System of Linear Equations (Mod 2)</a><span class="note">そのまま解ける</span></li>
+        <li><a href="https://atcoder.jp/contests/abc366/tasks/abc366_g" target="_blank" rel="noopener">ABC366 G - XOR Neighbors</a><span class="note">頂点の値をビットごとに、F2 の連立方程式で求める</span></li>
+        <li><a href="https://atcoder.jp/contests/abc276/tasks/abc276_h" target="_blank" rel="noopener">ABC276 Ex - Construct a Matrix</a><span class="note">条件を F2 の連立方程式に直す</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

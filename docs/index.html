@@ -77,6 +77,7 @@
         <ul class="pages">
             <li><a href="visualizer/binary-trie/">Binary Trie (XOR の最小値)</a><p>整数を 2 進数の上の桁から順にたどる木に入れて、「x との XOR が最小の数」を桁の数だけの手間で見つける。</p></li>
             <li><a href="visualizer/bit-2d/">2 次元 Fenwick 木</a><p>Fenwick 木を縦と横の両方に使う。点への加算も長方形の和も、O(log H log W) 個のマスを見るだけで済む。</p></li>
+            <li><a href="visualizer/bit-vector/">ビットベクタ (rank と select)</a><p>0 と 1 の列について、「先頭から r 個の中の 1 の個数」と「k 番目の 1 の場所」をすばやく答える。</p></li>
             <li><a href="visualizer/cumulative-sum-2d/">2 次元累積和</a><p>左上からの和を表に作っておき、どんな長方形の和も 4 つの値の足し引きだけで答える。</p></li>
             <li><a href="visualizer/disjoint-sparse-table/">Disjoint Sparse Table</a><p>区切りから左右へ累積した表を段ごとに作り、和のような演算でも、区間を 2 つの値だけで答える。</p></li>
             <li><a href="visualizer/double-ended-priority-queue/">両端優先度付きキュー (区間ヒープ)</a><p>値を 2 個ずつ組にして、組を区間 [lo, hi] とみなした二分ヒープに並べる。親の区間が子の区間を含むので、根の組が最小と最大になる。</p></li>
@@ -97,6 +98,7 @@
             <li><a href="visualizer/persistent-segment-tree/">永続セグメント木</a><p>値を変えるときに、根からその葉までの頂点だけを新しく作り、ほかは前の版と共有する。どの昔の版にも問い合わせられる。</p></li>
             <li><a href="visualizer/persistent-union-find/">永続 Union-Find</a><p>併合のたびに新しい版を作り、昔の版も残す。書き換えるのは 2 か所だけなので、残りは前の版と共有できる。</p></li>
             <li><a href="visualizer/radix-heap/">Radix Heap (単調な優先度付きキュー)</a><p>最後に取り出した値 last との xor の桁数で、値をバケットに分ける。バケット 0 が空になったら、空でない最小のバケットを配り直す。</p></li>
+            <li><a href="visualizer/range-add-bit/">区間に足せる BIT</a><p>区間に足す操作と区間の和を、ふつうの BIT を 2 本使うだけで、どちらも O(log N) にする。</p></li>
             <li><a href="visualizer/range-count-distinct/">区間の種類数 (オフライン、BIT)</a><p>p[i] を「同じ値が前に出た位置 + 1」とすると、[l, r) の種類数は「i &lt; r で p[i] ≤ l の個数 − l」。質問を右端の順に並べ、BIT で数える。</p></li>
             <li><a href="visualizer/range-mode/">区間の最頻値</a><p>配列を √N 個ずつのブロックに分け、ブロックの区間ごとの最大の個数を先に求める。端の要素は「位置の一覧」で 1 つずつ確かめる。</p></li>
             <li><a href="visualizer/range-parallel-union-find/">区間を並べて併合する Union-Find</a><p>「a 以降の k 個と b 以降の k 個を順に併合する」を、長さ 2^j の区間の併合 2 回に直す。段ごとに Union-Find を持ち、むだな併合をしない。</p></li>
@@ -107,6 +109,7 @@
             <li><a href="visualizer/slope-trick/">Slope Trick</a><p>傾きが整数の折れ線の凸関数を、傾きが変わる点の集まり 2 つ (ヒープ) で持つ。「|x - a| を足す」や「累積の最小をとる」がヒープの操作で O(log N) になる。</p></li>
             <li><a href="visualizer/sparse-table/">Sparse Table</a><p>長さが 2 のべき乗の区間の最小値を全部作っておき、どんな区間の最小値も 2 つを見るだけで答える。</p></li>
             <li><a href="visualizer/sparse-table-2d/">2 次元スパーステーブル (長方形の最小値)</a><p>縦 2^i × 横 2^j の区画の最小値を全部の段について求めておくと、長方形の最小値は、重なりを許した 4 つの区画の最小値になる。</p></li>
+            <li><a href="visualizer/static-range-frequency/">区間の中の個数 (静的)</a><p>区間 [l, r) に x が何個あるかを、値ごとに並べた「場所の表」の二分探索で答える。</p></li>
             <li><a href="visualizer/swag/">SWAG (キューの最小値)</a><p>2 本のスタックでキューを作り、先頭からの取り出しと末尾への追加をしながら、全体の最小値をいつでも O(1) で答える。</p></li>
             <li><a href="visualizer/union-find/">Union-Find</a><p>グループを 1 つにまとめることと、同じグループかの判定を、木の根を比べるだけで高速に行う。</p></li>
             <li><a href="visualizer/wavelet-matrix/">Wavelet Matrix</a><p>値を上の桁から 1 ビットずつ見て、0 のものを前、1 のものを後ろへ順序を保って並べ替えた表を作る。区間の k 番目に小さい値が、桁の数だけ下りるだけで求まる。</p></li>
@@ -135,26 +138,49 @@
         <h2>数学</h2>
         <ul class="pages">
             <li><a href="visualizer/adaptive-simpson/">適応的シンプソン法 (数値積分)</a><p>関数を放物線で近似して面積を求める。半分に分けて計算し直した値との差が大きいところだけを、さらに細かく分ける。</p></li>
+            <li><a href="visualizer/bareiss/">整数だけで求める行列式 (Bareiss)</a><p>掃き出しで分数を出さず、最後まで整数のまま行列式を求める。割り算は、必ず割り切れる。</p></li>
             <li><a href="visualizer/berlekamp-massey/">Berlekamp–Massey 法 (最短の線形漸化式)</a><p>先頭から 1 項ずつ見て、今の漸化式の予想とのずれ d を計算する。ずれがあれば、前にずれが出たときの漸化式を d に合わせて引いて直す。</p></li>
+            <li><a href="visualizer/binomial/">二項係数 (階乗の前計算)</a><p>階乗とその逆元を表にしておくと、C(n, k) mod p が掛け算 2 回で求まる。</p></li>
+            <li><a href="visualizer/binomial-arbitrary-mod/">二項係数 (任意の mod)</a><p>m を素数のべき p^q に分け、階乗から p の倍数を取り除いて計算する。最後に中国剰余定理でまとめる。</p></li>
+            <li><a href="visualizer/bit-matrix/">F2 の連立方程式 (ビット行列の掃き出し)</a><p>0 と 1 だけの世界 (足し算が XOR) の連立方程式を、行どうしの XOR で解く。64 列をまとめて 1 回で計算できる。</p></li>
             <li><a href="visualizer/bitwise-convolution/">and / or / xor の畳み込み (ゼータ変換とアダマール変換)</a><p>添字をビットの集合とみて、部分集合の和をとる変換 (ゼータ変換) をすると、or の畳み込みが各点の積になる。and と xor も同じ形の変換でできる。</p></li>
+            <li><a href="visualizer/conjugate-gradient/">共役勾配法</a><p>連立方程式 A x = b を、「谷底を探す問題」に直して解く。N 次元なら、多くても N 歩で谷底に着く。</p></li>
             <li><a href="visualizer/convolution/">畳み込み (数論変換)</a><p>多項式を 2^k 個の点での値に直し、値どうしを掛けて、多項式に戻す。値への変換は、偶数番と奇数番に分けて O(N log N) でできる。</p></li>
             <li><a href="visualizer/crt/">中国剰余定理 (CRT)</a><p>「x を m_i で割った余りが r_i」をいくつも満たす x を、2 つずつ拡張ユークリッドの互除法でまとめて求める。</p></li>
+            <li><a href="visualizer/cubic-spline/">3 次スプライン補間</a><p>点を全部通る、なめらかな曲線を引く。区間ごとに 3 次式を使い、つなぎ目の傾きと曲がり方をそろえる。</p></li>
             <li><a href="visualizer/discrete-log/">離散対数 (Baby-step Giant-step)</a><p>a を何乗すると b になるか (mod p) を、√p 歩の小さい歩みと √p 歩の大きい歩みで挟み撃ちにして求める。</p></li>
+            <li><a href="visualizer/durand-kerner/">多項式の根を全部求める (Durand–Kerner 法)</a><p>複素数の根 N 個を、いっせいに近づける。それぞれの点が、ほかの点から遠ざかりながら根に集まっていく。</p></li>
             <li><a href="visualizer/enumerate-quotients/">商の列挙 (floor(N / i) の値ごとの区間)</a><p>floor(N / i) がとる値は O(√N) 種類しかない。同じ値になる i はひとつながりの区間になり、その右端は floor(N / floor(N / i)) で求まる。</p></li>
             <li><a href="visualizer/floor-sum/">floor sum</a><p>Σ floor((a i + b) / m) を、a と b を m で割った余りに減らしては、縦と横を入れ替える、をくり返して O(log) で求める。</p></li>
+            <li><a href="visualizer/fps/">べき級数の逆元 (ニュートン法)</a><p>f × g = 1 となる g を、正しい項の数を 1, 2, 4, 8, … と倍にしながら求める。</p></li>
             <li><a href="visualizer/gaussian-elimination/">ガウスの消去法 (連立一次方程式)</a><p>1 つの式を何倍かしてほかの式から引くことをくり返し、変数を 1 つずつ消して連立一次方程式を解く。</p></li>
             <li><a href="visualizer/gcd-convolution/">GCD 畳み込み</a><p>「d の倍数の添字の和」に直すと、gcd の畳み込みは同じ場所どうしの掛け算になる。変換も逆変換も、素数ごとに値を移すだけ。</p></li>
+            <li><a href="visualizer/kth-root/">整数の K 乗根</a><p>x を K 乗しても A を超えない最大の整数 x を、二分探索で求める。小数の計算に頼らないので、誤差がない。</p></li>
             <li><a href="visualizer/lagrange-interpolation/">ラグランジュ補間</a><p>点 (x_i, y_i) を通る多項式を、「x_i で 1、ほかの点で 0」になる基底 L_i(x) を使って Σ y_i L_i(x) と表す。</p></li>
             <li><a href="visualizer/linear-sieve/">線形篩 (最小の素因数)</a><p>N 以下のすべての数の「いちばん小さい素因数」を、どの合成数にもちょうど 1 回だけ書き込んで求める。</p></li>
+            <li><a href="visualizer/lu-decomposition/">LU 分解</a><p>行列を、下三角 L と上三角 U の積に直しておくと、右辺が変わるたびに O(N^2) で連立方程式が解ける。</p></li>
             <li><a href="visualizer/lucas/">Lucas の定理 (二項係数 mod p)</a><p>p が小さい素数のとき、n と k を p 進数で書き、桁ごとの二項係数を掛ければ C(n, k) mod p が求まる。</p></li>
+            <li><a href="visualizer/matrix/">行列累乗</a><p>漸化式を行列の掛け算で表すと、N 回分の計算が 2 乗のくり返しで O(log N) 回にまとまる。</p></li>
             <li><a href="visualizer/miller-rabin/">Miller–Rabin 素数判定</a><p>n − 1 = d · 2^s と分け、a^d, a^(2d), ..., a^(2^(s−1) d) を調べる。n が素数なら、1 か n − 1 が決まった形で現れる。</p></li>
+            <li><a href="visualizer/mod-sqrt/">平方剰余の平方根 (Tonelli–Shanks)</a><p>素数 p を法として、x^2 ≡ a となる x を求める。p − 1 を 2 で割り切れるだけ割っておくのが鍵になる。</p></li>
+            <li><a href="visualizer/nimber/">ニムの積 (nimber)</a><p>XOR を足し算とする世界の掛け算。0〜15 の 16 個だけで、割り算までできる「体」になっている。</p></li>
             <li><a href="visualizer/partition-number/">分割数 (オイラーの五角数定理)</a><p>n を正の整数の和に分ける方法の数は、五角数だけ前の値を、符号を 2 つずつ変えながら足し引きすると求まる。</p></li>
             <li><a href="visualizer/pollard-rho/">Pollard の ρ 法 (素因数分解)</a><p>x ← x² + c (mod n) の列は、n の素因数 p で割った余りで見るといずれ輪になる。2 倍の速さで追いかけ、差と n の gcd をとると p が見つかる。</p></li>
+            <li><a href="visualizer/power-iteration/">べき乗法 (一番大きい固有値)</a><p>ベクトルに行列を掛け続けると、一番よく伸びる向きにそろっていく。その伸びる倍率が、一番大きい固有値になる。</p></li>
             <li><a href="visualizer/prime/">素数の列挙 (エラトステネスの篩)</a><p>小さい素数から順に、その倍数を消していく。最後まで消えずに残った数が素数である。</p></li>
+            <li><a href="visualizer/prime-count/">素数の個数 (Lucy の方法)</a><p>N 以下の素数の個数を、素数を全部並べずに求める。⌊N / i⌋ の形の数だけを、まとめてふるいにかける。</p></li>
             <li><a href="visualizer/primitive-root/">原始根</a><p>g をかけ続けると 1〜p−1 を全部通る数を探す。p − 1 の素因数ごとに 1 回ずつべき乗を計算するだけで確かめられる。</p></li>
             <li><a href="visualizer/segmented-sieve/">区間ふるい (エラトステネスの区間版)</a><p>√R までの素数を普通のふるいで求め、その倍数を区間 [L, R) から消す。残った数が区間の素数になる。</p></li>
+            <li><a href="visualizer/simplex/">線形計画法 (単体法)</a><p>1 次式の条件の中で、1 次式を最大にする。条件が作る多角形の頂点を、値がよくなる方へたどっていく。</p></li>
             <li><a href="visualizer/stern-brocot/">Stern-Brocot 木</a><p>すべての正の分数が 1 回ずつ現れる二分探索木。2 つの分数の分子どうし、分母どうしを足すと、その間の分数ができる。</p></li>
+            <li><a href="visualizer/stirling-numbers/">スターリング数</a><p>N 個のものを K 組に分ける方法の数。最後の 1 個をどこに入れるかで、表が 1 行ずつ埋まる。</p></li>
+            <li><a href="visualizer/strassen/">シュトラッセンの行列積</a><p>2 × 2 のブロックの掛け算を、8 回ではなく 7 回で済ませる。再帰すると、3 乗より速い行列積になる。</p></li>
+            <li><a href="visualizer/subset-convolution/">部分集合の畳み込み</a><p>集合 S を、重ならない 2 つの部分に分ける方法全部についての和を、要素の個数で層に分けて求める。</p></li>
+            <li><a href="visualizer/tetration/">べき乗の塔 (テトレーション)</a><p>a^(a^(a^…)) を m で割った余りを、オイラーの定理で指数を小さくしながら求める。</p></li>
+            <li><a href="visualizer/totient-sum/">オイラー関数の和</a><p>φ(1) + φ(2) + … + φ(N) を、全部の φ を求めずに計算する。「商が同じところ」をまとめるのが鍵になる。</p></li>
+            <li><a href="visualizer/tridiagonal-solver/">三重対角の連立方程式 (トーマス法)</a><p>隣どうしの変数だけがつながる連立方程式を、行って戻るだけの O(N) で解く。</p></li>
             <li><a href="visualizer/xor-basis/">XOR 基底</a><p>たくさんの数から、XOR で同じ数を全部作れる、できるだけ少ない数の組を取り出す。</p></li>
+            <li><a href="visualizer/zobrist-hash/">Zobrist ハッシュ (集合のハッシュ)</a><p>値ごとに乱数を割り当て、集合の値を XOR でまとめる。2 つの集合が等しいかを、数 1 つの比較で判定できる。</p></li>
         </ul>
     </section>
     <section>
@@ -163,11 +189,14 @@
             <li><a href="visualizer/argsort/">偏角ソート</a><p>角度を計算せず、上下どちらの半分にあるかと、外積の符号だけで、点を原点のまわりの角度順に並べる。</p></li>
             <li><a href="visualizer/circle-polygon-intersection/">円と多角形の共通部分の面積</a><p>多角形を「円の中心と 1 本の辺」の三角形に分け、三角形ごとに円との共通部分の符号つき面積を足す。</p></li>
             <li><a href="visualizer/circle-tangents/">2 円の共通接線</a><p>接線に垂直な単位ベクトル n を未知数にすると、条件は n との内積 1 つだけになる。外接線 2 本と内接線 2 本が同じ式で求まる。</p></li>
+            <li><a href="visualizer/circle-union-area/">円の和集合の面積</a><p>いくつかの円を重ねた図形の面積を、外側に見えている弧だけを 1 周分ずつ足して、正確に求める。</p></li>
             <li><a href="visualizer/closest-pair/">最近点対</a><p>平面の点の中で、いちばん近い 2 点を分割統治で見つける。境目の近くでは、少しの点だけを比べればよい。</p></li>
             <li><a href="visualizer/convex-hull/">凸包 (Andrew の方法)</a><p>平面上の点を全部囲む、最小の凸多角形を求める。左から右へ 2 回なぞるだけで済む。</p></li>
             <li><a href="visualizer/convex-layers/">凸包の層 (玉ねぎの皮むき)</a><p>残っている点の凸包を求め、その周の上にある点を 1 つの層として取り除く。点がなくなるまでこれをくり返す。</p></li>
             <li><a href="visualizer/convex-polygon-cut/">凸多角形の切断</a><p>凸多角形を直線で切り、直線の左側に残る部分を、頂点を 1 周見るだけで求める。</p></li>
+            <li><a href="visualizer/convex-polygon-distance/">凸多角形どうしの距離</a><p>2 つの凸多角形の距離を、「差の多角形」と原点の距離に直す。重なっていれば 0 になる。</p></li>
             <li><a href="visualizer/convex-polygon-intersection/">凸多角形の共通部分 (Sutherland–Hodgman)</a><p>多角形 A を、B の辺を延ばした直線で 1 本ずつ切っていく。B の全部の辺で切り終えた残りが共通部分になる。</p></li>
+            <li><a href="visualizer/convex-polygon-tangent/">点から凸多角形への接線</a><p>外の点 Q から見て一番右の頂点と一番左の頂点を、周を二分探索して O(log N) で見つける。</p></li>
             <li><a href="visualizer/delaunay-triangulation/">ドロネー三角形分割 (Bowyer–Watson 法)</a><p>点を 1 つずつ足し、外接円の中に新しい点が入ってしまう三角形を消して、できた穴をその点につなぎ直す。</p></li>
             <li><a href="visualizer/dynamic-convex-hull/">点の追加ができる凸包</a><p>上側と下側の凸包を x の順に並べて持ち、新しい点の両隣から、へこむ点を取り除いていく。</p></li>
             <li><a href="visualizer/ear-clipping/">耳の切り落とし (多角形の三角形分割)</a><p>多角形の「耳」を見つけて三角形として切り落とすことを、三角形が 1 つになるまでくり返す。</p></li>
@@ -177,6 +206,7 @@
             <li><a href="visualizer/max-points-in-circle/">半径 r の円に入る点の最大数 (角度の掃引)</a><p>いちばん多く点を入れる円は、ある点を円周の上に通るように動かせる。その点のまわりで円を回し、ほかの点が入る角度の区間を掃引する。</p></li>
             <li><a href="visualizer/minkowski-sum/">ミンコフスキー和 (凸多角形)</a><p>2 つの凸多角形の辺を、向き (偏角) の順にマージして並べ直すと、和の多角形の周になる。</p></li>
             <li><a href="visualizer/polygon/">点と多角形の内外判定</a><p>点から右へ伸ばした半直線が、多角形の辺と何回交わるかを数える。奇数回なら内側。</p></li>
+            <li><a href="visualizer/polygon-union-area/">多角形の和集合の面積</a><p>いくつかの多角形を重ねた図形の面積を、「外側に見えている辺」だけを足して求める。</p></li>
             <li><a href="visualizer/rectangle-union/">長方形の和集合の面積 (走査線)</a><p>縦線を左から右へ動かし、帯ごとに「縦に覆われている長さ × 帯の幅」を足す。覆われた長さは、y を座標圧縮したセグメント木で保つ。</p></li>
             <li><a href="visualizer/rotating-calipers/">キャリパー法 (凸多角形の直径)</a><p>凸多角形のいちばん遠い 2 頂点を、2 本の平行な線ではさみながら一周回して O(N) で見つける。</p></li>
             <li><a href="visualizer/segment-intersection/">線分の交差判定</a><p>2 本の線分が交わるかを、外積の符号 (左にあるか右にあるか) だけで判定する。</p></li>

@@ -1,7 +1,7 @@
 const Module = {};
 
 Viz.define({
-    inputHelp: '足す順に、点「x y」を 1 行ずつ (12 個まで、0〜20、重複なし) 。',
+    inputHelp: '足す順に、点「x y」を 1 行ずつ (12 個まで、0〜20、重複なし)。',
     presets: [
         {
             name: '基本の例',

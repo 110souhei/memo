@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>部分集合の畳み込み ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>部分集合の畳み込み</h1>
+    <p>集合 S を、重ならない 2 つの部分に分ける方法全部についての和を、要素の個数で層に分けて求める。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-active" aria-hidden="true"></span>いま求めた層</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>答えとして読む値</li>
+<li><span class="key k-cell s-off" aria-hidden="true"></span>重なる組の混ざった、使わない値</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="rank">f と g を、要素の個数ごとの層に分ける</span><span class="line" data-key="zeta">層ごとにゼータ変換する (部分集合の和にする)</span><span class="line" data-key="mul">集合 S ごとに: H(k, S) = Σ F(i, S) × G(k − i, S)</span><span class="line" data-key="mobius">H を層ごとにメビウス変換で元に戻す</span><span class="line" data-key="pick">h(S) = H(|S|, S) を取り出す</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>N 個の要素の部分集合に値を付けた 2 つの表 f, g がある。どの集合 S についても、h(S) = Σ f(T) g(S ＼ T) (T は S の部分集合全部) を求める。定義どおりに計算すると O(3^N) かかる。</p>
+<p>ゼータ変換 (部分集合の和) をしてから掛けると、T ∪ U = S となる組 (T, U) の和、つまり OR 畳み込みになる。しかし、これには T と U が重なる組も混ざってしまう。</p>
+<p>T と U が重ならないことは、|T| + |U| = |T ∪ U| と同じである。そこで f を、要素の個数 |T| ごとに層に分け、層ごとにゼータ変換する。層 i の f と層 j の g の積を、層 i + j に足し、最後に元に戻してから、|S| = i + j の所だけを読めば、重ならない組の和だけが残る。</p>
+    <p>計算量: O(2^N N^2)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>ゼータ変換</code></dt>
+        <dd>どの集合の値も、その部分集合の値の和に置き換える変換。</dd>
+        <dt><code>メビウス変換</code></dt>
+        <dd>ゼータ変換の逆。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/subset_convolution" target="_blank" rel="noopener">Library Checker - Subset Convolution</a><span class="note">そのまま解ける</span></li>
+        <li><a href="https://atcoder.jp/contests/abc321/tasks/abc321_g" target="_blank" rel="noopener">ABC321 G - Electric Circuit</a><span class="note">連結な分け方だけを数えるときの引き算が、この形になる</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

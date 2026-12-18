@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に「N M s t」(2≦N≦5, M≦7)、続けて M 行「u v lo hi」(0≦lo≦hi≦4)。',
+    inputHelp: '1 行目に「頂点数 辺数 s t」、続けて有向辺「u v 下限 上限」を 1 行ずつ (0-indexed、5 頂点、7 辺まで、上限は 4 以下)。',
     presets: [
         {
             name: '基本の例',

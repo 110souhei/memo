@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>シュトラッセンの行列積 ビジュアライザ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="../common/views.css">
+</head>
+<body>
+<header class="page-head">
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
+    <h1>シュトラッセンの行列積</h1>
+    <p>2 × 2 のブロックの掛け算を、8 回ではなく 7 回で済ませる。再帰すると、3 乗より速い行列積になる。</p>
+</header>
+<main class="layout">
+    <div class="col-main">
+        <div class="toolbar">
+            <label for="preset">データ</label>
+            <select id="preset"></select>
+            <button type="button" id="btn-random">ランダム</button>
+        </div>
+        <div class="controls">
+            <button type="button" id="btn-first">最初</button>
+            <button type="button" id="btn-prev">戻る</button>
+            <button type="button" id="btn-play" class="primary">再生</button>
+            <button type="button" id="btn-next">進む</button>
+            <button type="button" id="btn-last">最後</button>
+            <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
+            <output id="step-count"></output>
+            <span class="speed"><label for="speed">速さ</label>
+            <select id="speed">
+                <option value="2200">遅い</option>
+                <option value="1200" selected>ふつう</option>
+                <option value="500">速い</option>
+            </select></span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="canvas" id="main-view"></div>
+        <ul class="legend"><li><span class="key k-cell s-range" aria-hidden="true"></span>いま使うブロック</li>
+<li><span class="key k-cell s-active" aria-hidden="true"></span>いま求めた値</li>
+<li><span class="key k-cell s-done" aria-hidden="true"></span>求まった C</li></ul>
+        <p class="hint">← → キーで 1 ステップずつ、スペースキーで再生と停止。</p>
+        <details class="editor">
+            <summary>自分で入力する</summary>
+            <label for="graph-input" id="input-help"></label>
+            <textarea id="graph-input" rows="7" spellcheck="false"></textarea>
+            <p id="input-error" class="error" role="alert"></p>
+            <button type="button" id="btn-apply">この入力で始める</button>
+        </details>
+    </div>
+    <div class="col-side">
+        <section>
+            <h2>疑似コード</h2>
+            <pre id="pseudo" tabindex="0" aria-label="疑似コード"><span class="line" data-key="split">A と B を 2 × 2 のブロックに分ける</span><span class="line" data-key="m1">M1 = (A11 + A22)(B11 + B22)</span><span class="line" data-key="m2">M2 = (A21 + A22) B11</span><span class="line" data-key="m3">M3 = A11 (B12 − B22)</span><span class="line" data-key="m4">M4 = A22 (B21 − B11)</span><span class="line" data-key="m5">M5 = (A11 + A12) B22</span><span class="line" data-key="m6">M6 = (A21 − A11)(B11 + B12)</span><span class="line" data-key="m7">M7 = (A12 − A22)(B21 + B22)</span><span class="line" data-key="c11">C11 = M1 + M4 − M5 + M7</span><span class="line" data-key="c12">C12 = M3 + M5</span><span class="line" data-key="c21">C21 = M2 + M4</span><span class="line" data-key="c22">C22 = M1 − M2 + M3 + M6</span></pre>
+        </section>
+        <div id="side-views" class="col-side"></div>
+    </div>
+</main>
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>N × N の行列の積 C = A B を求める。定義どおりに計算すると O(N^3) かかる。</p>
+<p>A と B を縦横半分に分け、4 つのブロック A11, A12, A21, A22 とする。C の各ブロックを素直に計算すると、半分の大きさの積が 8 回要る。シュトラッセンは、ブロックの和と差をうまく作れば、7 回の積 M1〜M7 の足し引きだけで C の 4 ブロックが全部求まることを見つけた。</p>
+<p>足し算は O(N^2) で済むので、掛け算が 1 回減る方が得になる。再帰すると、掛け算の回数は N が 2 倍になるごとに 7 倍で、O(N^(log2 7)) ≒ O(N^2.81) になる。小さい行列では素直な方法の方が速いので、ある大きさからは普通に掛ける。</p>
+    <p>計算量: O(N^2.81)</p>
+</section>
+<section class="notes" id="notes">
+    <h2>用語</h2>
+    <dl>
+        <dt><code>ブロック</code></dt>
+        <dd>行列を長方形に区切った一部分。行列を 1 つの数のように扱える。</dd>
+    </dl>
+    <h2>練習問題</h2>
+    <ul class="problems">
+        <li><a href="https://judge.yosupo.jp/problem/matrix_product" target="_blank" rel="noopener">Library Checker - Matrix Product</a><span class="note">そのまま解ける (N ≦ 1024)</span></li>
+    </ul>
+</section>
+    <script src="../common/helpers.js"></script>
+    <script src="../common/views.js"></script>
+    <script src="../common/core.js"></script>
+    <script src="algo.js"></script>
+</body>
+</html>

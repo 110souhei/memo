@@ -1,5 +1,5 @@
 Viz.define({
-    inputHelp: '1 行目に「頂点数」を数, 続けて「add u v」「del u v」「conn u v」を 1 行ずつ (0-indexed、対称に注意)。',
+    inputHelp: '1 行目に頂点数 N (2〜6)。2 行目から「add u v」(辺を足す)、「del u v」(辺を消す)、「conn u v」(つながっているか) を 1 行ずつ (8 個まで)。',
     presets: [
         {
             name: '基本の例',
