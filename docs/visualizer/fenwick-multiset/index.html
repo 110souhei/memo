@@ -10,17 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Fenwick 木の多重集合</h1>
     <p>値ごとの個数を Fenwick 木で持つと、「x より小さいものの個数」と「小さい方から k 番目」が O(log N) でわかる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>0 以上 N 未満の整数の多重集合 (同じ値を何個でも入れられる) について、追加、削除、「x より小さいものの個数」(rank)、「小さい方から k 番目」(kth、0 番目から) に答える。</p>
-<p>値 x の個数 cnt[x] を Fenwick 木で持つ。bit[i] は、値 i − lowbit(i) から i − 1 までの個数の和である。rank(x) は cnt[0] + … + cnt[x − 1] なので、Fenwick 木の先頭からの和になる。</p>
-<p>kth(k) は二分探索でも求まるが、Fenwick 木の形を使うと 1 回の降下で済む。位置 pos = 0 から始めて、幅 w = N/2, N/4, …, 1 の順に、区間 [pos, pos + w) の個数 bit[pos + w] を見る。それが k 以下なら、答えはその区間より右にあるので、k からその個数を引いて pos を w だけ進める。最後の pos が答えになる。</p>
-    <p>計算量: 1 操作あたり O(log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -36,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -66,7 +59,14 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>0 以上 N 未満の整数の多重集合 (同じ値を何個でも入れられる) について、追加、削除、「x より小さいものの個数」(rank)、「小さい方から k 番目」(kth、0 番目から) に答える。</p>
+<p>値 x の個数 cnt[x] を Fenwick 木で持つ。bit[i] は、値 i − lowbit(i) から i − 1 までの個数の和である。rank(x) は cnt[0] + … + cnt[x − 1] なので、Fenwick 木の先頭からの和になる。</p>
+<p>kth(k) は二分探索でも求まるが、Fenwick 木の形を使うと 1 回の降下で済む。位置 pos = 0 から始めて、幅 w = N/2, N/4, …, 1 の順に、区間 [pos, pos + w) の個数 bit[pos + w] を見る。それが k 以下なら、答えはその区間より右にあるので、k からその個数を引いて pos を w だけ進める。最後の pos が答えになる。</p>
+    <p>計算量: 1 操作あたり O(log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>lowbit(i)</code></dt>

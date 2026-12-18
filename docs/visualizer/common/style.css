@@ -71,18 +71,18 @@ body {
 .page-head,
 .layout,
 .notes {
-    max-width: 1240px;
+    max-width: 1480px;
     margin-inline: auto;
     padding-inline: 20px;
 }
 
 .page-head {
-    padding-top: 24px;
+    padding-top: 16px;
 }
 
 .page-head p {
     color: var(--ink-2);
-    margin: 4px 0 16px;
+    margin: 2px 0 12px;
 }
 
 /* タイトル */
@@ -91,7 +91,7 @@ h1 {
     font-weight: bold;
     font-size: 24px;
     line-height: 1.3;
-    margin: 0 0 6px;
+    margin: 0 0 4px;
 }
 
 h2 {
@@ -185,9 +185,12 @@ textarea {
     margin-bottom: 10px;
 }
 .controls input[type="range"] {
-    flex: 1 1 160px;
-    min-width: 120px;
+    flex: 1 1 100px;
+    min-width: 100px;
     accent-color: var(--ink);
+}
+.speed {
+    white-space: nowrap;
 }
 #step-count {
     font-family: var(--mono);
@@ -236,7 +239,7 @@ ul.legend li {
 /* メッセージ */
 
 .message {
-    min-height: 5.1em;
+    min-height: 4.3em;
     margin: 8px 0;
     padding: 10px 14px;
     background: var(--surface);
@@ -308,7 +311,7 @@ ul.legend li {
 /* 注釈 */
 
 .notes {
-    padding-block: 28px 48px;
+    padding-block: 8px 48px;
 }
 .notes dl {
     display: grid;

@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>0-1 BFS</h1>
     <p>辺のコストが 0 か 1 だけのグラフの最短距離を、両端キューを使って、優先度付きキューなしで求める。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>すべての辺のコストが 0 か 1 のグラフで、出発点から各頂点への最短距離を求める。迷路で「壁を壊す回数」を最小にする問題などがこの形になる。</p>
-<p>両端キュー (前にも後ろにも入れられるキュー) に、距離の小さい順に頂点を並べておく。先頭の頂点 (距離 d) から、コスト 0 の辺で行ける頂点は距離が d のままなので前に、コスト 1 の辺で行ける頂点は距離が d + 1 なので後ろに入れる。こうすると、キューの中の距離はいつも d か d + 1 だけで、小さい順に並んだままになる。</p>
-    <p>計算量: O(N + M)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -66,7 +60,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>すべての辺のコストが 0 か 1 のグラフで、出発点から各頂点への最短距離を求める。迷路で「壁を壊す回数」を最小にする問題などがこの形になる。</p>
+<p>両端キュー (前にも後ろにも入れられるキュー) に、距離の小さい順に頂点を並べておく。先頭の頂点 (距離 d) から、コスト 0 の辺で行ける頂点は距離が d のままなので前に、コスト 1 の辺で行ける頂点は距離が d + 1 なので後ろに入れる。こうすると、キューの中の距離はいつも d か d + 1 だけで、小さい順に並んだままになる。</p>
+    <p>計算量: O(N + M)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>両端キュー (deque)</code></dt>

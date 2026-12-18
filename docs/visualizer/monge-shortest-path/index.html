@@ -10,18 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Monge な重みの最短路 (簡易版 LARSCH)</h1>
     <p>重みが Monge なら、最短路の直前の頂点は右へ行くほど右にずれる。分割統治で、調べる辺を O(N log N) 本に減らす。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>頂点 0, 1, ..., N があり、i &lt; j の全部の組に重み w(i, j) の辺 i → j がある。0 から各頂点への最短距離 d[j] = min_{i &lt; j} (d[i] + w(i, j)) を求める。列を区間に区切るときのコストの最小化は、この形になる。そのまま計算すると O(N^2) かかる。</p>
-<p>重みが Monge とは、a ≤ b ≤ c ≤ e のとき w(a, c) + w(b, e) ≤ w(a, e) + w(b, c) となることをいう。このとき、j の最短路の直前の頂点 p[j] は、j が増えると減らないように選べる。</p>
-<p>この単調さを使い、区間 [l, r] の両端の p[l] と p[r] がわかっていれば、真ん中 m の p[m] は p[l] から p[r] までだけを調べればよい。ただし d[i] が決まってからでないと i からの辺は使えないので、左半分を先に解き、左半分の頂点から r への辺を調べてから、右半分を解く。</p>
-<p>このページの例は、高さ h の足場を跳ぶ問題で、w(i, j) = (h[j] − h[i])^2 + C。h が小さい順に並んでいれば Monge になる。</p>
-    <p>計算量: O(N log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -37,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -68,7 +60,15 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>頂点 0, 1, ..., N があり、i &lt; j の全部の組に重み w(i, j) の辺 i → j がある。0 から各頂点への最短距離 d[j] = min_{i &lt; j} (d[i] + w(i, j)) を求める。列を区間に区切るときのコストの最小化は、この形になる。そのまま計算すると O(N^2) かかる。</p>
+<p>重みが Monge とは、a ≤ b ≤ c ≤ e のとき w(a, c) + w(b, e) ≤ w(a, e) + w(b, c) となることをいう。このとき、j の最短路の直前の頂点 p[j] は、j が増えると減らないように選べる。</p>
+<p>この単調さを使い、区間 [l, r] の両端の p[l] と p[r] がわかっていれば、真ん中 m の p[m] は p[l] から p[r] までだけを調べればよい。ただし d[i] が決まってからでないと i からの辺は使えないので、左半分を先に解き、左半分の頂点から r への辺を調べてから、右半分を解く。</p>
+<p>このページの例は、高さ h の足場を跳ぶ問題で、w(i, j) = (h[j] − h[i])^2 + C。h が小さい順に並んでいれば Monge になる。</p>
+    <p>計算量: O(N log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>Monge</code></dt>

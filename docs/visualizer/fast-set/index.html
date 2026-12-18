@@ -10,18 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>64 分木の整数集合</h1>
     <p>整数の集合を 64 個ずつの 01 の塊にまとめ、塊が空かどうかをまた 64 個ずつまとめる。次の要素も前の要素も、数段で見つかる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>0 以上 N 未満の整数の集合について、追加、削除と、「x 以上で最小の要素」(next)、「x 以下で最大の要素」(prev) に答える。</p>
-<p>一番下の段では、整数 x が集合にあるかを 1 ビットで持ち、64 ビットずつ 1 つの語にまとめる。1 つ上の段では、下の段の語が空でないかを 1 ビットで持つ。これを語が 1 つになるまで重ねる。N = 2^24 でも 4 段で済む。</p>
-<p>next(x) では、まず x のいる語の、x 以上の位置に 1 があるかを見る。なければ 1 段上がり、自分より右の語に空でないものがあるかを見る。見つかったら、一番左の 1 を選びながら下の段へ降りる。1 語の中で一番左 (右) の 1 を探すのはビット演算 1 回で済む。</p>
-<p>このページでは、見やすいように 1 語を 4 ビットにした 3 段の木 (N = 48) で見せる。</p>
-    <p>計算量: 1 操作あたり O(log_64 N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -37,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -67,7 +59,15 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>0 以上 N 未満の整数の集合について、追加、削除と、「x 以上で最小の要素」(next)、「x 以下で最大の要素」(prev) に答える。</p>
+<p>一番下の段では、整数 x が集合にあるかを 1 ビットで持ち、64 ビットずつ 1 つの語にまとめる。1 つ上の段では、下の段の語が空でないかを 1 ビットで持つ。これを語が 1 つになるまで重ねる。N = 2^24 でも 4 段で済む。</p>
+<p>next(x) では、まず x のいる語の、x 以上の位置に 1 があるかを見る。なければ 1 段上がり、自分より右の語に空でないものがあるかを見る。見つかったら、一番左の 1 を選びながら下の段へ降りる。1 語の中で一番左 (右) の 1 を探すのはビット演算 1 回で済む。</p>
+<p>このページでは、見やすいように 1 語を 4 ビットにした 3 段の木 (N = 48) で見せる。</p>
+    <p>計算量: 1 操作あたり O(log_64 N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>語</code></dt>

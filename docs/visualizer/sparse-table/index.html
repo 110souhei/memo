@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Sparse Table</h1>
     <p>長さが 2 のべき乗の区間の最小値を全部作っておき、どんな区間の最小値も 2 つを見るだけで答える。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>値が変わらない数列に対して、区間 [l, r) の最小値を何回も聞かれる問題 (静的 RMQ) を解くデータ構造。</p>
-<p>T[k][i] を、位置 i から始まる長さ 2^k の区間の最小値とする。長さ 2^k の区間は、長さ 2^(k-1) の区間 2 つを並べたものなので、短い方から順に作れる。質問の区間は、長さ 2^k の区間を左端と右端に合わせて 2 つ置けば、すき間なく覆える。重なっても、min は同じ値を 2 回使ってよいので正しい。</p>
-    <p>計算量: 構築 O(N log N), 1 回の質問 O(1)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -65,7 +59,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>値が変わらない数列に対して、区間 [l, r) の最小値を何回も聞かれる問題 (静的 RMQ) を解くデータ構造。</p>
+<p>T[k][i] を、位置 i から始まる長さ 2^k の区間の最小値とする。長さ 2^k の区間は、長さ 2^(k-1) の区間 2 つを並べたものなので、短い方から順に作れる。質問の区間は、長さ 2^k の区間を左端と右端に合わせて 2 つ置けば、すき間なく覆える。重なっても、min は同じ値を 2 回使ってよいので正しい。</p>
+    <p>計算量: 構築 O(N log N), 1 回の質問 O(1)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>冪等 (べきとう)</code></dt>

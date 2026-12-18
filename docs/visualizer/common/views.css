@@ -159,9 +159,9 @@ table.grid td.s-cur      { outline: 2px solid var(--ink); outline-offset: -2px; 
 
 /* 定義 */
 .definition {
-    max-width: 1240px;
-    margin: 0 auto 20px;
-    padding-inline: 20px;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 28px 20px 0;
 }
 .definition p {
     max-width: 52em;
@@ -179,14 +179,17 @@ table.grid td.s-cur      { outline: 2px solid var(--ink); outline-offset: -2px; 
     font-size: 13px;
     margin-left: 8px;
 }
-.back { font-size: 13px; margin: 0 0 4px; }
+.page-head .back { display: flex; flex-wrap: wrap; gap: 0 16px; font-size: 13px; margin: 0 0 4px; }
+
+/* 操作と説明と図が、1 つの画面に収まるようにする */
+#main-view svg.viz { max-height: max(300px, calc(100vh - 318px)); }
 
 .definition h2,
 .notes h2 { margin-top: 20px; }
 .definition h2 { margin-top: 0; }
 #main-view:has(table),
 #main-view:has(.chips) { padding: 16px; }
-.catalog { max-width: 1240px; margin-inline: auto; padding: 0 20px 48px; display: grid; gap: 24px; }
+.catalog { max-width: 1480px; margin-inline: auto; padding: 0 20px 48px; display: grid; gap: 24px; }
 .pages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px 24px; }
 .pages a { font-weight: 700; }
 .pages p { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
@@ -195,3 +198,7 @@ table.grid td.s-cur      { outline: 2px solid var(--ink); outline-offset: -2px; 
 #main-view table.grid { font-size: 16px; }
 #main-view table.grid th,
 #main-view table.grid td { min-width: 38px; height: 38px; }
+/* 行が多い表は、画面に収まるように小さくする */
+#main-view table.grid:has(tr:nth-child(12)) { font-size: 13px; line-height: 1.2; }
+#main-view table.grid:has(tr:nth-child(12)) th,
+#main-view table.grid:has(tr:nth-child(12)) td { min-width: 28px; height: 22px; }

@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Functional グラフ (行き先が 1 つのグラフ)</h1>
     <p>どの頂点からも辺が 1 本だけ出ているグラフは、閉路に木がぶら下がった形になる。各頂点から閉路までの距離と、行き着く閉路を求める。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>各頂点 v に行き先 a[v] が 1 つだけあるグラフを Functional グラフという。どの頂点から行き先をたどっても、いずれ閉路に入って回り続ける。つながった部分ごとに閉路がちょうど 1 つあり、そこに木がぶら下がった形 (ρ の形) になる。</p>
-<p>未訪問の頂点から行き先をたどり、通った頂点を道に積む。今回の道の上の頂点に戻ってきたら、そこから先が新しい閉路である。前に調べ終えた頂点に着いたら止まる。最後に道を逆順に見て、「閉路までの距離 = 次の頂点の距離 + 1」で決めていく。</p>
-    <p>計算量: O(N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -66,7 +60,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>各頂点 v に行き先 a[v] が 1 つだけあるグラフを Functional グラフという。どの頂点から行き先をたどっても、いずれ閉路に入って回り続ける。つながった部分ごとに閉路がちょうど 1 つあり、そこに木がぶら下がった形 (ρ の形) になる。</p>
+<p>未訪問の頂点から行き先をたどり、通った頂点を道に積む。今回の道の上の頂点に戻ってきたら、そこから先が新しい閉路である。前に調べ終えた頂点に着いたら止まる。最後に道を逆順に見て、「閉路までの距離 = 次の頂点の距離 + 1」で決めていく。</p>
+    <p>計算量: O(N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>閉路までの距離</code></dt>

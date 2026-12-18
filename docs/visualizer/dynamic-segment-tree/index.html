@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>動的セグメント木 (使う添字の分だけ頂点を作る)</h1>
     <p>頂点 1 つに添字 1 つを持たせ、値を入れた添字の分だけ頂点を作る。区間は根で [0, N)、子で半分ずつなので、深さは log N で収まる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>長さ N が 10^18 のように大きく、先に座標圧縮もできないとき、普通のセグメント木は配列を作れない。動的セグメント木は、値を入れた添字の分だけ頂点を作る。</p>
-<p>このライブラリでは、1 つの頂点が 1 つの添字とその値を持ち、頂点の区間は根で [0, N)、左の子で [l, m)、右の子で [m, r) (m は真ん中) とする。添字 p を入れるとき、p が左半分なら左の子へ、右半分なら右の子へ下り、空いた場所に頂点を作る。「左の子孫の添字 &lt; 自分の添字 &lt; 右の子孫の添字」を保つため、下りる途中で自分の添字と入れ替えることがある。各頂点は部分木の値の和を持ち、区間の和は根から下りて求める。</p>
-    <p>計算量: 更新・取得とも O(log N)、メモリ O(触った添字の数)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -64,7 +58,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>長さ N が 10^18 のように大きく、先に座標圧縮もできないとき、普通のセグメント木は配列を作れない。動的セグメント木は、値を入れた添字の分だけ頂点を作る。</p>
+<p>このライブラリでは、1 つの頂点が 1 つの添字とその値を持ち、頂点の区間は根で [0, N)、左の子で [l, m)、右の子で [m, r) (m は真ん中) とする。添字 p を入れるとき、p が左半分なら左の子へ、右半分なら右の子へ下り、空いた場所に頂点を作る。「左の子孫の添字 &lt; 自分の添字 &lt; 右の子孫の添字」を保つため、下りる途中で自分の添字と入れ替えることがある。各頂点は部分木の値の和を持ち、区間の和は根から下りて求める。</p>
+    <p>計算量: 更新・取得とも O(log N)、メモリ O(触った添字の数)</p>
+</section>
+<section class="notes" id="notes">
     <h2>練習問題</h2>
     <ul class="problems">
         <li><a href="https://judge.yosupo.jp/problem/point_set_range_composite_large_array" target="_blank" rel="noopener">Library Checker - Point Set Range Composite (Large Array)</a><span class="note">N が 10^9 で、演算が一次関数の合成</span></li>

@@ -10,18 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Lucas の定理 (二項係数 mod p)</h1>
     <p>p が小さい素数のとき、n と k を p 進数で書き、桁ごとの二項係数を掛ければ C(n, k) mod p が求まる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>素数 p で割った余りで、二項係数 C(n, k) を求める。n が p 以上だと、階乗が p の倍数になって逆元がなく、階乗を使う方法ではうまくいかない。</p>
-<p>Lucas の定理によると、n と k を p 進数で n = (… n1 n0)、k = (… k1 k0) と書くとき、C(n, k) ≡ C(n0, k0) × C(n1, k1) × … (mod p) となる。1 つでも n_i &lt; k_i の桁があれば 0 になる。</p>
-<p>理由は、(1 + x)^p ≡ 1 + x^p (mod p) だから。(1 + x)^n は、桁ごとに (1 + x^(p^i))^(n_i) を掛けたものになり、x^k の係数は桁ごとに 1 通りずつ決まる。</p>
-<p>桁は p 未満なので、0 以上 p 未満の範囲の二項係数だけを先に求めておけばよい。パスカルの三角形を p で割った余りで塗ると、同じ形が入れ子になって現れるのも、この定理のためである。</p>
-    <p>計算量: 前計算 O(p^2)、質問 O(log_p n)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -37,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -67,7 +59,15 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>素数 p で割った余りで、二項係数 C(n, k) を求める。n が p 以上だと、階乗が p の倍数になって逆元がなく、階乗を使う方法ではうまくいかない。</p>
+<p>Lucas の定理によると、n と k を p 進数で n = (… n1 n0)、k = (… k1 k0) と書くとき、C(n, k) ≡ C(n0, k0) × C(n1, k1) × … (mod p) となる。1 つでも n_i &lt; k_i の桁があれば 0 になる。</p>
+<p>理由は、(1 + x)^p ≡ 1 + x^p (mod p) だから。(1 + x)^n は、桁ごとに (1 + x^(p^i))^(n_i) を掛けたものになり、x^k の係数は桁ごとに 1 通りずつ決まる。</p>
+<p>桁は p 未満なので、0 以上 p 未満の範囲の二項係数だけを先に求めておけばよい。パスカルの三角形を p で割った余りで塗ると、同じ形が入れ子になって現れるのも、この定理のためである。</p>
+    <p>計算量: 前計算 O(p^2)、質問 O(log_p n)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>パスカルの三角形</code></dt>

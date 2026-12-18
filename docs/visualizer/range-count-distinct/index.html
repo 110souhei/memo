@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>区間の種類数 (オフライン、BIT)</h1>
     <p>p[i] を「同じ値が前に出た位置 + 1」とすると、[l, r) の種類数は「i &lt; r で p[i] ≤ l の個数 − l」。質問を右端の順に並べ、BIT で数える。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>変化しない数列について、区間 [l, r) に現れる値の種類数を答える。</p>
-<p>p[i] を、a[i] と同じ値が i より前に最後に現れた位置 + 1 (なければ 0) とする。i がその値の区間 [l, r) での最初の出現であることは、l ≤ i &lt; r かつ p[i] ≤ l と同じ。i &lt; l のものは p[i] ≤ i &lt; l なので必ず p[i] ≤ l を満たす。よって種類数は「i &lt; r で p[i] ≤ l の個数」から l を引いたものになる。質問を右端 r の順に並べ、i を増やしながら BIT の位置 p[i] に 1 を足すと、「p[i] ≤ l の個数」は BIT の接頭辞和で求まる。</p>
-    <p>計算量: O((N + Q) log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -64,7 +58,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>変化しない数列について、区間 [l, r) に現れる値の種類数を答える。</p>
+<p>p[i] を、a[i] と同じ値が i より前に最後に現れた位置 + 1 (なければ 0) とする。i がその値の区間 [l, r) での最初の出現であることは、l ≤ i &lt; r かつ p[i] ≤ l と同じ。i &lt; l のものは p[i] ≤ i &lt; l なので必ず p[i] ≤ l を満たす。よって種類数は「i &lt; r で p[i] ≤ l の個数」から l を引いたものになる。質問を右端 r の順に並べ、i を増やしながら BIT の位置 p[i] に 1 を足すと、「p[i] ≤ l の個数」は BIT の接頭辞和で求まる。</p>
+    <p>計算量: O((N + Q) log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>BIT (Fenwick 木)</code></dt>

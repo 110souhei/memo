@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>floor sum</h1>
     <p>Σ floor((a i + b) / m) を、a と b を m で割った余りに減らしては、縦と横を入れ替える、をくり返して O(log) で求める。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>Σ_{i=0}^{n-1} floor((a i + b) / m) を求める。これは直線 y = (a x + b) / m の下にある格子点 (x = 0, ..., n - 1、y ≥ 1) の個数でもある。</p>
-<p>a ≥ m なら、floor(a/m) × i の部分は和の公式でまとめて足せるので、a を a mod m に減らせる。b ≥ m も同じで、b を b mod m に減らせる。a, b &lt; m になったら、格子点を数える向きを縦と横で入れ替えると、同じ形で (n, m, a, b) が小さい別の和になる。y_max = a n + b とすると、新しい和は n' = floor(y_max / m), m' = a, a' = m, b' = y_max mod m である。m と a がユークリッドの互除法のように小さくなるので、O(log m) 回で終わる。</p>
-    <p>計算量: O(log m)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -63,7 +57,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>Σ_{i=0}^{n-1} floor((a i + b) / m) を求める。これは直線 y = (a x + b) / m の下にある格子点 (x = 0, ..., n - 1、y ≥ 1) の個数でもある。</p>
+<p>a ≥ m なら、floor(a/m) × i の部分は和の公式でまとめて足せるので、a を a mod m に減らせる。b ≥ m も同じで、b を b mod m に減らせる。a, b &lt; m になったら、格子点を数える向きを縦と横で入れ替えると、同じ形で (n, m, a, b) が小さい別の和になる。y_max = a n + b とすると、新しい和は n' = floor(y_max / m), m' = a, a' = m, b' = y_max mod m である。m と a がユークリッドの互除法のように小さくなるので、O(log m) 回で終わる。</p>
+    <p>計算量: O(log m)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>格子点</code></dt>

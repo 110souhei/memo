@@ -10,18 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>K 番目までの最短路 (Eppstein の考え方)</h1>
     <p>最短路から外れる辺の「遠回りの量」を求めておくと、歩道の長さは、最短の長さに遠回りの量を足したものになる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>重みつき有向グラフで、s から t への歩道の長さを短い順に K 個求める。歩道は、同じ頂点や辺を何度通ってもよい。</p>
-<p>各頂点から t までの最短距離 d を求め、最短路の次の辺を 1 本ずつ選んで木 (最短路木) にする。木にない辺 u → v を通ると、最短の場合より δ = w + d[v] − d[u] (0 以上) だけ長くなる。s から t への歩道は、途中で通る「木にない辺」の列と 1 対 1 に対応し、その長さは d[s] + δ の和になる。木にない辺の間は、木の辺をたどるしかないからである。</p>
-<p>そこで、木にない辺の列を δ の和の小さい順に取り出していく。優先度付きキューから列を 1 つ取り出したら、その続きに 1 本加えた列を入れる。</p>
-<p>ライブラリは、頂点ごとに「木をたどる途中で使える辺」のヒープを永続化して持ち、1 回に入れる候補を 4 個以下にしている。このページでは、加えられる辺を全部入れる簡単な形で見せる。</p>
-    <p>計算量: O((N + M) log N + K log K)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -37,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -68,7 +60,15 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>重みつき有向グラフで、s から t への歩道の長さを短い順に K 個求める。歩道は、同じ頂点や辺を何度通ってもよい。</p>
+<p>各頂点から t までの最短距離 d を求め、最短路の次の辺を 1 本ずつ選んで木 (最短路木) にする。木にない辺 u → v を通ると、最短の場合より δ = w + d[v] − d[u] (0 以上) だけ長くなる。s から t への歩道は、途中で通る「木にない辺」の列と 1 対 1 に対応し、その長さは d[s] + δ の和になる。木にない辺の間は、木の辺をたどるしかないからである。</p>
+<p>そこで、木にない辺の列を δ の和の小さい順に取り出していく。優先度付きキューから列を 1 つ取り出したら、その続きに 1 本加えた列を入れる。</p>
+<p>ライブラリは、頂点ごとに「木をたどる途中で使える辺」のヒープを永続化して持ち、1 回に入れる候補を 4 個以下にしている。このページでは、加えられる辺を全部入れる簡単な形で見せる。</p>
+    <p>計算量: O((N + M) log N + K log K)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>歩道</code></dt>

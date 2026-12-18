@@ -10,17 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>最小共通祖先 (LCA、ダブリング)</h1>
     <p>根つき木の 2 頂点に共通する祖先のうち、いちばん深いものを、2 のべき乗ずつ上る表を使って求める。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>根つき木の頂点 u, v について、両方の祖先 (自分自身も含む) である頂点のうち、いちばん深いものを最小共通祖先 (Lowest Common Ancestor) という。u と v を結ぶパスは LCA を通るので、2 頂点の距離は depth[u] + depth[v] - 2 × depth[LCA] と求まる。</p>
-<p>各頂点の 2^k 個上の祖先を表 up[k][v] に作っておく。2^k 個上は、2^(k-1) 個上のさらに 2^(k-1) 個上なので、小さい k から順に作れる。どんな高さも 2 のべき乗の和なので、O(log N) 回で上れる。</p>
-<p>質問では、まず深い方を上げて深さをそろえる。次に、上った先が違う間だけ、大きい歩幅から順に両方を上げる。すると、2 つは LCA のすぐ下で止まる。</p>
-    <p>計算量: 前計算 O(N log N), 1 回の質問 O(log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -36,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -66,7 +59,14 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>根つき木の頂点 u, v について、両方の祖先 (自分自身も含む) である頂点のうち、いちばん深いものを最小共通祖先 (Lowest Common Ancestor) という。u と v を結ぶパスは LCA を通るので、2 頂点の距離は depth[u] + depth[v] - 2 × depth[LCA] と求まる。</p>
+<p>各頂点の 2^k 個上の祖先を表 up[k][v] に作っておく。2^k 個上は、2^(k-1) 個上のさらに 2^(k-1) 個上なので、小さい k から順に作れる。どんな高さも 2 のべき乗の和なので、O(log N) 回で上れる。</p>
+<p>質問では、まず深い方を上げて深さをそろえる。次に、上った先が違う間だけ、大きい歩幅から順に両方を上げる。すると、2 つは LCA のすぐ下で止まる。</p>
+    <p>計算量: 前計算 O(N log N), 1 回の質問 O(log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>祖先</code></dt>

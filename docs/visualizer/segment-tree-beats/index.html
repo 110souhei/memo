@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Segment Tree Beats (区間 chmin と区間和)</h1>
     <p>各頂点に最大値・2 番目に大きい値・最大値の個数を持つ。chmin で変わるのが最大値だけなら、その頂点で止められる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>数列に「区間 [l, r) の値を x 以下に切り詰める (a_i ← min(a_i, x))」と「区間の和」をくり返す。chmin は普通の遅延評価セグメント木に載らない (和がどれだけ減るかが、区間の中身によるため)。</p>
-<p>各頂点に、和・最大値 max1・2 番目に大きい値 max2 (最大値より真に小さいもののうち最大)・最大値の個数 cnt を持つ。区間を覆う頂点で、max1 ≤ x なら何もしない。max2 &lt; x &lt; max1 なら、変わるのは最大値の cnt 個だけなので、和を (max1 − x) × cnt 減らし max1 = x として止める。max2 ≥ x のときだけ子に進む。子に進むたびに値の種類が減るので、全体でならし O(log^2 N) (chmin だけなら O(log N)) になる。ライブラリは chmax と区間加算も扱う。</p>
-    <p>計算量: 更新はならし O(log^2 N)、取得 O(log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -65,7 +59,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>数列に「区間 [l, r) の値を x 以下に切り詰める (a_i ← min(a_i, x))」と「区間の和」をくり返す。chmin は普通の遅延評価セグメント木に載らない (和がどれだけ減るかが、区間の中身によるため)。</p>
+<p>各頂点に、和・最大値 max1・2 番目に大きい値 max2 (最大値より真に小さいもののうち最大)・最大値の個数 cnt を持つ。区間を覆う頂点で、max1 ≤ x なら何もしない。max2 &lt; x &lt; max1 なら、変わるのは最大値の cnt 個だけなので、和を (max1 − x) × cnt 減らし max1 = x として止める。max2 ≥ x のときだけ子に進む。子に進むたびに値の種類が減るので、全体でならし O(log^2 N) (chmin だけなら O(log N)) になる。ライブラリは chmax と区間加算も扱う。</p>
+    <p>計算量: 更新はならし O(log^2 N)、取得 O(log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>chmin</code></dt>

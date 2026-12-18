@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>二部グラフの判定</h1>
     <p>隣り合う頂点が必ず違う色になるように、2 色で塗り分けられるかを調べる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>無向グラフの頂点を 2 つの組に分けて、すべての辺が違う組の頂点どうしを結ぶようにできるとき、そのグラフを二部グラフという。「隣り合う頂点が違う色になるように 2 色で塗れる」と言い換えられる。二部グラフであることは、長さが奇数の閉路がないことと同じである。</p>
-<p>1 つの頂点の色を決めると、隣の色は反対の色に決まる。そこで、色を決めた頂点から順に隣を塗っていき、すでに塗った隣が同じ色なら、二部グラフではない。つながっていない部分は別々に塗る。</p>
-    <p>計算量: O(N + M)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -67,7 +61,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>無向グラフの頂点を 2 つの組に分けて、すべての辺が違う組の頂点どうしを結ぶようにできるとき、そのグラフを二部グラフという。「隣り合う頂点が違う色になるように 2 色で塗れる」と言い換えられる。二部グラフであることは、長さが奇数の閉路がないことと同じである。</p>
+<p>1 つの頂点の色を決めると、隣の色は反対の色に決まる。そこで、色を決めた頂点から順に隣を塗っていき、すでに塗った隣が同じ色なら、二部グラフではない。つながっていない部分は別々に塗る。</p>
+    <p>計算量: O(N + M)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>奇閉路</code></dt>

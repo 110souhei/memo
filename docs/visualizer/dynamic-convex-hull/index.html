@@ -10,17 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>点の追加ができる凸包</h1>
     <p>上側と下側の凸包を x の順に並べて持ち、新しい点の両隣から、へこむ点を取り除いていく。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>平面に点を 1 つずつ足しながら、そのときまでの点の凸包 (全部の点を含む最小の凸多角形) を保つ。</p>
-<p>凸包を、左端の点から右端の点まで上を通る道 (上の凸包) と、下を通る道 (下の凸包) に分け、それぞれを x の順に並べた集合で持つ。上の凸包に点 p を足すときは、まず p の x を挟む 2 点を探す。p がその 2 点を結ぶ線分の上か下側にあれば、凸包は変わらない。そうでなければ p を入れ、右隣と左隣について、へこんでいる (右に曲がらなくなった) 点がなくなるまで取り除く。下の凸包は、上下を逆にして同じことをする。</p>
-<p>1 つの点は 1 回しか取り除かれないので、取り除く回数の合計は N 回以下になる。</p>
-    <p>計算量: 追加 1 回あたり償却 O(log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -36,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -68,7 +61,14 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>平面に点を 1 つずつ足しながら、そのときまでの点の凸包 (全部の点を含む最小の凸多角形) を保つ。</p>
+<p>凸包を、左端の点から右端の点まで上を通る道 (上の凸包) と、下を通る道 (下の凸包) に分け、それぞれを x の順に並べた集合で持つ。上の凸包に点 p を足すときは、まず p の x を挟む 2 点を探す。p がその 2 点を結ぶ線分の上か下側にあれば、凸包は変わらない。そうでなければ p を入れ、右隣と左隣について、へこんでいる (右に曲がらなくなった) 点がなくなるまで取り除く。下の凸包は、上下を逆にして同じことをする。</p>
+<p>1 つの点は 1 回しか取り除かれないので、取り除く回数の合計は N 回以下になる。</p>
+    <p>計算量: 追加 1 回あたり償却 O(log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>上の凸包</code></dt>

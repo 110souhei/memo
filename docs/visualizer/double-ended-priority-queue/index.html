@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>両端優先度付きキュー (区間ヒープ)</h1>
     <p>値を 2 個ずつ組にして、組を区間 [lo, hi] とみなした二分ヒープに並べる。親の区間が子の区間を含むので、根の組が最小と最大になる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>値の追加、最小値の取り出し、最大値の取り出しのすべてを O(log N) で行う。</p>
-<p>配列を 2 個ずつの組 (lo, hi) (lo ≤ hi) に分け、組を完全二分木に並べる。最後の組だけは 1 個でもよい。どの組も、親の区間 [lo, hi] に含まれるようにする (区間ヒープ)。すると lo だけを見れば最小ヒープ、hi だけを見れば最大ヒープになっていて、根の lo が最小、根の hi が最大。追加は最後の組に入れて、親の lo より小さければ lo の側を、親の hi より大きければ hi の側を上へ交換していく。取り出しは、最後の値を根に移して、lo (または hi) の側を下へ交換していく。</p>
-    <p>計算量: 追加・取り出しとも O(log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -64,7 +58,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>値の追加、最小値の取り出し、最大値の取り出しのすべてを O(log N) で行う。</p>
+<p>配列を 2 個ずつの組 (lo, hi) (lo ≤ hi) に分け、組を完全二分木に並べる。最後の組だけは 1 個でもよい。どの組も、親の区間 [lo, hi] に含まれるようにする (区間ヒープ)。すると lo だけを見れば最小ヒープ、hi だけを見れば最大ヒープになっていて、根の lo が最小、根の hi が最大。追加は最後の組に入れて、親の lo より小さければ lo の側を、親の hi より大きければ hi の側を上へ交換していく。取り出しは、最後の値を根に移して、lo (または hi) の側を下へ交換していく。</p>
+    <p>計算量: 追加・取り出しとも O(log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>区間ヒープ</code></dt>

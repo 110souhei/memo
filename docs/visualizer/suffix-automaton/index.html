@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Suffix Automaton</h1>
     <p>文字列のすべての部分文字列を受理する最小のオートマトンを、1 文字ずつ足しながら作る。状態は 2N 個未満。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>文字列 s の部分文字列をちょうど全部受け付ける最小の決定性オートマトンを Suffix Automaton という。各状態は「s の中で現れる位置 (終わる位置の集合) が同じ部分文字列の集まり」を表し、len はその中でいちばん長いものの長さである。link は、いちばん長いものの接尾辞のうち、現れる位置が増える最初のものの状態を指す。</p>
-<p>文字 c を足すときは、全体を表す新しい状態 cur を作る。直前の全体の状態 last から link をたどり、c の遷移がない状態には c → cur を張る。c の遷移がある状態 p で止まったら、その遷移先 q が「p の文字列 + c」だけを表す (len[p] + 1 = len[q]) なら link[cur] = q。そうでなければ q を複製した clone を作って分ける。異なる部分文字列の個数は、全状態の len[v] - len[link[v]] の和になる。</p>
-    <p>計算量: O(N · 文字の種類)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -65,7 +59,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>文字列 s の部分文字列をちょうど全部受け付ける最小の決定性オートマトンを Suffix Automaton という。各状態は「s の中で現れる位置 (終わる位置の集合) が同じ部分文字列の集まり」を表し、len はその中でいちばん長いものの長さである。link は、いちばん長いものの接尾辞のうち、現れる位置が増える最初のものの状態を指す。</p>
+<p>文字 c を足すときは、全体を表す新しい状態 cur を作る。直前の全体の状態 last から link をたどり、c の遷移がない状態には c → cur を張る。c の遷移がある状態 p で止まったら、その遷移先 q が「p の文字列 + c」だけを表す (len[p] + 1 = len[q]) なら link[cur] = q。そうでなければ q を複製した clone を作って分ける。異なる部分文字列の個数は、全状態の len[v] - len[link[v]] の和になる。</p>
+    <p>計算量: O(N · 文字の種類)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>len[v]</code></dt>

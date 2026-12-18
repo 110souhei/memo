@@ -10,18 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>区間を並べて併合する Union-Find</h1>
     <p>「a 以降の k 個と b 以降の k 個を順に併合する」を、長さ 2^j の区間の併合 2 回に直す。段ごとに Union-Find を持ち、むだな併合をしない。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>N 個の頂点について、「i = 0, 1, ..., k − 1 のそれぞれで a + i と b + i を併合する」という操作を何回も行う。k 組を全部併合すると、1 回に O(k) かかる。</p>
-<p>段 j の Union-Find では、頂点 x が「x から始まる長さ 2^j の区間」を表す。段 j で x と y が同じ集合なら、2 つの区間の同じ位置の頂点どうしは、もう全部併合済みとする。</p>
-<p>操作 (a, b, k) では、2^j ≤ k となる最大の j をとり、段 j で (a, b) と (a + k − 2^j, b + k − 2^j) を併合する (重なってもよい)。段 j の併合では、もう同じ集合なら何もしない。違えば併合し、区間を半分に分けて、段 j − 1 の (a, b) と (a + 2^(j−1), b + 2^(j−1)) の併合に進む。</p>
-<p>どの段でも、本当に併合が起きるのは N − 1 回以下なので、合計は O(N log N) 回で済む。</p>
-    <p>計算量: O(N log N α(N) + Q)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -37,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -67,7 +59,15 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>N 個の頂点について、「i = 0, 1, ..., k − 1 のそれぞれで a + i と b + i を併合する」という操作を何回も行う。k 組を全部併合すると、1 回に O(k) かかる。</p>
+<p>段 j の Union-Find では、頂点 x が「x から始まる長さ 2^j の区間」を表す。段 j で x と y が同じ集合なら、2 つの区間の同じ位置の頂点どうしは、もう全部併合済みとする。</p>
+<p>操作 (a, b, k) では、2^j ≤ k となる最大の j をとり、段 j で (a, b) と (a + k − 2^j, b + k − 2^j) を併合する (重なってもよい)。段 j の併合では、もう同じ集合なら何もしない。違えば併合し、区間を半分に分けて、段 j − 1 の (a, b) と (a + 2^(j−1), b + 2^(j−1)) の併合に進む。</p>
+<p>どの段でも、本当に併合が起きるのは N − 1 回以下なので、合計は O(N log N) 回で済む。</p>
+    <p>計算量: O(N log N α(N) + Q)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>段 j</code></dt>

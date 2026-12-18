@@ -10,17 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>凸多角形の切断</h1>
     <p>凸多角形を直線で切り、直線の左側に残る部分を、頂点を 1 周見るだけで求める。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>反時計回りに頂点を並べた凸多角形と、点 P から点 Q へ向かう直線がある。多角形のうち、直線の左側 (直線の上も含む) にある部分を求める。残る部分も凸多角形になる。</p>
-<p>頂点を順に見て、左側にあれば残す。となり合う 2 頂点が直線をはさんで反対側にあれば、その辺と直線の交点を加える。左右の判定には外積を使う。(Q - P) × (A - P) が正なら A は左側、負なら右側、0 なら直線の上にある。</p>
-<p>何本もの直線で順に切っていくと、「すべての直線の左側」という領域 (半平面の共通部分) も求まる。</p>
-    <p>計算量: O(N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -36,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -70,7 +63,14 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>反時計回りに頂点を並べた凸多角形と、点 P から点 Q へ向かう直線がある。多角形のうち、直線の左側 (直線の上も含む) にある部分を求める。残る部分も凸多角形になる。</p>
+<p>頂点を順に見て、左側にあれば残す。となり合う 2 頂点が直線をはさんで反対側にあれば、その辺と直線の交点を加える。左右の判定には外積を使う。(Q - P) × (A - P) が正なら A は左側、負なら右側、0 なら直線の上にある。</p>
+<p>何本もの直線で順に切っていくと、「すべての直線の左側」という領域 (半平面の共通部分) も求まる。</p>
+    <p>計算量: O(N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>外積</code></dt>

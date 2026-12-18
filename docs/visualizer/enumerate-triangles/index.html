@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>三角形の列挙</h1>
     <p>辺を次数の小さい方から大きい方へ向けると、どの頂点からも出る辺が O(√M) 本になり、三角形を O(M√M) で全部見つけられる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>無向グラフで、3 頂点が互いに辺でつながっている組を三角形という。全部の三角形を列挙したい。</p>
-<p>各辺を、(次数, 番号) が小さい方の端から大きい方の端へ向ける。すると閉路のない有向グラフになり、どの三角形もちょうど 1 通りの向き v → u → w (かつ v → w) で現れる。各頂点 v について、v から出る辺の先に印をつけ、その先 u から出る辺の先 w に印があれば三角形 (v, u, w) である。次数の大きい頂点からは辺が出にくいので、出る辺は O(√M) 本しかない。</p>
-    <p>計算量: O(M √M)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -66,7 +60,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>無向グラフで、3 頂点が互いに辺でつながっている組を三角形という。全部の三角形を列挙したい。</p>
+<p>各辺を、(次数, 番号) が小さい方の端から大きい方の端へ向ける。すると閉路のない有向グラフになり、どの三角形もちょうど 1 通りの向き v → u → w (かつ v → w) で現れる。各頂点 v について、v から出る辺の先に印をつけ、その先 u から出る辺の先 w に印があれば三角形 (v, u, w) である。次数の大きい頂点からは辺が出にくいので、出る辺は O(√M) 本しかない。</p>
+    <p>計算量: O(M √M)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>次数</code></dt>

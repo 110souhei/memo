@@ -173,6 +173,7 @@ async function browser(names) {
         const seek = f => ev(`const s=document.getElementById('seek');s.value=Math.round(s.max*${f});s.dispatchEvent(new Event('input',{bubbles:true}))`);
         await size(1280, 1000); await send('Page.navigate', { url: base + 'visualizer/' + name + '/' }); await sleep(400);
         expect(/^0 \/ \d+/.test(await count()), 'page did not start: ' + await count());
+        expect(await ev(`return document.getElementById('main-view').getBoundingClientRect().top`) < 330, 'the drawing starts too low on the screen');
         await key('ArrowRight', 'ArrowRight'); expect(/^1 \//.test(await count()), 'arrow key does not step');
         await ev(`document.getElementById('speed').value='500';document.getElementById('btn-play').click()`); await sleep(650);
         expect(/^2 \//.test(await count()), 'play does not step: ' + await count()); await ev(`document.getElementById('btn-play').click()`);

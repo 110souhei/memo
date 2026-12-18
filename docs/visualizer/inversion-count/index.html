@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>転倒数</h1>
     <p>「前にある方が大きい」組の個数を、値ごとの個数を数えながら左から順に求める。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>数列 A で、i &lt; j なのに A[i] &gt; A[j] となる組 (i, j) を転倒といい、その個数を転倒数という。隣り合う 2 つを入れ替えて小さい順に並べるときの、最小の入れ替え回数と等しい (バブルソートの交換回数)。</p>
-<p>左から順に見て、各 A[j] について「それより前にあって、A[j] より大きい数の個数」を足していけばよい。いままでに出た値の個数を値ごとに数えておけば、A[j] より大きいところの和として求まる。和を BIT で計算すると、1 回が O(log N) になる。</p>
-    <p>計算量: O(N log N) (個数の管理に BIT を使う)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -65,7 +59,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>数列 A で、i &lt; j なのに A[i] &gt; A[j] となる組 (i, j) を転倒といい、その個数を転倒数という。隣り合う 2 つを入れ替えて小さい順に並べるときの、最小の入れ替え回数と等しい (バブルソートの交換回数)。</p>
+<p>左から順に見て、各 A[j] について「それより前にあって、A[j] より大きい数の個数」を足していけばよい。いままでに出た値の個数を値ごとに数えておけば、A[j] より大きいところの和として求まる。和を BIT で計算すると、1 回が O(log N) になる。</p>
+    <p>計算量: O(N log N) (個数の管理に BIT を使う)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>転倒</code></dt>

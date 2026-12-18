@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Lyndon 分解 (Duval のアルゴリズム)</h1>
     <p>文字列を、辞書順で大きい順に並ぶ「Lyndon 文字列」に切り分ける。3 つの位置を動かすだけの線形時間。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>自分の真の接尾辞 (途中から最後までの部分) のどれよりも辞書順で小さい文字列を、Lyndon 文字列という。たとえば ab や aab は Lyndon 文字列だが、aba や aa は違う。どんな文字列も、Lyndon 文字列を辞書順で大きい順 (同じものの続きもよい) に並べた形に、ちょうど 1 通りに切り分けられる。これを Lyndon 分解という。</p>
-<p>Duval のアルゴリズムは、まだ切っていない部分の先頭 i から読み進め、読んだ部分がいつも「同じ Lyndon 文字列のくり返し + その途中まで」になるようにする。くり返しの長さは j - k である。次の文字が期待より大きければ、読んだ部分全体が 1 つの新しい Lyndon 文字列になる。小さければ、くり返しの分だけ切り出す。</p>
-    <p>計算量: O(N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -64,7 +58,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>自分の真の接尾辞 (途中から最後までの部分) のどれよりも辞書順で小さい文字列を、Lyndon 文字列という。たとえば ab や aab は Lyndon 文字列だが、aba や aa は違う。どんな文字列も、Lyndon 文字列を辞書順で大きい順 (同じものの続きもよい) に並べた形に、ちょうど 1 通りに切り分けられる。これを Lyndon 分解という。</p>
+<p>Duval のアルゴリズムは、まだ切っていない部分の先頭 i から読み進め、読んだ部分がいつも「同じ Lyndon 文字列のくり返し + その途中まで」になるようにする。くり返しの長さは j - k である。次の文字が期待より大きければ、読んだ部分全体が 1 つの新しい Lyndon 文字列になる。小さければ、くり返しの分だけ切り出す。</p>
+    <p>計算量: O(N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>辞書順</code></dt>

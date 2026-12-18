@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>オイラー路 (Hierholzer 法)</h1>
     <p>すべての辺をちょうど 1 回ずつ通る一筆書きの道を、行き止まりから逆に並べて作る。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>グラフのすべての辺をちょうど 1 回ずつ通る道をオイラー路、出発点に戻ってくるものをオイラー閉路という。一筆書きのことである。</p>
-<p>無向グラフにオイラー路があるのは、辺のある頂点が全部つながっていて、次数 (つながる辺の本数) が奇数の頂点が 0 個か 2 個のときに限る。2 個のときは、その一方から始めてもう一方で終わる。Hierholzer 法は、行けるだけ進み、行き止まりになった頂点から順に答えに加える。途中で残した寄り道も、戻るときに自然につながる。</p>
-    <p>計算量: O(N + M)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -66,7 +60,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>グラフのすべての辺をちょうど 1 回ずつ通る道をオイラー路、出発点に戻ってくるものをオイラー閉路という。一筆書きのことである。</p>
+<p>無向グラフにオイラー路があるのは、辺のある頂点が全部つながっていて、次数 (つながる辺の本数) が奇数の頂点が 0 個か 2 個のときに限る。2 個のときは、その一方から始めてもう一方で終わる。Hierholzer 法は、行けるだけ進み、行き止まりになった頂点から順に答えに加える。途中で残した寄り道も、戻るときに自然につながる。</p>
+    <p>計算量: O(N + M)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>次数</code></dt>

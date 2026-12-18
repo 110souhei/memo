@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>重心分解</h1>
     <p>木を真ん中 (重心) で切ることをくり返す。どの部分も半分以下になるので、深さは log N で済む。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>木の頂点のうち、それを取り除いたときに残る部分が、どれも元の頂点数の半分以下になるものを重心という。どんな木にも重心は 1 個か 2 個ある。</p>
-<p>重心を取り除き、残った部分の重心をまた取り除くことを、頂点がなくなるまで続けるのが重心分解である。部分の重心を、元の重心の子とみなすと、深さが O(log N) の木 (重心木) ができる。木のパスを「どの重心を最初に切ったときに切れるか」で分けると、パスの数え上げなどが速く解ける。</p>
-    <p>計算量: O(N log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -66,7 +60,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>木の頂点のうち、それを取り除いたときに残る部分が、どれも元の頂点数の半分以下になるものを重心という。どんな木にも重心は 1 個か 2 個ある。</p>
+<p>重心を取り除き、残った部分の重心をまた取り除くことを、頂点がなくなるまで続けるのが重心分解である。部分の重心を、元の重心の子とみなすと、深さが O(log N) の木 (重心木) ができる。木のパスを「どの重心を最初に切ったときに切れるか」で分けると、パスの数え上げなどが速く解ける。</p>
+    <p>計算量: O(N log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>重心木</code></dt>

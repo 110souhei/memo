@@ -10,17 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>永続 Union-Find</h1>
     <p>併合のたびに新しい版を作り、昔の版も残す。書き換えるのは 2 か所だけなので、残りは前の版と共有できる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>Union-Find を、過去のどの版からでも続けられるようにする。unite(k, u, v) は版 k をもとに u と v を併合した新しい版を作り、same(k, u, v) は版 k で u と v が同じ集合かを答える。版 0 は全員がばらばらの状態とする。</p>
-<p>親の配列を永続配列 (木の形で持ち、書き換えた場所への道だけを作り直す配列) にすれば、版ごとに全部を写さなくてよい。経路圧縮をすると書き換える場所が増えるので、使わない。その代わり、必ず小さい集合の根を大きい集合の根につなぐ。すると木の深さは O(log N) になり、根を探すのに永続配列を O(log N) 回読むだけで済む。</p>
-<p>1 回の併合で書き換えるのは、つないだ根の親と、つながれた根の大きさの 2 か所だけである。</p>
-    <p>計算量: 1 操作あたり O(log^2 N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -36,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -67,7 +60,14 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>Union-Find を、過去のどの版からでも続けられるようにする。unite(k, u, v) は版 k をもとに u と v を併合した新しい版を作り、same(k, u, v) は版 k で u と v が同じ集合かを答える。版 0 は全員がばらばらの状態とする。</p>
+<p>親の配列を永続配列 (木の形で持ち、書き換えた場所への道だけを作り直す配列) にすれば、版ごとに全部を写さなくてよい。経路圧縮をすると書き換える場所が増えるので、使わない。その代わり、必ず小さい集合の根を大きい集合の根につなぐ。すると木の深さは O(log N) になり、根を探すのに永続配列を O(log N) 回読むだけで済む。</p>
+<p>1 回の併合で書き換えるのは、つないだ根の親と、つながれた根の大きさの 2 か所だけである。</p>
+    <p>計算量: 1 操作あたり O(log^2 N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>版</code></dt>

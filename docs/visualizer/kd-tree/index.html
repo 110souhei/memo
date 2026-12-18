@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>kd 木 (長方形の中の点を数える)</h1>
     <p>点を x と y で交互に真ん中で分けた木を作ると、長方形の中の点を、関係のない部分をまとめて飛ばしながら数えられる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>平面上の点の集合を、深さが偶数の頂点では x 座標、奇数の頂点では y 座標の真ん中で 2 つに分けていく二分木を kd 木 (2 次元では 2d 木) という。各頂点は真ん中の点を持ち、部分木の点を囲む最小の長方形も覚えておく。</p>
-<p>長方形 Q の中の点を数えるときは根から調べる。頂点の長方形が Q と重ならなければ、その部分木は飛ばす。Q に全部入るなら、部分木の点の個数をまとめて足す。どちらでもなければ、頂点の点が Q に入るかを数えて、左右の子を調べる。</p>
-    <p>計算量: 前計算 O(N log N)、長方形の問い合わせ O(√N + 答え) (2 次元)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -69,7 +63,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>平面上の点の集合を、深さが偶数の頂点では x 座標、奇数の頂点では y 座標の真ん中で 2 つに分けていく二分木を kd 木 (2 次元では 2d 木) という。各頂点は真ん中の点を持ち、部分木の点を囲む最小の長方形も覚えておく。</p>
+<p>長方形 Q の中の点を数えるときは根から調べる。頂点の長方形が Q と重ならなければ、その部分木は飛ばす。Q に全部入るなら、部分木の点の個数をまとめて足す。どちらでもなければ、頂点の点が Q に入るかを数えて、左右の子を調べる。</p>
+    <p>計算量: 前計算 O(N log N)、長方形の問い合わせ O(√N + 答え) (2 次元)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>部分木の長方形</code></dt>

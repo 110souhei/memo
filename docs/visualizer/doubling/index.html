@@ -10,17 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>ダブリング</h1>
     <p>「1 回進む」「2 回進む」「4 回進む」…の行き先を表にしておき、何回先でもすぐに求める。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>どの頂点からも行き先が 1 つに決まっているとき、頂点 v から k 回進んだ先を求める。k が 10^18 のように大きくても、k を 2 進数で表して、2 のべき乗回の移動を組み合わせれば、log k 回で着く。</p>
-<p>nxt[j][v] を、v から 2^j 回進んだ先とする。2^j 回進むのは、2^(j-1) 回を 2 回続けるのと同じなので、nxt[j][v] = nxt[j-1][nxt[j-1][v]] と、小さい j から順に作れる。</p>
-<p>行き先だけでなく、通った頂点の重みの和や最小値も、同じように表にできる。</p>
-    <p>計算量: 前計算 O(N log K), 1 回の質問 O(log K)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -36,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -67,7 +60,14 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>どの頂点からも行き先が 1 つに決まっているとき、頂点 v から k 回進んだ先を求める。k が 10^18 のように大きくても、k を 2 進数で表して、2 のべき乗回の移動を組み合わせれば、log k 回で着く。</p>
+<p>nxt[j][v] を、v から 2^j 回進んだ先とする。2^j 回進むのは、2^(j-1) 回を 2 回続けるのと同じなので、nxt[j][v] = nxt[j-1][nxt[j-1][v]] と、小さい j から順に作れる。</p>
+<p>行き先だけでなく、通った頂点の重みの和や最小値も、同じように表にできる。</p>
+    <p>計算量: 前計算 O(N log K), 1 回の質問 O(log K)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>関数グラフ</code></dt>

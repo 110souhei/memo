@@ -10,17 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>偏角ソート</h1>
     <p>角度を計算せず、上下どちらの半分にあるかと、外積の符号だけで、点を原点のまわりの角度順に並べる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>原点から見た点の向きの角度 (偏角) の小さい順に点を並べる。偏角は −π より大きく π 以下とする。atan2 で角度を計算してもよいが、誤差が出る。整数だけで正確に比べられる。</p>
-<p>まず、点を下半分 (偏角が −π より大きく 0 以下) と上半分 (0 より大きく π 以下) に分ける。下半分が先になる。同じ半分の中では角度の差が π 未満なので、外積 cross(a, b) = ax × by − ay × bx の符号で決まる。正なら b は a より反時計回りの側にあり、a が先になる。0 なら同じ向きである。</p>
-<p>この比べ方を、ふつうのソート関数に渡す。このページでは、比べる様子がわかるように挿入ソートを使う。</p>
-    <p>計算量: O(N log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -36,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -69,7 +62,14 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>原点から見た点の向きの角度 (偏角) の小さい順に点を並べる。偏角は −π より大きく π 以下とする。atan2 で角度を計算してもよいが、誤差が出る。整数だけで正確に比べられる。</p>
+<p>まず、点を下半分 (偏角が −π より大きく 0 以下) と上半分 (0 より大きく π 以下) に分ける。下半分が先になる。同じ半分の中では角度の差が π 未満なので、外積 cross(a, b) = ax × by − ay × bx の符号で決まる。正なら b は a より反時計回りの側にあり、a が先になる。0 なら同じ向きである。</p>
+<p>この比べ方を、ふつうのソート関数に渡す。このページでは、比べる様子がわかるように挿入ソートを使う。</p>
+    <p>計算量: O(N log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>偏角</code></dt>

@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>ミンコフスキー和 (凸多角形)</h1>
     <p>2 つの凸多角形の辺を、向き (偏角) の順にマージして並べ直すと、和の多角形の周になる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>点の集合 A, B のミンコフスキー和を A + B = { a + b | a ∈ A, b ∈ B } とする。A, B が凸多角形なら A + B も凸多角形で、その辺は A の辺と B の辺をすべて、向きの順に並べたものになる。</p>
-<p>A と B の一番下 (y が最小、同じなら x が最小) の頂点どうしの和が、A + B の一番下の頂点になる。そこから A の辺の列と B の辺の列を、マージソートのように偏角の小さい方から 1 本ずつつないでいけば、O(N + M) で A + B が求まる。同じ向きの辺は 1 本にまとめる。</p>
-    <p>計算量: O(N + M)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -67,7 +61,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>点の集合 A, B のミンコフスキー和を A + B = { a + b | a ∈ A, b ∈ B } とする。A, B が凸多角形なら A + B も凸多角形で、その辺は A の辺と B の辺をすべて、向きの順に並べたものになる。</p>
+<p>A と B の一番下 (y が最小、同じなら x が最小) の頂点どうしの和が、A + B の一番下の頂点になる。そこから A の辺の列と B の辺の列を、マージソートのように偏角の小さい方から 1 本ずつつないでいけば、O(N + M) で A + B が求まる。同じ向きの辺は 1 本にまとめる。</p>
+    <p>計算量: O(N + M)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>偏角</code></dt>

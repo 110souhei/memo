@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Kruskal 再構築木</h1>
     <p>Kruskal 法で成分をまとめるたびに親の頂点を作ると、「2 頂点を結ぶ道の最大の辺の最小値」が LCA で求まる木になる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>重みつきの無向グラフの辺を、重みの小さい順に見る。辺の両端が別の成分なら、新しい頂点を作り、2 つの成分の根をその子にする。新しい頂点には辺の重みを書く。こうしてできる二分木を Kruskal 再構築木という。葉がグラフの頂点、葉でない頂点が最小全域木の辺になる。</p>
-<p>2 頂点 u, v がはじめて同じ成分になるのは、木の上での LCA を作ったときである。だから、LCA に書かれた重みは、「u から v への道で通る辺の重みの最大値」をできるだけ小さくしたときの値になる。また、重み x 以下の辺だけで u から行ける頂点は、木のある頂点の部分木の葉全体になる。</p>
-    <p>計算量: O(M log M)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -67,7 +61,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>重みつきの無向グラフの辺を、重みの小さい順に見る。辺の両端が別の成分なら、新しい頂点を作り、2 つの成分の根をその子にする。新しい頂点には辺の重みを書く。こうしてできる二分木を Kruskal 再構築木という。葉がグラフの頂点、葉でない頂点が最小全域木の辺になる。</p>
+<p>2 頂点 u, v がはじめて同じ成分になるのは、木の上での LCA を作ったときである。だから、LCA に書かれた重みは、「u から v への道で通る辺の重みの最大値」をできるだけ小さくしたときの値になる。また、重み x 以下の辺だけで u から行ける頂点は、木のある頂点の部分木の葉全体になる。</p>
+    <p>計算量: O(M log M)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>最小全域木</code></dt>

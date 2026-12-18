@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>最小全域有向木 (Chu–Liu/Edmonds 法)</h1>
     <p>各頂点に入る最小の辺を選び、閉路ができたら 1 つの頂点に縮めて選び直す。閉路がなくなるまでくり返す。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>有向グラフと根 r について、r からすべての頂点へ行ける全域木 (r 以外の各頂点に入る辺がちょうど 1 本) のうち、重みの和が最小のものを求める。無向グラフと違って、辺を重みの順に貪欲に選ぶだけでは求まらない。</p>
-<p>まず r 以外の各頂点に入る最小の辺を選ぶ。閉路がなければそれが答え。閉路があれば、閉路を 1 つの頂点に縮め、閉路に入る辺 x → v の重みから「v に入る辺として選んでいた重み」を引く。縮めたグラフで選び直すと、閉路のどこか 1 か所で入り方を取り替えた差額を払うことになる。これを閉路がなくなるまでくり返す。ライブラリは入る辺を併合できるヒープで持ち、O(M log N) にする。</p>
-    <p>計算量: O(M log N) (このページは素直な O(NM))</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -65,7 +59,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>有向グラフと根 r について、r からすべての頂点へ行ける全域木 (r 以外の各頂点に入る辺がちょうど 1 本) のうち、重みの和が最小のものを求める。無向グラフと違って、辺を重みの順に貪欲に選ぶだけでは求まらない。</p>
+<p>まず r 以外の各頂点に入る最小の辺を選ぶ。閉路がなければそれが答え。閉路があれば、閉路を 1 つの頂点に縮め、閉路に入る辺 x → v の重みから「v に入る辺として選んでいた重み」を引く。縮めたグラフで選び直すと、閉路のどこか 1 か所で入り方を取り替えた差額を払うことになる。これを閉路がなくなるまでくり返す。ライブラリは入る辺を併合できるヒープで持ち、O(M log N) にする。</p>
+    <p>計算量: O(M log N) (このページは素直な O(NM))</p>
+</section>
+<section class="notes" id="notes">
     <h2>練習問題</h2>
     <ul class="problems">
         <li><a href="https://judge.yosupo.jp/problem/directedmst" target="_blank" rel="noopener">Library Checker - Directed MST</a><span class="note">このページと同じ問題 (使う辺も答える)</span></li>

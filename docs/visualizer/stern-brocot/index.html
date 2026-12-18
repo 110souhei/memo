@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Stern-Brocot 木</h1>
     <p>すべての正の分数が 1 回ずつ現れる二分探索木。2 つの分数の分子どうし、分母どうしを足すと、その間の分数ができる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>2 つの分数 a/b と c/d に対して、(a + c) / (b + d) を中間の分数という。これは必ず 2 つの間に入る。0/1 と 1/0 (無限大とみなす) から始めて、となり合う分数の間に中間の分数を入れていくと、すべての正の既約分数がちょうど 1 回ずつ現れる。これを二分木の形にしたものが Stern-Brocot 木である。</p>
-<p>根は 1/1 で、左の子はより小さく、右の子はより大きい。目的の分数を探すには、二分探索木と同じように、大きければ右へ、小さければ左へ進む。途中の分数は、その大きさの分母では目的の分数にとても近いものになるので、近似にも使える。</p>
-    <p>計算量: 目的の分数まで、左右の向きが変わる回数は O(log)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -65,7 +59,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>2 つの分数 a/b と c/d に対して、(a + c) / (b + d) を中間の分数という。これは必ず 2 つの間に入る。0/1 と 1/0 (無限大とみなす) から始めて、となり合う分数の間に中間の分数を入れていくと、すべての正の既約分数がちょうど 1 回ずつ現れる。これを二分木の形にしたものが Stern-Brocot 木である。</p>
+<p>根は 1/1 で、左の子はより小さく、右の子はより大きい。目的の分数を探すには、二分探索木と同じように、大きければ右へ、小さければ左へ進む。途中の分数は、その大きさの分母では目的の分数にとても近いものになるので、近似にも使える。</p>
+    <p>計算量: 目的の分数まで、左右の向きが変わる回数は O(log)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>既約分数</code></dt>

@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Suffix Array (接尾辞配列)</h1>
     <p>文字列のすべての接尾辞を辞書順に並べる。比べる長さを 1, 2, 4, ... と倍にしながら並べ替える。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>文字列 s の i 文字目から最後までを、接尾辞 i という。N 個の接尾辞を辞書順に並べたときの、開始位置の列を Suffix Array という。ある文字列が s に現れる位置は、Suffix Array の中で 1 つの区間に固まるので、二分探索で見つけられる。</p>
-<p>先頭の k 文字だけで比べたときの順位 rank がわかっているとする。接尾辞 i の先頭 2k 文字の大小は、(rank[i], rank[i + k]) という 2 つの数の組の大小と同じになる。そこで、組で並べ替えて順位をつけ直すと、比べる長さが倍になる。順位が全部違えば終わりである。</p>
-    <p>計算量: O(N log^2 N) (並べ替えに基数ソートを使うと O(N log N)、SA-IS 法なら O(N))</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -64,7 +58,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>文字列 s の i 文字目から最後までを、接尾辞 i という。N 個の接尾辞を辞書順に並べたときの、開始位置の列を Suffix Array という。ある文字列が s に現れる位置は、Suffix Array の中で 1 つの区間に固まるので、二分探索で見つけられる。</p>
+<p>先頭の k 文字だけで比べたときの順位 rank がわかっているとする。接尾辞 i の先頭 2k 文字の大小は、(rank[i], rank[i + k]) という 2 つの数の組の大小と同じになる。そこで、組で並べ替えて順位をつけ直すと、比べる長さが倍になる。順位が全部違えば終わりである。</p>
+    <p>計算量: O(N log^2 N) (並べ替えに基数ソートを使うと O(N log N)、SA-IS 法なら O(N))</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>接尾辞</code></dt>

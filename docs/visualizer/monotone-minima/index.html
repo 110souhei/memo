@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Monotone Minima</h1>
     <p>各行の最小値の位置が、下の行ほど右にある行列では、真ん中の行の最小値を求めて上下に分けると、全部の行の最小値が O((N + M) log N) で求まる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>N × M の行列 A で、各行の最小値の位置 (同じ値ならいちばん左) を argmin(i) とする。argmin(0) ≤ argmin(1) ≤ ... が成り立つ行列を monotone という。A[i][j] = (p_i - q_j)² + w_j (p と q は小さい順) のように、Monge な行列は monotone になる。</p>
-<p>真ん中の行 m の最小値の位置 k を、列を全部見て求める。すると上の行の最小値は列 k より左、下の行は列 k より右にしかない。上下を同じように分けていくと、各段で見るマスは合わせて O(N + M) 個、段の数は O(log N) なので、全部で O((N + M) log N) になる。</p>
-    <p>計算量: O((N + M) log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -64,7 +58,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>N × M の行列 A で、各行の最小値の位置 (同じ値ならいちばん左) を argmin(i) とする。argmin(0) ≤ argmin(1) ≤ ... が成り立つ行列を monotone という。A[i][j] = (p_i - q_j)² + w_j (p と q は小さい順) のように、Monge な行列は monotone になる。</p>
+<p>真ん中の行 m の最小値の位置 k を、列を全部見て求める。すると上の行の最小値は列 k より左、下の行は列 k より右にしかない。上下を同じように分けていくと、各段で見るマスは合わせて O(N + M) 個、段の数は O(log N) なので、全部で O((N + M) log N) になる。</p>
+    <p>計算量: O((N + M) log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>argmin(i)</code></dt>

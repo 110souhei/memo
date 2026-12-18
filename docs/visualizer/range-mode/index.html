@@ -10,17 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>区間の最頻値</h1>
     <p>配列を √N 個ずつのブロックに分け、ブロックの区間ごとの最大の個数を先に求める。端の要素は「位置の一覧」で 1 つずつ確かめる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>変化しない配列 a について、区間 [l, r) に最も多く現れる値と、その個数を答える。</p>
-<p>配列を長さ B ≒ √N のブロックに分ける。ブロック i から j までの最頻値の個数 f[i][j] を全部の組について先に求めておく。ブロックの先頭から右へ数えていけば、1 つの i につき O(N) で済む。また、値ごとに現れる位置を小さい順に並べた一覧 pos[v] と、a[p] が一覧の何番目かを表す rank[p] を持つ。</p>
-<p>質問では、区間にすっぽり入るブロックの答え f から始めて、残った端の要素を 1 つずつ見る。左端の要素 p では、一覧で c 個先の位置 pos[a[p]][rank[p] + c] が r より小さければ、この値は区間に c + 1 個以上あるので、c を増やす。右端では逆向きに見る。c は、端の要素の数の分しか増えないので、合計 O(√N) になる。</p>
-    <p>計算量: 前計算 O(N√N)、質問 O(√N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -36,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -66,7 +59,14 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>変化しない配列 a について、区間 [l, r) に最も多く現れる値と、その個数を答える。</p>
+<p>配列を長さ B ≒ √N のブロックに分ける。ブロック i から j までの最頻値の個数 f[i][j] を全部の組について先に求めておく。ブロックの先頭から右へ数えていけば、1 つの i につき O(N) で済む。また、値ごとに現れる位置を小さい順に並べた一覧 pos[v] と、a[p] が一覧の何番目かを表す rank[p] を持つ。</p>
+<p>質問では、区間にすっぽり入るブロックの答え f から始めて、残った端の要素を 1 つずつ見る。左端の要素 p では、一覧で c 個先の位置 pos[a[p]][rank[p] + c] が r より小さければ、この値は区間に c + 1 個以上あるので、c を増やす。右端では逆向きに見る。c は、端の要素の数の分しか増えないので、合計 O(√N) になる。</p>
+    <p>計算量: 前計算 O(N√N)、質問 O(√N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>最頻値</code></dt>

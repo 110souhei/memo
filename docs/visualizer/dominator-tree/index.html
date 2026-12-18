@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>支配木 (Lengauer–Tarjan 法)</h1>
     <p>DFS の番号を使って「準支配点」を番号の大きい頂点から求め、そこから直接支配点 (支配木の親) を決める。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>有向グラフと始点 r があるとき、r から v へのどの道も通る頂点を v の支配点という。v 以外の支配点のうち、v に一番近いもの (直接支配点 idom(v)) を親にすると、r を根とする木 (支配木) になる。</p>
-<p>DFS で行きがけ順の番号をつけ、番号で頂点を比べる。w の準支配点 sdom(w) は、「途中の頂点がすべて w より大きい道で w に来られる頂点」のうち一番小さいもの。w に入る辺 v → w について、v &lt; w なら v が候補、v &gt; w なら v の DFS 木での祖先 u (u &gt; w) の sdom(u) が候補になる。sdom を番号の大きい順に求めたあと、木の道 sdom(w) → w の上 (sdom(w) を除く) で sdom が最小の頂点 u をとると、sdom(u) = sdom(w) なら idom(w) = sdom(w)、そうでなければ idom(w) = idom(u) になる。ライブラリは祖先の最小値を経路圧縮つきの森で求めて O(M log N) にする。</p>
-    <p>計算量: O(M log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -67,7 +61,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>有向グラフと始点 r があるとき、r から v へのどの道も通る頂点を v の支配点という。v 以外の支配点のうち、v に一番近いもの (直接支配点 idom(v)) を親にすると、r を根とする木 (支配木) になる。</p>
+<p>DFS で行きがけ順の番号をつけ、番号で頂点を比べる。w の準支配点 sdom(w) は、「途中の頂点がすべて w より大きい道で w に来られる頂点」のうち一番小さいもの。w に入る辺 v → w について、v &lt; w なら v が候補、v &gt; w なら v の DFS 木での祖先 u (u &gt; w) の sdom(u) が候補になる。sdom を番号の大きい順に求めたあと、木の道 sdom(w) → w の上 (sdom(w) を除く) で sdom が最小の頂点 u をとると、sdom(u) = sdom(w) なら idom(w) = sdom(w)、そうでなければ idom(w) = idom(u) になる。ライブラリは祖先の最小値を経路圧縮つきの森で求めて O(M log N) にする。</p>
+    <p>計算量: O(M log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>準支配点 sdom(w)</code></dt>

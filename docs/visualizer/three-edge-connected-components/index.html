@@ -10,18 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>三重辺連結成分分解</h1>
     <p>辺をどの 2 本消しても行き来できる頂点どうしをまとめる。後退辺の印を木の辺に付けると、一緒に消すと切れる辺の組がわかる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>無向グラフで、辺をどの 2 本以下取り除いても u と v が行き来できるとき、u と v は三重辺連結であるという。これは「u と v を結ぶ、辺を共有しない道が 3 本以上ある」ことと同じ。三重辺連結な頂点どうしをまとめたものを、三重辺連結成分という。</p>
-<p>DFS 木を作り、木にない辺 (後退辺) に 1 つずつ違う印を付ける。木の辺には、その辺をまたぐ後退辺 (両端を木の道で結ぶと、その辺を通るもの) の印を全部付ける。印がない木の辺は橋で、1 本消すだけで切れる。印の集合が同じ 2 本の辺は、一緒に消すとグラフが切れる。逆に、一緒に消すと切れる 2 本 (どちらも橋でないもの) は、印の集合が同じになる。</p>
-<p>そこで、橋は 1 本ずつ、印が同じ辺は組ごとにまとめて消してみて、離れる頂点どうしを別の成分に分けていけばよい。</p>
-<p>ライブラリは、同じ分け方を、DFS 1 回の中で塊を吸収しながら O(N + M) で求める (Tsin の方法)。このページでは、考え方が見えやすい印の方法を使う。</p>
-    <p>計算量: O(N + M)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -37,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -68,7 +60,15 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>無向グラフで、辺をどの 2 本以下取り除いても u と v が行き来できるとき、u と v は三重辺連結であるという。これは「u と v を結ぶ、辺を共有しない道が 3 本以上ある」ことと同じ。三重辺連結な頂点どうしをまとめたものを、三重辺連結成分という。</p>
+<p>DFS 木を作り、木にない辺 (後退辺) に 1 つずつ違う印を付ける。木の辺には、その辺をまたぐ後退辺 (両端を木の道で結ぶと、その辺を通るもの) の印を全部付ける。印がない木の辺は橋で、1 本消すだけで切れる。印の集合が同じ 2 本の辺は、一緒に消すとグラフが切れる。逆に、一緒に消すと切れる 2 本 (どちらも橋でないもの) は、印の集合が同じになる。</p>
+<p>そこで、橋は 1 本ずつ、印が同じ辺は組ごとにまとめて消してみて、離れる頂点どうしを別の成分に分けていけばよい。</p>
+<p>ライブラリは、同じ分け方を、DFS 1 回の中で塊を吸収しながら O(N + M) で求める (Tsin の方法)。このページでは、考え方が見えやすい印の方法を使う。</p>
+    <p>計算量: O(N + M)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>後退辺</code></dt>

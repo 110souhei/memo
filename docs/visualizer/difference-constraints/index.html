@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>牛ゲー (差の制約を最短路で解く)</h1>
     <p>「x_v - x_u ≤ w」という形の制約を、u から v への重み w の辺にする。最短距離が、制約を満たす中で最大の x_v - x_0 になる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>変数 x_0, ..., x_{N-1} について、「x_v - x_u ≤ w」という形の制約がいくつもあるとき、x_v - x_0 が取りうる最大の値を求める。この形の問題を、牛ゲー (差分制約) という。</p>
-<p>制約を u から v への重み w の辺にすると、どの道 0 → ... → v でも、制約を足し合わせて x_v - x_0 ≤ (道の重み) が成り立つ。だから x_v - x_0 は最短距離 d[v] 以下で、実際に x_v = d[v] とおくと全部の制約を満たす。負の閉路があれば、制約は矛盾していて解がない。0 から行けない頂点は、x_v をいくらでも大きくできる。</p>
-    <p>計算量: O(N M)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -64,7 +58,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>変数 x_0, ..., x_{N-1} について、「x_v - x_u ≤ w」という形の制約がいくつもあるとき、x_v - x_0 が取りうる最大の値を求める。この形の問題を、牛ゲー (差分制約) という。</p>
+<p>制約を u から v への重み w の辺にすると、どの道 0 → ... → v でも、制約を足し合わせて x_v - x_0 ≤ (道の重み) が成り立つ。だから x_v - x_0 は最短距離 d[v] 以下で、実際に x_v = d[v] とおくと全部の制約を満たす。負の閉路があれば、制約は矛盾していて解がない。0 から行けない頂点は、x_v をいくらでも大きくできる。</p>
+    <p>計算量: O(N M)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>差分制約</code></dt>

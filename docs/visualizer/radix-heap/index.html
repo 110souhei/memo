@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>Radix Heap (単調な優先度付きキュー)</h1>
     <p>最後に取り出した値 last との xor の桁数で、値をバケットに分ける。バケット 0 が空になったら、空でない最小のバケットを配り直す。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>取り出す値が単調に増える (取り出した値より小さい値は入れない) ときに使う、最小値を取り出す優先度付きキュー。Dijkstra 法がこの条件を満たす。</p>
-<p>最後に取り出した値を last とし、値 x を「x xor last の 2 進数の桁数」番目のバケットに入れる (x = last ならバケット 0)。バケット b の値は、last と b 桁目より上が一致し、b 桁目が違う。取り出すとき、バケット 0 に値があればそれが最小。空なら、空でない最小のバケットの最小値を新しい last にして、そのバケットの値を配り直す。配り直した値は、last との xor の桁数が必ず減るので、各値が動く回数は桁数以下になる。</p>
-    <p>計算量: 追加 O(1)、取り出しはならし O(log C) (C は値の上限)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -62,7 +56,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>取り出す値が単調に増える (取り出した値より小さい値は入れない) ときに使う、最小値を取り出す優先度付きキュー。Dijkstra 法がこの条件を満たす。</p>
+<p>最後に取り出した値を last とし、値 x を「x xor last の 2 進数の桁数」番目のバケットに入れる (x = last ならバケット 0)。バケット b の値は、last と b 桁目より上が一致し、b 桁目が違う。取り出すとき、バケット 0 に値があればそれが最小。空なら、空でない最小のバケットの最小値を新しい last にして、そのバケットの値を配り直す。配り直した値は、last との xor の桁数が必ず減るので、各値が動く回数は桁数以下になる。</p>
+    <p>計算量: 追加 O(1)、取り出しはならし O(log C) (C は値の上限)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>桁数</code></dt>

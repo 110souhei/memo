@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>全点対最短経路 (Warshall-Floyd 法)</h1>
     <p>すべての 2 頂点の組の最短距離を、経由してよい頂点を 1 つずつ増やしながら求める。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>すべての頂点の組 (i, j) について、i から j への最短距離を求める問題を全点対最短経路問題という。</p>
-<p>経由してよい頂点を 0 から k までに限ったときの最短距離を考える。k を新しく使えるようにすると、i から j への経路は「k を通らない」か「i → k → j と通る」かのどちらかになる。後者の長さは d[i][k] + d[k][j] なので、小さい方を選べばよい。k を最後まで増やすと、本当の最短距離になる。</p>
-    <p>計算量: O(N^3)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -64,7 +58,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>すべての頂点の組 (i, j) について、i から j への最短距離を求める問題を全点対最短経路問題という。</p>
+<p>経由してよい頂点を 0 から k までに限ったときの最短距離を考える。k を新しく使えるようにすると、i から j への経路は「k を通らない」か「i → k → j と通る」かのどちらかになる。後者の長さは d[i][k] + d[k][j] なので、小さい方を選べばよい。k を最後まで増やすと、本当の最短距離になる。</p>
+    <p>計算量: O(N^3)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>k</code></dt>

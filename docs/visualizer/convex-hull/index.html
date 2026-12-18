@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>凸包 (Andrew の方法)</h1>
     <p>平面上の点を全部囲む、最小の凸多角形を求める。左から右へ 2 回なぞるだけで済む。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>平面上の点の集合に対して、その全部を含む最小の凸多角形を凸包という。点を釘と見て、外側から輪ゴムをかけたときの形になる。</p>
-<p>Andrew の方法は、点を x 座標 (同じなら y 座標) の順に並べ、左から右へなぞって下側を、右から左へなぞって上側を作る。新しい点を加えるたびに、左に曲がっていない角を取り除く。</p>
-    <p>計算量: O(N log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -67,7 +61,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>平面上の点の集合に対して、その全部を含む最小の凸多角形を凸包という。点を釘と見て、外側から輪ゴムをかけたときの形になる。</p>
+<p>Andrew の方法は、点を x 座標 (同じなら y 座標) の順に並べ、左から右へなぞって下側を、右から左へなぞって上側を作る。新しい点を加えるたびに、左に曲がっていない角を取り除く。</p>
+    <p>計算量: O(N log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>左に曲がる</code></dt>

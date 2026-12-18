@@ -10,18 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>GCD 畳み込み</h1>
     <p>「d の倍数の添字の和」に直すと、gcd の畳み込みは同じ場所どうしの掛け算になる。変換も逆変換も、素数ごとに値を移すだけ。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>添字 1〜N の数列 a, b について、c[k] = Σ_{gcd(i, j) = k} a[i] × b[j] を求める。</p>
-<p>A[d] = (添字が d の倍数の a の和) とする (約数・倍数のゼータ変換)。B も同じように作る。i と j がどちらも d の倍数であることは、gcd(i, j) が d の倍数であることと同じなので、A[d] × B[d] は「gcd が d の倍数の組の和」になり、c を同じように変換した C[d] に等しい。C から c に戻せば答えになる。</p>
-<p>変換は素数ごとに行う。素数 q について、i を N/q から 1 へ下げながら a[i] に a[i q] を足す。全部の素数で済ませると、倍数全体の和になる。戻すときは、i を 1 から上げながら a[i] から a[i q] を引く (メビウス変換)。エラトステネスの篩と同じ手間で済む。</p>
-<p>添字を「約数が下、倍数が上」の図に並べると、素数 q の段では、q 倍の関係の矢印に沿って値が流れる。</p>
-    <p>計算量: O(N log log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -37,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -68,7 +60,15 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>添字 1〜N の数列 a, b について、c[k] = Σ_{gcd(i, j) = k} a[i] × b[j] を求める。</p>
+<p>A[d] = (添字が d の倍数の a の和) とする (約数・倍数のゼータ変換)。B も同じように作る。i と j がどちらも d の倍数であることは、gcd(i, j) が d の倍数であることと同じなので、A[d] × B[d] は「gcd が d の倍数の組の和」になり、c を同じように変換した C[d] に等しい。C から c に戻せば答えになる。</p>
+<p>変換は素数ごとに行う。素数 q について、i を N/q から 1 へ下げながら a[i] に a[i q] を足す。全部の素数で済ませると、倍数全体の和になる。戻すときは、i を 1 から上げながら a[i] から a[i q] を引く (メビウス変換)。エラトステネスの篩と同じ手間で済む。</p>
+<p>添字を「約数が下、倍数が上」の図に並べると、素数 q の段では、q 倍の関係の矢印に沿って値が流れる。</p>
+    <p>計算量: O(N log log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>ゼータ変換</code></dt>

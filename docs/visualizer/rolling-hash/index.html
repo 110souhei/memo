@@ -10,17 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>ローリングハッシュ</h1>
     <p>文字列を 1 つの数 (ハッシュ値) に直し、どの部分文字列のハッシュ値も O(1) で取り出して比べる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>文字列を B 進法の数とみなし、M で割った余りをハッシュ値とする。同じ文字列のハッシュ値は必ず同じになる。違う文字列のハッシュ値が同じになること (衝突) もあるが、M を十分大きくし、B をランダムに選べば、ほとんど起きない。</p>
-<p>先頭から i 文字のハッシュ値を H[i] とすると、H[i + 1] = H[i] × B + (i 文字目) で順に求まる。部分文字列 s[l..r) のハッシュ値は、H[r] から、先頭の l 文字の分 H[l] × B^(r-l) を引いたものになる。だから、どこを切り出しても O(1) で求まる。</p>
-<p>ここでは、本文 s の中から、文字列 t が現れる場所を全部探す。値を見やすくするため M = 101, B = 31 とし、文字は文字コードをそのまま使う。実際には M = 2^61 - 1 のような大きい素数を使う。</p>
-    <p>計算量: 前計算 O(N), 比較 O(1)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -36,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -65,7 +58,14 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>文字列を B 進法の数とみなし、M で割った余りをハッシュ値とする。同じ文字列のハッシュ値は必ず同じになる。違う文字列のハッシュ値が同じになること (衝突) もあるが、M を十分大きくし、B をランダムに選べば、ほとんど起きない。</p>
+<p>先頭から i 文字のハッシュ値を H[i] とすると、H[i + 1] = H[i] × B + (i 文字目) で順に求まる。部分文字列 s[l..r) のハッシュ値は、H[r] から、先頭の l 文字の分 H[l] × B^(r-l) を引いたものになる。だから、どこを切り出しても O(1) で求まる。</p>
+<p>ここでは、本文 s の中から、文字列 t が現れる場所を全部探す。値を見やすくするため M = 101, B = 31 とし、文字は文字コードをそのまま使う。実際には M = 2^61 - 1 のような大きい素数を使う。</p>
+    <p>計算量: 前計算 O(N), 比較 O(1)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>衝突</code></dt>

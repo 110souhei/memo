@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>2 次元累積和</h1>
     <p>左上からの和を表に作っておき、どんな長方形の和も 4 つの値の足し引きだけで答える。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>数の書かれた H × W の表に対して、長方形の範囲の和を何回も聞かれる問題を解く。</p>
-<p>S[i][j] を、上から i 行・左から j 列の長方形の和とする (0 行や 0 列の和は 0)。S は左上から順に、すでに作った 3 つの値から計算できる。行 x1 以上 x2 未満・列 y1 以上 y2 未満の長方形の和は、大きい長方形から上と左のはみ出しを引き、2 回引いた左上の角を足し戻すと求まる。</p>
-    <p>計算量: 構築 O(HW), 1 回の質問 O(1)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -65,7 +59,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>数の書かれた H × W の表に対して、長方形の範囲の和を何回も聞かれる問題を解く。</p>
+<p>S[i][j] を、上から i 行・左から j 列の長方形の和とする (0 行や 0 列の和は 0)。S は左上から順に、すでに作った 3 つの値から計算できる。行 x1 以上 x2 未満・列 y1 以上 y2 未満の長方形の和は、大きい長方形から上と左のはみ出しを引き、2 回引いた左上の角を足し戻すと求まる。</p>
+    <p>計算量: 構築 O(HW), 1 回の質問 O(1)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>包除原理</code></dt>

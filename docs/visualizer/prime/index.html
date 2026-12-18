@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>素数の列挙 (エラトステネスの篩)</h1>
     <p>小さい素数から順に、その倍数を消していく。最後まで消えずに残った数が素数である。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>1 と自分自身でしか割り切れない 2 以上の整数を素数という。エラトステネスの篩 (ふるい) は、N 以下の素数を全部見つける方法である。</p>
-<p>2 から順に見ていき、消えていない数 p は素数なので残し、p の倍数を全部消す。p より小さい数との積 2p, 3p, ... は、もっと小さい素数の倍数としてすでに消えているので、p × p から始めればよい。p × p が N を超えたら、残っている数は全部素数である。</p>
-    <p>計算量: O(N log log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -65,7 +59,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>1 と自分自身でしか割り切れない 2 以上の整数を素数という。エラトステネスの篩 (ふるい) は、N 以下の素数を全部見つける方法である。</p>
+<p>2 から順に見ていき、消えていない数 p は素数なので残し、p の倍数を全部消す。p より小さい数との積 2p, 3p, ... は、もっと小さい素数の倍数としてすでに消えているので、p × p から始めればよい。p × p が N を超えたら、残っている数は全部素数である。</p>
+    <p>計算量: O(N log log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>合成数</code></dt>

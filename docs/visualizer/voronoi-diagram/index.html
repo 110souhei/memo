@@ -10,17 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>ボロノイ図</h1>
     <p>平面を「どの点が一番近いか」で塗り分ける。点ごとに、ほかの点との垂直二等分線で領域を切っていく。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>平面に N 個の点 (母点) があるとき、母点 i が一番近い場所の集まりを、母点 i のボロノイ領域という。全部の母点の領域で平面を分けた図がボロノイ図である。</p>
-<p>i に j より近い場所は、i と j の垂直二等分線で分けた i の側の半平面になる。よって母点 i の領域は、ほかの全部の j についての半平面の共通部分で、必ず凸になる。大きい長方形から始めて、二等分線で 1 本ずつ切っていけば求まる。</p>
-<p>2 つの領域が辺で接する母点どうしを結ぶと、ドロネー三角形分割になる。</p>
-    <p>計算量: O(N^2) (このページの方法は、切るたびに頂点を全部見るので O(N^2 × 頂点数))</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -36,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -69,7 +62,14 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>平面に N 個の点 (母点) があるとき、母点 i が一番近い場所の集まりを、母点 i のボロノイ領域という。全部の母点の領域で平面を分けた図がボロノイ図である。</p>
+<p>i に j より近い場所は、i と j の垂直二等分線で分けた i の側の半平面になる。よって母点 i の領域は、ほかの全部の j についての半平面の共通部分で、必ず凸になる。大きい長方形から始めて、二等分線で 1 本ずつ切っていけば求まる。</p>
+<p>2 つの領域が辺で接する母点どうしを結ぶと、ドロネー三角形分割になる。</p>
+    <p>計算量: O(N^2) (このページの方法は、切るたびに頂点を全部見るので O(N^2 × 頂点数))</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>母点</code></dt>

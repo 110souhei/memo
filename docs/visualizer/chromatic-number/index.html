@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>彩色数 (包除原理)</h1>
     <p>頂点の部分集合 S に含まれる独立集合の個数 ind[S] を数え、Σ (−1)^(N−|S|) ind[S]^k &gt; 0 となる最小の k を探す。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>隣り合う頂点が違う色になるように塗るのに要る、最小の色数を求める。k 色で塗れることは、頂点全体を k 個の独立集合 (どの 2 頂点も隣り合わない集合) で覆えることと同じ。</p>
-<p>部分集合 S に含まれる独立集合の個数 (空集合も含む) を ind[S] とすると、「S の中の独立集合を k 個選ぶ」方法は ind[S]^k 通り。包除原理で、和集合が全体になる k 個組の個数は Σ_S (−1)^(N−|S|) ind[S]^k になる。これが正になる最小の k が彩色数。ind[S] は、S の一番小さい頂点 v を「使わない」「使う (v の隣も除く)」で分けて、ind[S] = ind[S − v] + ind[S − v − (v の隣)] と O(2^N) で求まる。</p>
-    <p>計算量: O(2^N N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -64,7 +58,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>隣り合う頂点が違う色になるように塗るのに要る、最小の色数を求める。k 色で塗れることは、頂点全体を k 個の独立集合 (どの 2 頂点も隣り合わない集合) で覆えることと同じ。</p>
+<p>部分集合 S に含まれる独立集合の個数 (空集合も含む) を ind[S] とすると、「S の中の独立集合を k 個選ぶ」方法は ind[S]^k 通り。包除原理で、和集合が全体になる k 個組の個数は Σ_S (−1)^(N−|S|) ind[S]^k になる。これが正になる最小の k が彩色数。ind[S] は、S の一番小さい頂点 v を「使わない」「使う (v の隣も除く)」で分けて、ind[S] = ind[S − v] + ind[S − v − (v の隣)] と O(2^N) で求まる。</p>
+    <p>計算量: O(2^N N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>独立集合</code></dt>

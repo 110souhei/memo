@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>区間の集合</h1>
     <p>数の集合を、重ならない区間の並びとして持つ。足すときは触れる区間を 1 つにまとめ、取り除くときは切り分ける。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>整数の集合に対して、「区間 [l, r) を全部足す」「区間 [l, r) を全部取り除く」「x 以上で、入っていない最小の整数 (mex) を答える」を行うデータ構造。</p>
-<p>集合を、重ならず、となり合ってもいない区間の並びで表す。区間を足すときは、重なる区間やとなり合う区間を取り除き、全部をまとめた 1 つの区間を入れる。1 回でたくさんの区間が消えることがあるが、区間は 1 回の操作で高々 2 個しか増えないので、消える回数の合計も操作の回数で抑えられる。ならすと 1 回 O(log N) になる。</p>
-    <p>計算量: 1 回あたりならし O(log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -64,7 +58,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>整数の集合に対して、「区間 [l, r) を全部足す」「区間 [l, r) を全部取り除く」「x 以上で、入っていない最小の整数 (mex) を答える」を行うデータ構造。</p>
+<p>集合を、重ならず、となり合ってもいない区間の並びで表す。区間を足すときは、重なる区間やとなり合う区間を取り除き、全部をまとめた 1 つの区間を入れる。1 回でたくさんの区間が消えることがあるが、区間は 1 回の操作で高々 2 個しか増えないので、消える回数の合計も操作の回数で抑えられる。ならすと 1 回 O(log N) になる。</p>
+    <p>計算量: 1 回あたりならし O(log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>[l, r)</code></dt>

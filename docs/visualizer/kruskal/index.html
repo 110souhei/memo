@@ -10,16 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>最小全域木 (Kruskal 法)</h1>
     <p>全頂点をつなぐ辺の選び方のうち、コストの合計が最小のものを、軽い辺から順に決める。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>連結な無向グラフの辺を N - 1 本選び、全部の頂点を閉路なしでつないだものを全域木という。辺のコストの合計が最も小さい全域木を、最小全域木 (MST) と呼ぶ。</p>
-<p>Kruskal 法は、コストの小さい辺から順に見て、両端がまだつながっていなければ採用する。つながっているかどうかは Union-Find で調べる。グラフが連結でないときは、連結成分ごとの最小全域木 (最小全域森) が求まる。</p>
-    <p>計算量: O(M log M)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -35,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -65,7 +59,13 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>連結な無向グラフの辺を N - 1 本選び、全部の頂点を閉路なしでつないだものを全域木という。辺のコストの合計が最も小さい全域木を、最小全域木 (MST) と呼ぶ。</p>
+<p>Kruskal 法は、コストの小さい辺から順に見て、両端がまだつながっていなければ採用する。つながっているかどうかは Union-Find で調べる。グラフが連結でないときは、連結成分ごとの最小全域木 (最小全域森) が求まる。</p>
+    <p>計算量: O(M log M)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>グループ</code></dt>

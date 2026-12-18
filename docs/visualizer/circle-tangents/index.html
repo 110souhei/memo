@@ -10,17 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>2 円の共通接線</h1>
     <p>接線に垂直な単位ベクトル n を未知数にすると、条件は n との内積 1 つだけになる。外接線 2 本と内接線 2 本が同じ式で求まる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>2 つの円の両方に接する直線を全部求める。2 円が接線の同じ側にあるものを共通外接線、反対側にあるものを共通内接線という。2 円の位置によって 0〜4 本になる。</p>
-<p>円 1 (中心 c1、半径 r1) と円 2 (中心 c2、半径 r2) の共通接線に垂直な単位ベクトルを n とすると、接点は c1 + r1 n と c2 + s r2 n になる (外接線は s = +1、内接線は s = −1)。2 つの接点を結ぶ向きは n に垂直なので、d = c2 − c1 とおいて n · d = r1 − s r2。</p>
-<p>|d|^2 = D とする。長さ 1 の n と d の内積は −√D 以上 √D 以下なので、(r1 − s r2)^2 &lt; D なら n は 2 つ、等しければ 1 つ (2 円が接していて、接点を通る 1 本)、大きければ 0 個になる。</p>
-    <p>計算量: O(1)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -36,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -68,7 +61,14 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>2 つの円の両方に接する直線を全部求める。2 円が接線の同じ側にあるものを共通外接線、反対側にあるものを共通内接線という。2 円の位置によって 0〜4 本になる。</p>
+<p>円 1 (中心 c1、半径 r1) と円 2 (中心 c2、半径 r2) の共通接線に垂直な単位ベクトルを n とすると、接点は c1 + r1 n と c2 + s r2 n になる (外接線は s = +1、内接線は s = −1)。2 つの接点を結ぶ向きは n に垂直なので、d = c2 − c1 とおいて n · d = r1 − s r2。</p>
+<p>|d|^2 = D とする。長さ 1 の n と d の内積は −√D 以上 √D 以下なので、(r1 − s r2)^2 &lt; D なら n は 2 つ、等しければ 1 つ (2 円が接していて、接点を通る 1 本)、大きければ 0 個になる。</p>
+    <p>計算量: O(1)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>共通外接線</code></dt>

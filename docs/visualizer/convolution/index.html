@@ -10,18 +10,10 @@
 </head>
 <body>
 <header class="page-head">
-    <p class="back"><a href="../../">アルゴリズム一覧</a></p>
+    <p class="back"><a href="../../">アルゴリズム一覧</a><a href="#definition">定義と計算量</a><a href="#notes">用語と練習問題</a></p>
     <h1>畳み込み (数論変換)</h1>
     <p>多項式を 2^k 個の点での値に直し、値どうしを掛けて、多項式に戻す。値への変換は、偶数番と奇数番に分けて O(N log N) でできる。</p>
 </header>
-<section class="definition">
-    <h2>定義</h2>
-    <p>数列 a, b の畳み込み c[k] = Σ_{i + j = k} a[i] × b[j] を求める。多項式 A(x) = Σ a[i] x^i と B(x) の積の係数と同じ。定義どおりに計算すると O(N^2) かかる。</p>
-<p>積の次数より大きい 2 のべき乗 L をとり、1 の原始 L 乗根 ω (L 乗して初めて 1 になる数) を使って、A と B の x = ω^0, ω^1, ..., ω^(L−1) での値を求める。値どうしを掛ければ、積の多項式の値になる。値から係数に戻す変換も、ω の代わりに ω の逆数を使い、最後に L で割るだけで、同じ計算になる。</p>
-<p>値を求めるところは、A(x) = (偶数番の項) + x × (奇数番の項) と分けると、半分の長さの変換 2 つになる。下の段から順に、2 個組、4 個組、… とまとめていく。1 つの組では、u と w × v から u + w v と u − w v を作る (バタフライ演算)。</p>
-<p>実数の代わりに、素数 p で割った余りで計算するので誤差が出ない。p − 1 が L の倍数なら ω がある。競技プログラミングでは p = 998244353 をよく使う。このページでは p = 97、L = 8、ω = 64 とする。</p>
-    <p>計算量: O(N log N)</p>
-</section>
 <main class="layout">
     <div class="col-main">
         <div class="toolbar">
@@ -37,12 +29,12 @@
             <button type="button" id="btn-last">最後</button>
             <input type="range" id="seek" min="0" value="0" aria-label="ステップ">
             <output id="step-count"></output>
-            <label for="speed">速さ</label>
+            <span class="speed"><label for="speed">速さ</label>
             <select id="speed">
                 <option value="2200">遅い</option>
                 <option value="1200" selected>ふつう</option>
                 <option value="500">速い</option>
-            </select>
+            </select></span>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="canvas" id="main-view"></div>
@@ -66,7 +58,15 @@
         <div id="side-views" class="col-side"></div>
     </div>
 </main>
-<section class="notes">
+<section class="definition" id="definition">
+    <h2>定義</h2>
+    <p>数列 a, b の畳み込み c[k] = Σ_{i + j = k} a[i] × b[j] を求める。多項式 A(x) = Σ a[i] x^i と B(x) の積の係数と同じ。定義どおりに計算すると O(N^2) かかる。</p>
+<p>積の次数より大きい 2 のべき乗 L をとり、1 の原始 L 乗根 ω (L 乗して初めて 1 になる数) を使って、A と B の x = ω^0, ω^1, ..., ω^(L−1) での値を求める。値どうしを掛ければ、積の多項式の値になる。値から係数に戻す変換も、ω の代わりに ω の逆数を使い、最後に L で割るだけで、同じ計算になる。</p>
+<p>値を求めるところは、A(x) = (偶数番の項) + x × (奇数番の項) と分けると、半分の長さの変換 2 つになる。下の段から順に、2 個組、4 個組、… とまとめていく。1 つの組では、u と w × v から u + w v と u − w v を作る (バタフライ演算)。</p>
+<p>実数の代わりに、素数 p で割った余りで計算するので誤差が出ない。p − 1 が L の倍数なら ω がある。競技プログラミングでは p = 998244353 をよく使う。このページでは p = 97、L = 8、ω = 64 とする。</p>
+    <p>計算量: O(N log N)</p>
+</section>
+<section class="notes" id="notes">
     <h2>用語</h2>
     <dl>
         <dt><code>1 の原始 L 乗根</code></dt>
